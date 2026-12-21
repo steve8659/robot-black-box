@@ -3,6 +3,7 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from pathlib import Path
+from threading import Barrier
 from uuid import uuid4
 
 import psycopg
@@ -84,6 +85,39 @@ def test_concurrent_duplicate_upload_is_idempotent(client, recording):
     assert sorted(response.status_code for response in uploads) == [200, 201]
     assert len(client.get("/api/runs").json()) == 1
     assert len(client.get(f"/api/runs/{recording['run_id']}/samples").json()) == 4
+
+
+def test_concurrent_conflicting_first_uploads_keep_only_the_winning_samples(client, recording):
+    alternate = deepcopy(recording)
+    alternate["samples"][0]["values"]["linear_x"] = 0.8
+    start = Barrier(2)
+
+    def upload(payload):
+        start.wait(timeout=5)
+        return client.post("/api/runs", json=payload)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        replies = list(pool.map(upload, (recording, alternate)))
+
+    assert sorted(reply.status_code for reply in replies) == [201, 409]
+    winner = recording if replies[0].status_code == 201 else alternate
+    samples = client.get(f"/api/runs/{recording['run_id']}/samples").json()
+    assert samples == sorted(
+        winner["samples"],
+        key=lambda sample: (sample["sample_time_ns"], sample["channel"], sample["sequence"]),
+    )
+
+
+def test_failed_copy_rolls_back_the_run_and_all_samples(client, database_url, recording):
+    with psycopg.connect(database_url, autocommit=True) as connection:
+        connection.execute("ALTER TABLE samples ADD CONSTRAINT reject_one_test_reading CHECK (sequence <> 1)")
+        with pytest.raises(psycopg.errors.CheckViolation):
+            client.post("/api/runs", json=recording)
+        assert connection.execute("SELECT count(*) FROM runs").fetchone() == (0,)
+        assert connection.execute("SELECT count(*) FROM samples").fetchone() == (0,)
+        connection.execute("ALTER TABLE samples DROP CONSTRAINT reject_one_test_reading")
+
+    assert client.post("/api/runs", json=recording).status_code == 201
 
 
 def test_same_id_with_other_telemetry_returns_conflict(client, recording):
