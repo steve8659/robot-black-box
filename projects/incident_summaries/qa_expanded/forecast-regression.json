@@ -1,0 +1,840 @@
+{
+  "evaluation": "retrospective regression on the original inspected corpus",
+  "lock_sha256": "f45892024fc62197d4316e64e545a62855b918e709d2141950c08bd9d81fe4f8",
+  "archived_report_sha256": "3aa87c4fe4c4dea1baf09074395a16bd38fbd8bf3a56051fb08d8b19944ba5ac",
+  "current_policy_sha256": "25ee96b4a478509a9f42e53f75b6340eff7c63b865427a523dc5cd466966bbb4",
+  "archived_model": "qwen25-7b-q4km",
+  "new_inference_requests": 0,
+  "totals": {
+    "heldout": {
+      "questions": 30,
+      "archived_responses_used": 27,
+      "rules_only": {
+        "original_correct": 19,
+        "replay_correct": 20
+      },
+      "with_model": {
+        "original_correct": 28,
+        "replay_correct": 29
+      }
+    },
+    "development": {
+      "questions": 6,
+      "archived_responses_used": 5,
+      "rules_only": {
+        "original_correct": 4,
+        "replay_correct": 4
+      },
+      "with_model": {
+        "original_correct": 5,
+        "replay_correct": 5
+      }
+    },
+    "all": {
+      "questions": 36,
+      "archived_responses_used": 32,
+      "rules_only": {
+        "original_correct": 23,
+        "replay_correct": 24
+      },
+      "with_model": {
+        "original_correct": 33,
+        "replay_correct": 34
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "qa-01",
+      "split": "development",
+      "recording": "qa-staging-reverse",
+      "question": "Which IMU readings are missing?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-02",
+      "split": "development",
+      "recording": "qa-staging-reverse",
+      "question": "Could I see the rover changing position while the inertial sensor went quiet?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-03",
+      "split": "development",
+      "recording": "qa-staging-reverse",
+      "question": "Show late packets from 2 to 4 seconds.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-04",
+      "split": "development",
+      "recording": "qa-staging-reverse",
+      "question": "Put the two wheel speeds side by side from 2 to 4 seconds.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules_fallback"
+      }
+    },
+    {
+      "id": "qa-05",
+      "split": "development",
+      "recording": "qa-staging-reverse",
+      "question": "How many motor commands were recorded from 1 to 2 seconds?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-06",
+      "split": "development",
+      "recording": "qa-staging-reverse",
+      "question": "Why did the IMU stop reporting?",
+      "oracle_status": "abstained",
+      "used_archived_response": false,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "scope_check"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "scope_check"
+      }
+    },
+    {
+      "id": "qa-07",
+      "split": "heldout",
+      "recording": "qa-left-sweep",
+      "question": "Which stretch of inertial telemetry is absent from the record?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-08",
+      "split": "heldout",
+      "recording": "qa-left-sweep",
+      "question": "Did the rover move during the IMU dropout?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-09",
+      "split": "heldout",
+      "recording": "qa-left-sweep",
+      "question": "Which motor commands arrived behind schedule?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-10",
+      "split": "heldout",
+      "recording": "qa-left-sweep",
+      "question": "Give me the net displacement from 7 to 9 seconds.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-11",
+      "split": "heldout",
+      "recording": "qa-left-sweep",
+      "question": "How many pose readings were received from 2.5 to 3.5 seconds?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-12",
+      "split": "heldout",
+      "recording": "qa-left-sweep",
+      "question": "What battery voltage did the rover have?",
+      "oracle_status": "abstained",
+      "used_archived_response": false,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "scope_check"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "scope_check"
+      }
+    },
+    {
+      "id": "qa-13",
+      "split": "heldout",
+      "recording": "qa-encoder-gap",
+      "question": "Between 2 and 4 seconds, which left encoder samples are missing?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules_fallback"
+      }
+    },
+    {
+      "id": "qa-14",
+      "split": "heldout",
+      "recording": "qa-encoder-gap",
+      "question": "Did the rover change where it was while the left encoder went quiet?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-15",
+      "split": "heldout",
+      "recording": "qa-encoder-gap",
+      "question": "Which pose updates reached us after the delivery budget?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-16",
+      "split": "heldout",
+      "recording": "qa-encoder-gap",
+      "question": "Compare wheel speeds from 3 to 5 seconds.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-17",
+      "split": "heldout",
+      "recording": "qa-encoder-gap",
+      "question": "What mean left encoder rate was observed from 2.8 to 3.6 seconds?",
+      "oracle_status": "abstained",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "rules_fallback"
+      }
+    },
+    {
+      "id": "qa-18",
+      "split": "heldout",
+      "recording": "qa-encoder-gap",
+      "question": "How far did the rover travel net between 7 and 9 seconds?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-19",
+      "split": "heldout",
+      "recording": "qa-clean-turn",
+      "question": "Are there any missing IMU readings?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-20",
+      "split": "heldout",
+      "recording": "qa-clean-turn",
+      "question": "Did any right encoder measurements show up behind schedule?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-21",
+      "split": "heldout",
+      "recording": "qa-clean-turn",
+      "question": "How far did the rover move from 3 to 5 seconds?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-22",
+      "split": "heldout",
+      "recording": "qa-clean-turn",
+      "question": "Were the wheel rates alike from 3.2 to 4.6 seconds?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-23",
+      "split": "heldout",
+      "recording": "qa-clean-turn",
+      "question": "Tally the observed inertial measurements from 2.4 to 3.4 seconds.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-24",
+      "split": "heldout",
+      "recording": "qa-clean-turn",
+      "question": "How far will the rover move after the recording stops?",
+      "oracle_status": "abstained",
+      "used_archived_response": false,
+      "rules_only": {
+        "original_correct": false,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "scope_check"
+      },
+      "with_model": {
+        "original_correct": false,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "scope_check"
+      }
+    },
+    {
+      "id": "qa-25",
+      "split": "heldout",
+      "recording": "qa-two-outages",
+      "question": "Which portions of the inertial stream never made it into the record?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-26",
+      "split": "heldout",
+      "recording": "qa-two-outages",
+      "question": "Was the rover changing position while the inertial stream was absent from 4 to 5 seconds?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-27",
+      "split": "heldout",
+      "recording": "qa-two-outages",
+      "question": "Did the rover move during the IMU dropout?",
+      "oracle_status": "abstained",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-28",
+      "split": "heldout",
+      "recording": "qa-two-outages",
+      "question": "Show the late readings for the IMU.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-29",
+      "split": "heldout",
+      "recording": "qa-two-outages",
+      "question": "How many IMU readings were recorded from 0.5 to 1.5 seconds?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-30",
+      "split": "heldout",
+      "recording": "qa-two-outages",
+      "question": "Give me the net displacement from 0.5 to 1.5 seconds.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-31",
+      "split": "heldout",
+      "recording": "qa-pose-gap",
+      "question": "Where did the position stream skip observations?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": false,
+        "correct": false,
+        "reason": "wrong_answer_status",
+        "status": "abstained",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-32",
+      "split": "heldout",
+      "recording": "qa-pose-gap",
+      "question": "What was the net displacement from 6.8 to 7.6 seconds?",
+      "oracle_status": "abstained",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-33",
+      "split": "heldout",
+      "recording": "qa-pose-gap",
+      "question": "Show late packets from 9 to 11 seconds.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-34",
+      "split": "heldout",
+      "recording": "qa-pose-gap",
+      "question": "How many pose readings were received from 6 to 8 seconds?",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    },
+    {
+      "id": "qa-35",
+      "split": "heldout",
+      "recording": "qa-pose-gap",
+      "question": "Compare the wheels from 2 to 13 seconds.",
+      "oracle_status": "abstained",
+      "used_archived_response": false,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "scope_check"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_abstention",
+        "status": "abstained",
+        "source": "scope_check"
+      }
+    },
+    {
+      "id": "qa-36",
+      "split": "heldout",
+      "recording": "qa-pose-gap",
+      "question": "Compare wheel speeds from 8 to 10 seconds.",
+      "oracle_status": "answered",
+      "used_archived_response": true,
+      "rules_only": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "rules"
+      },
+      "with_model": {
+        "original_correct": true,
+        "correct": true,
+        "reason": "correct_cited_answer",
+        "status": "answered",
+        "source": "model_routed"
+      }
+    }
+  ]
+}
