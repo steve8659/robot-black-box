@@ -1,69 +1,78 @@
 # Telemetry Fault Benchmark
 
-A seeded MuJoCo benchmark tests whether telemetry detectors distinguish missing, late, and repeated rover readings.
+A seeded MuJoCo benchmark compares when telemetry detectors declare missing rover readings and how often those alerts are wrong.
 
-Across **60 simulated replays**, end-of-run reconciliation reduced false loss alerts from **96 to 0** while finding all 143 actual dropouts.
+Across **84 matched replays**, a **1-second grace window** cut false loss alerts from **212 to 72** and still found all **302** injected missing readings. The p95 alert delay increased from **0.732 s to 1.732 s**. A 5-second window found **140 of 302** losses by receiver close.
 
-![An illustrative late packet first appears missing. The measured benchmark shows that reconciliation removed all 96 false loss alerts.](../../docs/demos/03_Telemetry_Fault_Benchmark.gif)
+![Tradeoff between false loss alerts and p95 alert delay across six policies. A 5-second grace window missed 162 of 302 losses.](grace-window-tradeoff.png)
 
-[Watch the full telemetry fault benchmark](../../docs/demos/03_Telemetry_Fault_Benchmark_Demo.mp4)
+[Full measured report](grace-window-results.json) · [Original benchmark demo](../../docs/demos/03_Telemetry_Fault_Benchmark_Demo.mp4)
+
+<details>
+<summary>10-second clip of the original benchmark</summary>
+
+![The original benchmark compares streaming gap alerts with reconciliation at replay close.](../../docs/demos/03_Telemetry_Fault_Benchmark.gif)
+
+</details>
 
 **Portfolio topic** Robotics simulation validation and observability
 
-## Skills demonstrated
-
-- **Robotics simulation and fault injection** — Run a headless MuJoCo rover across 12 seeds, then inject loss, delays, and duplicates across 60 controlled replays.
-- **Telemetry and reliability engineering** — Correlate per-channel sequence numbers with capture and arrival timestamps. End-of-run reconciliation removed 96 false loss alerts on these simulated recordings.
-- **Test design and measurement** — Keep evaluator labels out of detector inputs, use healthy controls, and report precision and recall for each fault class. The automated tests exercise late-arrival handling, duplicate packets, deterministic injection, and the real simulator.
-
 ## Quickstart
 
-Use Python 3.12 or later and run these commands from the repository root.
+Use Python 3.12 or later and run the benchmark headlessly on CPU from the repository root.
 
 ```sh
-python -m pip install '.[simulation]'
-python -m projects.telemetry_validation.benchmark --seed 42 --seeds 12
+python -m pip install '.[simulation,test]'
+python -m projects.telemetry_validation.grace_window --seed 54 --seeds 12 > /tmp/grace-window-results.json
+python -m pytest projects/telemetry_validation
 ```
 
-The simulator runs headless on CPU. The benchmark also supports `--json` for automated comparisons. Install `.[simulation,test]` to run the project's checks.
+The original 60-replay experiment is still available through `python -m projects.telemetry_validation.benchmark --seed 42 --seeds 12`. To redraw the new chart, install Matplotlib and pass the sweep JSON to the plot command.
 
 ```sh
-python -m pytest projects/telemetry_validation/test_benchmark.py
+python -m pip install matplotlib
+python -m projects.telemetry_validation.plot_grace_window /tmp/grace-window-results.json /tmp/grace-window-tradeoff.png
 ```
 
 ## Architecture
 
 ```mermaid
 flowchart TB
-    A[Seeded MuJoCo recording] --> B[Inject known faults]
-    B -->|Packets| C[Observed arrival stream]
-    C --> D[Immediate gap detector]
-    C --> E[Replay reconciler]
-    B -->|Evaluator labels| F[Score against labels]
-    D --> F
+    A[Seeded MuJoCo recording] --> B[Schedule losses and arrivals]
+    B --> C[Observed receiver stream]
+    C --> D[Immediate, grace, or closure policy]
+    B --> E[Evaluator-only labels and capture times]
+    D --> F[Score alerts and delay]
     E --> F
 ```
 
 ## Results
 
-| Detection strategy | Missing readings | False loss alerts | Late readings detected | Duplicates detected |
+| Loss alert policy | Detected losses | Missed losses | False loss alerts | p95 capture-to-alert delay |
 | --- | ---: | ---: | ---: | ---: |
-| Immediate sequence-gap alerts | 143 of 143 | 96 | 0 of 96 | 0 of 72 |
-| End-of-run reconciliation | 143 of 143 | 0 | 96 of 96 | 72 of 72 |
+| Immediate sequence gap | 302/302 | 0 | 212 | 0.732 s |
+| 50 ms grace | 302/302 | 0 | 191 | 0.782 s |
+| 200 ms grace | 302/302 | 0 | 121 | 0.932 s |
+| 1 s grace | 302/302 | 0 | 72 | 1.732 s |
+| 5 s grace | **140/302** | **162** | 24 | 5.717 s |
+| Reconcile at receiver close | 302/302 | 0 | 24 | 13.000 s |
 
-The default run uses seeds 42–53. Each seed produces five replay cases with benign arrival jitter, including a healthy control and a compound fault case. Neither detector raised a false alert on the healthy controls in this run. The command reports true positives, false positives, false negatives, precision, and recall per class. Precision is undefined when a detector makes zero predictions for a class.
+The p95 is a nearest-rank percentile over **detected true losses only**. It runs from the missing reading's simulator capture time to the alert on the receiver clock. Even the immediate policy waits for a later sequence to expose the gap. The 5-second policy's 162 misses were still waiting for their timers when observation ended.
+
+The 24 false alerts shared by the 5-second and receiver-close policies came from packets scheduled to arrive after the observation cutoff. In the isolated reordering scenario, 96 physically late arrivals generated 59 immediate false loss alerts. All six policies identified 72 identical duplicates and 48 conflicting duplicates. Across the full sweep, raw sender-versus-receiver timestamp subtraction found 232 of 288 physically late deliveries and produced 5,654 false late alerts. The clock-skew control alone produced 2,880 of those false late alerts with zero physically late packets. [Per-scenario tables](grace-window-results.json)
+
+The original 60-replay benchmark measured simpler faults and used a synchronized clock. Immediate alerts had 96 false losses and found 143 actual dropouts. End-of-run reconciliation also found all 143 and reduced false loss alerts to zero. [Original implementation](benchmark.py)
 
 ## Design decisions
 
-1. Generate one 12-second MuJoCo recording per seed and replay its timestamped packets with seeded transport jitter.
-2. Inject known missing readings, delayed deliveries, and extra copies. Keep evaluator labels as separate packet-level facts keyed by fault, channel, and sequence.
-3. Give each detector only the observed arrival stream. The immediate baseline reports a gap as soon as it sees a forward jump. The reconciler waits for replay closure, compares the first arrival to a 50 ms delivery budget, and separates duplicates from missing sequence numbers.
-4. Compare the returned alerts with evaluator labels. A false dropout on a delayed packet counts against dropout precision, and missing its delay counts against late-delivery recall.
+- The 12 MuJoCo seeds, 54–65, each run through seven scenarios: healthy, out-of-order, skewed clock, burst loss, very late, changed duplicates, and a mixed case. Ordinary jitter remains in every scenario. The evaluator labels physically lost packets and computes physical lateness from the original simulator clock, including arrivals scheduled beyond observation. The detectors receive only the observed stream and the receiver cutoff.
+- All policies see the same receiver-ordered packets through **two seconds after the 12-second capture**. Each newly visible gap starts an independent receipt-time timer. A packet arriving at its exact deadline cancels the alert. A later arrival leaves any already-issued false alert in the score. Receiver-close reconciliation waits for the common cutoff, then reports the gaps it still sees.
+- Source clock offset and drift alter advertised capture timestamps while leaving physical arrival times unchanged. The 50 ms late-delivery check uses those advertised timestamps, so the experiment shows why synchronized time matters. Payload comparison flags a conflicting repeated sequence and preserves the first observed values for comparison.
 
 ## Limitations
 
-The reconciler waits until replay closure. The experiment assumes synchronized clocks, stable sequence numbers, and access to the complete arrival stream. It scores internal gaps and uses controlled jitter and delays.
+These are synthetic runs, with no measured prevalence claims about field faults. The missing-packet scorer covers internal, observable gaps and uses a finite receiver cutoff. The duplicate check compares exact values and cannot decide which payload is correct. Sender clock correction, alert retractions, sequence resets, and bounded retention for a continuous service need separate experiments.
 
 ## What I'd do next
 
-Measure how much a bounded waiting window helps when ordinary jitter and fault delays overlap. Compare alert accuracy and time to detection.
+Choose a grace period against a stated alert-delay and recall target. Test that target on recordings with measured production jitter and calibrated clocks, then measure memory use under sustained arrivals.

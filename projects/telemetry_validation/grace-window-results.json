@@ -1,0 +1,1834 @@
+{
+  "delivery_budget_ms": 50,
+  "detectors": {
+    "grace_1000_ms": {
+      "by_fault": {
+        "conflicting_duplicate": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 48
+        },
+        "duplicate_packet": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 72
+        },
+        "late_delivery": {
+          "false_negatives": 56,
+          "false_positives": 5654,
+          "precision": 0.039415562351342165,
+          "recall": 0.8055555555555556,
+          "true_positives": 232
+        },
+        "sequence_dropout": {
+          "false_negatives": 0,
+          "false_positives": 72,
+          "precision": 0.8074866310160428,
+          "recall": 1.0,
+          "true_positives": 302
+        }
+      },
+      "capture_to_alert_ms": {
+        "p50": 1410.997127,
+        "p95": 1731.74763
+      },
+      "grace_ms": 1000,
+      "loss_timers_open_at_close": 0
+    },
+    "grace_200_ms": {
+      "by_fault": {
+        "conflicting_duplicate": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 48
+        },
+        "duplicate_packet": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 72
+        },
+        "late_delivery": {
+          "false_negatives": 56,
+          "false_positives": 5654,
+          "precision": 0.039415562351342165,
+          "recall": 0.8055555555555556,
+          "true_positives": 232
+        },
+        "sequence_dropout": {
+          "false_negatives": 0,
+          "false_positives": 121,
+          "precision": 0.7139479905437353,
+          "recall": 1.0,
+          "true_positives": 302
+        }
+      },
+      "capture_to_alert_ms": {
+        "p50": 610.997127,
+        "p95": 931.74763
+      },
+      "grace_ms": 200,
+      "loss_timers_open_at_close": 0
+    },
+    "grace_5000_ms": {
+      "by_fault": {
+        "conflicting_duplicate": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 48
+        },
+        "duplicate_packet": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 72
+        },
+        "late_delivery": {
+          "false_negatives": 56,
+          "false_positives": 5654,
+          "precision": 0.039415562351342165,
+          "recall": 0.8055555555555556,
+          "true_positives": 232
+        },
+        "sequence_dropout": {
+          "false_negatives": 162,
+          "false_positives": 24,
+          "precision": 0.8536585365853658,
+          "recall": 0.46357615894039733,
+          "true_positives": 140
+        }
+      },
+      "capture_to_alert_ms": {
+        "p50": 5331.547467,
+        "p95": 5717.296915
+      },
+      "grace_ms": 5000,
+      "loss_timers_open_at_close": 162
+    },
+    "grace_50_ms": {
+      "by_fault": {
+        "conflicting_duplicate": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 48
+        },
+        "duplicate_packet": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 72
+        },
+        "late_delivery": {
+          "false_negatives": 56,
+          "false_positives": 5654,
+          "precision": 0.039415562351342165,
+          "recall": 0.8055555555555556,
+          "true_positives": 232
+        },
+        "sequence_dropout": {
+          "false_negatives": 0,
+          "false_positives": 191,
+          "precision": 0.6125760649087221,
+          "recall": 1.0,
+          "true_positives": 302
+        }
+      },
+      "capture_to_alert_ms": {
+        "p50": 460.997127,
+        "p95": 781.74763
+      },
+      "grace_ms": 50,
+      "loss_timers_open_at_close": 0
+    },
+    "immediate_gap": {
+      "by_fault": {
+        "conflicting_duplicate": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 48
+        },
+        "duplicate_packet": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 72
+        },
+        "late_delivery": {
+          "false_negatives": 56,
+          "false_positives": 5654,
+          "precision": 0.039415562351342165,
+          "recall": 0.8055555555555556,
+          "true_positives": 232
+        },
+        "sequence_dropout": {
+          "false_negatives": 0,
+          "false_positives": 212,
+          "precision": 0.5875486381322957,
+          "recall": 1.0,
+          "true_positives": 302
+        }
+      },
+      "capture_to_alert_ms": {
+        "p50": 410.997127,
+        "p95": 731.74763
+      },
+      "grace_ms": 0,
+      "loss_timers_open_at_close": 0
+    },
+    "replay_close": {
+      "by_fault": {
+        "conflicting_duplicate": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 48
+        },
+        "duplicate_packet": {
+          "false_negatives": 0,
+          "false_positives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "true_positives": 72
+        },
+        "late_delivery": {
+          "false_negatives": 56,
+          "false_positives": 5654,
+          "precision": 0.039415562351342165,
+          "recall": 0.8055555555555556,
+          "true_positives": 232
+        },
+        "sequence_dropout": {
+          "false_negatives": 0,
+          "false_positives": 24,
+          "precision": 0.9263803680981595,
+          "recall": 1.0,
+          "true_positives": 302
+        }
+      },
+      "capture_to_alert_ms": {
+        "p50": 2900.0,
+        "p95": 13000.0
+      },
+      "grace_ms": null,
+      "loss_timers_open_at_close": 0
+    }
+  },
+  "expected_fault_counts": {
+    "conflicting_duplicate": 48,
+    "duplicate_packet": 72,
+    "late_delivery": 288,
+    "sequence_dropout": 302
+  },
+  "first_seed": 54,
+  "receiver_followup_ms": 2000,
+  "replays": 84,
+  "scenarios": {
+    "burst_loss": {
+      "detectors": {
+        "grace_1000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 155
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 1411.136887,
+            "p95": 1810.018695
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_200_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 155
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 611.136887,
+            "p95": 1010.018695
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_5000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 82,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 0.47096774193548385,
+              "true_positives": 73
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 5408.971424,
+            "p95": 5731.74763
+          },
+          "loss_timers_open_at_close": 82
+        },
+        "grace_50_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 155
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 461.136887,
+            "p95": 860.018695
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "immediate_gap": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 155
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 411.136887,
+            "p95": 810.018695
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "replay_close": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 155
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 2900.0,
+            "p95": 13200.0
+          },
+          "loss_timers_open_at_close": 0
+        }
+      },
+      "packets_arriving_after_close": 0
+    },
+    "changed_duplicates": {
+      "detectors": {
+        "grace_1000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_200_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_5000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_50_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "immediate_gap": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "replay_close": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        }
+      },
+      "packets_arriving_after_close": 0
+    },
+    "clock_skew": {
+      "detectors": {
+        "grace_1000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 2880,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_200_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 2880,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_5000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 2880,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_50_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 2880,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "immediate_gap": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 2880,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "replay_close": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 2880,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        }
+      },
+      "packets_arriving_after_close": 0
+    },
+    "healthy": {
+      "detectors": {
+        "grace_1000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_200_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_5000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_50_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "immediate_gap": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "replay_close": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        }
+      },
+      "packets_arriving_after_close": 0
+    },
+    "mixed": {
+      "detectors": {
+        "grace_1000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 44,
+              "false_positives": 2774,
+              "precision": 0.03479471120389701,
+              "recall": 0.6944444444444444,
+              "true_positives": 100
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 36,
+              "precision": 0.8032786885245902,
+              "recall": 1.0,
+              "true_positives": 147
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 1409.632053,
+            "p95": 1731.644954
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_200_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 44,
+              "false_positives": 2774,
+              "precision": 0.03479471120389701,
+              "recall": 0.6944444444444444,
+              "true_positives": 100
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 58,
+              "precision": 0.7170731707317073,
+              "recall": 1.0,
+              "true_positives": 147
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 609.632053,
+            "p95": 931.644954
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_5000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 44,
+              "false_positives": 2774,
+              "precision": 0.03479471120389701,
+              "recall": 0.6944444444444444,
+              "true_positives": 100
+            },
+            "sequence_dropout": {
+              "false_negatives": 80,
+              "false_positives": 12,
+              "precision": 0.8481012658227848,
+              "recall": 0.4557823129251701,
+              "true_positives": 67
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 5330.483696,
+            "p95": 5631.666219
+          },
+          "loss_timers_open_at_close": 80
+        },
+        "grace_50_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 44,
+              "false_positives": 2774,
+              "precision": 0.03479471120389701,
+              "recall": 0.6944444444444444,
+              "true_positives": 100
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 92,
+              "precision": 0.6150627615062761,
+              "recall": 1.0,
+              "true_positives": 147
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 459.632053,
+            "p95": 781.644954
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "immediate_gap": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 44,
+              "false_positives": 2774,
+              "precision": 0.03479471120389701,
+              "recall": 0.6944444444444444,
+              "true_positives": 100
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 105,
+              "precision": 0.5833333333333334,
+              "recall": 1.0,
+              "true_positives": 147
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 409.632053,
+            "p95": 731.644954
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "replay_close": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 24
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 36
+            },
+            "late_delivery": {
+              "false_negatives": 44,
+              "false_positives": 2774,
+              "precision": 0.03479471120389701,
+              "recall": 0.6944444444444444,
+              "true_positives": 100
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 12,
+              "precision": 0.9245283018867925,
+              "recall": 1.0,
+              "true_positives": 147
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": 2800.0,
+            "p95": 13000.0
+          },
+          "loss_timers_open_at_close": 0
+        }
+      },
+      "packets_arriving_after_close": 12
+    },
+    "reordering": {
+      "detectors": {
+        "grace_1000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 96
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_200_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 96
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 15,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_5000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 96
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_50_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 96
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 51,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "immediate_gap": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 96
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 59,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "replay_close": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "true_positives": 96
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        }
+      },
+      "packets_arriving_after_close": 0
+    },
+    "very_late": {
+      "detectors": {
+        "grace_1000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 12,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "true_positives": 36
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 36,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_200_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 12,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "true_positives": 36
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 48,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_5000_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 12,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "true_positives": 36
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 12,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "grace_50_ms": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 12,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "true_positives": 36
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 48,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "immediate_gap": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 12,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "true_positives": 36
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 48,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        },
+        "replay_close": {
+          "by_fault": {
+            "conflicting_duplicate": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "duplicate_packet": {
+              "false_negatives": 0,
+              "false_positives": 0,
+              "precision": null,
+              "recall": null,
+              "true_positives": 0
+            },
+            "late_delivery": {
+              "false_negatives": 12,
+              "false_positives": 0,
+              "precision": 1.0,
+              "recall": 0.75,
+              "true_positives": 36
+            },
+            "sequence_dropout": {
+              "false_negatives": 0,
+              "false_positives": 12,
+              "precision": 0.0,
+              "recall": null,
+              "true_positives": 0
+            }
+          },
+          "capture_to_alert_ms": {
+            "p50": null,
+            "p95": null
+          },
+          "loss_timers_open_at_close": 0
+        }
+      },
+      "packets_arriving_after_close": 12
+    }
+  },
+  "seed_count": 12
+}
