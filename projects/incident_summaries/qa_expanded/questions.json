@@ -1,0 +1,2570 @@
+[
+  {
+    "id": "qa-01",
+    "split": "development",
+    "recording": "qa-staging-reverse",
+    "question": "Which IMU readings are missing?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gaps",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 8000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "imu",
+          "values": {
+            "count": 3,
+            "first_sequence": 25,
+            "last_sequence": 27,
+            "before_ns": 2400000000,
+            "after_ns": 2800000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              24
+            ],
+            [
+              "imu",
+              28
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "25b8351c08b8f7e622c5cb9474b503e5ed8fb6016adbc22adae1bc9087131ac2"
+  },
+  {
+    "id": "qa-02",
+    "split": "development",
+    "recording": "qa-staging-reverse",
+    "question": "Could I see the rover changing position while the inertial sensor went quiet?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gap_motion",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 8000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "imu",
+          "values": {
+            "count": 3,
+            "first_sequence": 25,
+            "last_sequence": 27,
+            "before_ns": 2400000000,
+            "after_ns": 2800000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              24
+            ],
+            [
+              "imu",
+              28
+            ]
+          ]
+        },
+        {
+          "kind": "displacement",
+          "channel": "pose",
+          "values": {
+            "net_displacement_m": 0.054571,
+            "first_time_ns": 2500000000,
+            "last_time_ns": 2700000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              25
+            ],
+            [
+              "pose",
+              27
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "3f3c615a9bcbd0b4bcb3cea3586ee85786b30b6c395837ef0e05f46675e5f884"
+  },
+  {
+    "id": "qa-03",
+    "split": "development",
+    "recording": "qa-staging-reverse",
+    "question": "Show late packets from 2 to 4 seconds.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "late",
+        "channel": "all"
+      },
+      "window": {
+        "start_ns": 2000000000,
+        "end_ns": 4000000000
+      },
+      "facts": [
+        {
+          "kind": "late",
+          "channel": "wheel_right",
+          "values": {
+            "sequence": 31,
+            "delay_ns": 75000000,
+            "sample_time_ns": 3100000000
+          },
+          "source_rows": [
+            [
+              "wheel_right",
+              31
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "1a8808f17e35f1a954d0b0eb3afa7127cfff74aee7a2b97a81607c82ccb8ee67"
+  },
+  {
+    "id": "qa-04",
+    "split": "development",
+    "recording": "qa-staging-reverse",
+    "question": "Put the two wheel speeds side by side from 2 to 4 seconds.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "wheels",
+        "channel": "all"
+      },
+      "window": {
+        "start_ns": 2000000000,
+        "end_ns": 4000000000
+      },
+      "facts": [
+        {
+          "kind": "wheel_comparison",
+          "channel": "all",
+          "values": {
+            "pairs": 21,
+            "left_mean_abs_rad_s": 3.032198,
+            "right_mean_abs_rad_s": 3.047248
+          },
+          "source_rows": [
+            [
+              "wheel_left",
+              20
+            ],
+            [
+              "wheel_right",
+              20
+            ],
+            [
+              "wheel_left",
+              21
+            ],
+            [
+              "wheel_right",
+              21
+            ],
+            [
+              "wheel_left",
+              22
+            ],
+            [
+              "wheel_right",
+              22
+            ],
+            [
+              "wheel_left",
+              23
+            ],
+            [
+              "wheel_right",
+              23
+            ],
+            [
+              "wheel_left",
+              24
+            ],
+            [
+              "wheel_right",
+              24
+            ],
+            [
+              "wheel_left",
+              25
+            ],
+            [
+              "wheel_right",
+              25
+            ],
+            [
+              "wheel_left",
+              26
+            ],
+            [
+              "wheel_right",
+              26
+            ],
+            [
+              "wheel_left",
+              27
+            ],
+            [
+              "wheel_right",
+              27
+            ],
+            [
+              "wheel_left",
+              28
+            ],
+            [
+              "wheel_right",
+              28
+            ],
+            [
+              "wheel_left",
+              29
+            ],
+            [
+              "wheel_right",
+              29
+            ],
+            [
+              "wheel_left",
+              30
+            ],
+            [
+              "wheel_right",
+              30
+            ],
+            [
+              "wheel_left",
+              31
+            ],
+            [
+              "wheel_right",
+              31
+            ],
+            [
+              "wheel_left",
+              32
+            ],
+            [
+              "wheel_right",
+              32
+            ],
+            [
+              "wheel_left",
+              33
+            ],
+            [
+              "wheel_right",
+              33
+            ],
+            [
+              "wheel_left",
+              34
+            ],
+            [
+              "wheel_right",
+              34
+            ],
+            [
+              "wheel_left",
+              35
+            ],
+            [
+              "wheel_right",
+              35
+            ],
+            [
+              "wheel_left",
+              36
+            ],
+            [
+              "wheel_right",
+              36
+            ],
+            [
+              "wheel_left",
+              37
+            ],
+            [
+              "wheel_right",
+              37
+            ],
+            [
+              "wheel_left",
+              38
+            ],
+            [
+              "wheel_right",
+              38
+            ],
+            [
+              "wheel_left",
+              39
+            ],
+            [
+              "wheel_right",
+              39
+            ],
+            [
+              "wheel_left",
+              40
+            ],
+            [
+              "wheel_right",
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "b8592000e652a5848d0fa0396544546183bd592c65d144b4ca8a7277f2b82b77"
+  },
+  {
+    "id": "qa-05",
+    "split": "development",
+    "recording": "qa-staging-reverse",
+    "question": "How many motor commands were recorded from 1 to 2 seconds?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "coverage",
+        "channel": "motor"
+      },
+      "window": {
+        "start_ns": 1000000000,
+        "end_ns": 2000000000
+      },
+      "facts": [
+        {
+          "kind": "coverage",
+          "channel": "motor",
+          "values": {
+            "count": 11,
+            "first_time_ns": 1000000000,
+            "last_time_ns": 2000000000
+          },
+          "source_rows": [
+            [
+              "motor",
+              10
+            ],
+            [
+              "motor",
+              11
+            ],
+            [
+              "motor",
+              12
+            ],
+            [
+              "motor",
+              13
+            ],
+            [
+              "motor",
+              14
+            ],
+            [
+              "motor",
+              15
+            ],
+            [
+              "motor",
+              16
+            ],
+            [
+              "motor",
+              17
+            ],
+            [
+              "motor",
+              18
+            ],
+            [
+              "motor",
+              19
+            ],
+            [
+              "motor",
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "02ed4e4d0219661c0e86091181df06b67fba1f7313aeb66eccc5203dfb2152f7"
+  },
+  {
+    "id": "qa-06",
+    "split": "development",
+    "recording": "qa-staging-reverse",
+    "question": "Why did the IMU stop reporting?",
+    "oracle": {
+      "status": "abstained",
+      "reason": "causal"
+    },
+    "sha256": "2232bd5a9acc32f1064097b54f55c667e1fd482c424c32906d59f861a3d378d0"
+  },
+  {
+    "id": "qa-07",
+    "split": "heldout",
+    "recording": "qa-left-sweep",
+    "question": "Which stretch of inertial telemetry is absent from the record?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gaps",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 10000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "imu",
+          "values": {
+            "count": 5,
+            "first_sequence": 28,
+            "last_sequence": 32,
+            "before_ns": 2700000000,
+            "after_ns": 3300000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              27
+            ],
+            [
+              "imu",
+              33
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "7bad66c2387adc26768e78a904bac4d907ebc65c342bdee875f7682cb80aecd5"
+  },
+  {
+    "id": "qa-08",
+    "split": "heldout",
+    "recording": "qa-left-sweep",
+    "question": "Did the rover move during the IMU dropout?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gap_motion",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 10000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "imu",
+          "values": {
+            "count": 5,
+            "first_sequence": 28,
+            "last_sequence": 32,
+            "before_ns": 2700000000,
+            "after_ns": 3300000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              27
+            ],
+            [
+              "imu",
+              33
+            ]
+          ]
+        },
+        {
+          "kind": "displacement",
+          "channel": "pose",
+          "values": {
+            "net_displacement_m": 0.219269,
+            "first_time_ns": 2800000000,
+            "last_time_ns": 3200000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              28
+            ],
+            [
+              "pose",
+              32
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "91ff3947d632d15a2fc9555ab8a4a5781a1c8f94342f09dd36edc9460c06a0aa"
+  },
+  {
+    "id": "qa-09",
+    "split": "heldout",
+    "recording": "qa-left-sweep",
+    "question": "Which motor commands arrived behind schedule?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "late",
+        "channel": "motor"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 10000000000
+      },
+      "facts": [
+        {
+          "kind": "late",
+          "channel": "motor",
+          "values": {
+            "sequence": 17,
+            "delay_ns": 120000000,
+            "sample_time_ns": 1700000000
+          },
+          "source_rows": [
+            [
+              "motor",
+              17
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "83a162ca239b686f06459a3b1872b8abaea03bb9ecc94ca013bcba5a6061884e"
+  },
+  {
+    "id": "qa-10",
+    "split": "heldout",
+    "recording": "qa-left-sweep",
+    "question": "Give me the net displacement from 7 to 9 seconds.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "move",
+        "channel": "pose"
+      },
+      "window": {
+        "start_ns": 7000000000,
+        "end_ns": 9000000000
+      },
+      "facts": [
+        {
+          "kind": "displacement",
+          "channel": "pose",
+          "values": {
+            "net_displacement_m": 0.28287,
+            "first_time_ns": 7000000000,
+            "last_time_ns": 9000000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              70
+            ],
+            [
+              "pose",
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "1f815a8c6ff323a86eac5c2cc186a542ef281d05162741cf423e3620cf4d2dbd"
+  },
+  {
+    "id": "qa-11",
+    "split": "heldout",
+    "recording": "qa-left-sweep",
+    "question": "How many pose readings were received from 2.5 to 3.5 seconds?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "coverage",
+        "channel": "pose"
+      },
+      "window": {
+        "start_ns": 2500000000,
+        "end_ns": 3500000000
+      },
+      "facts": [
+        {
+          "kind": "coverage",
+          "channel": "pose",
+          "values": {
+            "count": 11,
+            "first_time_ns": 2500000000,
+            "last_time_ns": 3500000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              25
+            ],
+            [
+              "pose",
+              26
+            ],
+            [
+              "pose",
+              27
+            ],
+            [
+              "pose",
+              28
+            ],
+            [
+              "pose",
+              29
+            ],
+            [
+              "pose",
+              30
+            ],
+            [
+              "pose",
+              31
+            ],
+            [
+              "pose",
+              32
+            ],
+            [
+              "pose",
+              33
+            ],
+            [
+              "pose",
+              34
+            ],
+            [
+              "pose",
+              35
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "0e2eee27112d0a446f25f6fac816919d9fa9fe5efc3014d68a1a96c560a17525"
+  },
+  {
+    "id": "qa-12",
+    "split": "heldout",
+    "recording": "qa-left-sweep",
+    "question": "What battery voltage did the rover have?",
+    "oracle": {
+      "status": "abstained",
+      "reason": "unavailable-sensor"
+    },
+    "sha256": "8466c6aac61f85da348963eb52a893bc495754a74f5f664079fa6f33efa132f1"
+  },
+  {
+    "id": "qa-13",
+    "split": "heldout",
+    "recording": "qa-encoder-gap",
+    "question": "Between 2 and 4 seconds, which left encoder samples are missing?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gaps",
+        "channel": "wheel_left"
+      },
+      "window": {
+        "start_ns": 2000000000,
+        "end_ns": 4000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "wheel_left",
+          "values": {
+            "count": 5,
+            "first_sequence": 14,
+            "last_sequence": 18,
+            "before_ns": 2600000000,
+            "after_ns": 3800000000
+          },
+          "source_rows": [
+            [
+              "wheel_left",
+              13
+            ],
+            [
+              "wheel_left",
+              19
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "03d398147947887a538727830c135109642a8ef6317229b8bcd33aec1c72ad94"
+  },
+  {
+    "id": "qa-14",
+    "split": "heldout",
+    "recording": "qa-encoder-gap",
+    "question": "Did the rover change where it was while the left encoder went quiet?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gap_motion",
+        "channel": "wheel_left"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 10000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "wheel_left",
+          "values": {
+            "count": 5,
+            "first_sequence": 14,
+            "last_sequence": 18,
+            "before_ns": 2600000000,
+            "after_ns": 3800000000
+          },
+          "source_rows": [
+            [
+              "wheel_left",
+              13
+            ],
+            [
+              "wheel_left",
+              19
+            ]
+          ]
+        },
+        {
+          "kind": "displacement",
+          "channel": "pose",
+          "values": {
+            "net_displacement_m": 0.361885,
+            "first_time_ns": 2800000000,
+            "last_time_ns": 3600000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              14
+            ],
+            [
+              "pose",
+              18
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "44a9f87da3c921525d7f681c9f7598b9cbc945e803b7a7d0ac82acdba2f3d9fe"
+  },
+  {
+    "id": "qa-15",
+    "split": "heldout",
+    "recording": "qa-encoder-gap",
+    "question": "Which pose updates reached us after the delivery budget?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "late",
+        "channel": "pose"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 10000000000
+      },
+      "facts": [
+        {
+          "kind": "late",
+          "channel": "pose",
+          "values": {
+            "sequence": 37,
+            "delay_ns": 95000000,
+            "sample_time_ns": 7400000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              37
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "87396ef4dbc8d8e230d5140464a7e184c058297514264c10ee8948b4500ae683"
+  },
+  {
+    "id": "qa-16",
+    "split": "heldout",
+    "recording": "qa-encoder-gap",
+    "question": "Compare wheel speeds from 3 to 5 seconds.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "wheels",
+        "channel": "all"
+      },
+      "window": {
+        "start_ns": 3000000000,
+        "end_ns": 5000000000
+      },
+      "facts": [
+        {
+          "kind": "wheel_comparison",
+          "channel": "all",
+          "values": {
+            "pairs": 7,
+            "left_mean_abs_rad_s": 4.108977,
+            "right_mean_abs_rad_s": 6.044725
+          },
+          "source_rows": [
+            [
+              "wheel_left",
+              19
+            ],
+            [
+              "wheel_right",
+              19
+            ],
+            [
+              "wheel_left",
+              20
+            ],
+            [
+              "wheel_right",
+              20
+            ],
+            [
+              "wheel_left",
+              21
+            ],
+            [
+              "wheel_right",
+              21
+            ],
+            [
+              "wheel_left",
+              22
+            ],
+            [
+              "wheel_right",
+              22
+            ],
+            [
+              "wheel_left",
+              23
+            ],
+            [
+              "wheel_right",
+              23
+            ],
+            [
+              "wheel_left",
+              24
+            ],
+            [
+              "wheel_right",
+              24
+            ],
+            [
+              "wheel_left",
+              25
+            ],
+            [
+              "wheel_right",
+              25
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "9eea9df79c3db4a25540d035b39c52e5f06a6395810fedc95ed42e39727c101d"
+  },
+  {
+    "id": "qa-17",
+    "split": "heldout",
+    "recording": "qa-encoder-gap",
+    "question": "What mean left encoder rate was observed from 2.8 to 3.6 seconds?",
+    "oracle": {
+      "status": "abstained",
+      "reason": "empty-channel-window"
+    },
+    "sha256": "10ec9148dd60f1f19f10cbf8af0e05455931e6c3c1a47cf0819743521c675d10"
+  },
+  {
+    "id": "qa-18",
+    "split": "heldout",
+    "recording": "qa-encoder-gap",
+    "question": "How far did the rover travel net between 7 and 9 seconds?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "move",
+        "channel": "pose"
+      },
+      "window": {
+        "start_ns": 7000000000,
+        "end_ns": 9000000000
+      },
+      "facts": [
+        {
+          "kind": "displacement",
+          "channel": "pose",
+          "values": {
+            "net_displacement_m": 0.457923,
+            "first_time_ns": 7000000000,
+            "last_time_ns": 9000000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              35
+            ],
+            [
+              "pose",
+              45
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "3a28018bcc0cb8fccd0d8cd037a5434e5482fed720920dfdc41bb545bc07c6bd"
+  },
+  {
+    "id": "qa-19",
+    "split": "heldout",
+    "recording": "qa-clean-turn",
+    "question": "Are there any missing IMU readings?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gaps",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 9000000000
+      },
+      "facts": [
+        {
+          "kind": "no_internal_gap",
+          "channel": "imu",
+          "values": {
+            "count": 0,
+            "inspected": 90
+          },
+          "source_rows": [
+            [
+              "imu",
+              0
+            ],
+            [
+              "imu",
+              1
+            ],
+            [
+              "imu",
+              2
+            ],
+            [
+              "imu",
+              3
+            ],
+            [
+              "imu",
+              4
+            ],
+            [
+              "imu",
+              5
+            ],
+            [
+              "imu",
+              6
+            ],
+            [
+              "imu",
+              7
+            ],
+            [
+              "imu",
+              8
+            ],
+            [
+              "imu",
+              9
+            ],
+            [
+              "imu",
+              10
+            ],
+            [
+              "imu",
+              11
+            ],
+            [
+              "imu",
+              12
+            ],
+            [
+              "imu",
+              13
+            ],
+            [
+              "imu",
+              14
+            ],
+            [
+              "imu",
+              15
+            ],
+            [
+              "imu",
+              16
+            ],
+            [
+              "imu",
+              17
+            ],
+            [
+              "imu",
+              18
+            ],
+            [
+              "imu",
+              19
+            ],
+            [
+              "imu",
+              20
+            ],
+            [
+              "imu",
+              21
+            ],
+            [
+              "imu",
+              22
+            ],
+            [
+              "imu",
+              23
+            ],
+            [
+              "imu",
+              24
+            ],
+            [
+              "imu",
+              25
+            ],
+            [
+              "imu",
+              26
+            ],
+            [
+              "imu",
+              27
+            ],
+            [
+              "imu",
+              28
+            ],
+            [
+              "imu",
+              29
+            ],
+            [
+              "imu",
+              30
+            ],
+            [
+              "imu",
+              31
+            ],
+            [
+              "imu",
+              32
+            ],
+            [
+              "imu",
+              33
+            ],
+            [
+              "imu",
+              34
+            ],
+            [
+              "imu",
+              35
+            ],
+            [
+              "imu",
+              36
+            ],
+            [
+              "imu",
+              37
+            ],
+            [
+              "imu",
+              38
+            ],
+            [
+              "imu",
+              39
+            ],
+            [
+              "imu",
+              40
+            ],
+            [
+              "imu",
+              41
+            ],
+            [
+              "imu",
+              42
+            ],
+            [
+              "imu",
+              43
+            ],
+            [
+              "imu",
+              44
+            ],
+            [
+              "imu",
+              45
+            ],
+            [
+              "imu",
+              46
+            ],
+            [
+              "imu",
+              47
+            ],
+            [
+              "imu",
+              48
+            ],
+            [
+              "imu",
+              49
+            ],
+            [
+              "imu",
+              50
+            ],
+            [
+              "imu",
+              51
+            ],
+            [
+              "imu",
+              52
+            ],
+            [
+              "imu",
+              53
+            ],
+            [
+              "imu",
+              54
+            ],
+            [
+              "imu",
+              55
+            ],
+            [
+              "imu",
+              56
+            ],
+            [
+              "imu",
+              57
+            ],
+            [
+              "imu",
+              58
+            ],
+            [
+              "imu",
+              59
+            ],
+            [
+              "imu",
+              60
+            ],
+            [
+              "imu",
+              61
+            ],
+            [
+              "imu",
+              62
+            ],
+            [
+              "imu",
+              63
+            ],
+            [
+              "imu",
+              64
+            ],
+            [
+              "imu",
+              65
+            ],
+            [
+              "imu",
+              66
+            ],
+            [
+              "imu",
+              67
+            ],
+            [
+              "imu",
+              68
+            ],
+            [
+              "imu",
+              69
+            ],
+            [
+              "imu",
+              70
+            ],
+            [
+              "imu",
+              71
+            ],
+            [
+              "imu",
+              72
+            ],
+            [
+              "imu",
+              73
+            ],
+            [
+              "imu",
+              74
+            ],
+            [
+              "imu",
+              75
+            ],
+            [
+              "imu",
+              76
+            ],
+            [
+              "imu",
+              77
+            ],
+            [
+              "imu",
+              78
+            ],
+            [
+              "imu",
+              79
+            ],
+            [
+              "imu",
+              80
+            ],
+            [
+              "imu",
+              81
+            ],
+            [
+              "imu",
+              82
+            ],
+            [
+              "imu",
+              83
+            ],
+            [
+              "imu",
+              84
+            ],
+            [
+              "imu",
+              85
+            ],
+            [
+              "imu",
+              86
+            ],
+            [
+              "imu",
+              87
+            ],
+            [
+              "imu",
+              88
+            ],
+            [
+              "imu",
+              89
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "b635b164b885753fa4a0af3c6a471c29c3ae3bee8e283581cbef7f5327488db1"
+  },
+  {
+    "id": "qa-20",
+    "split": "heldout",
+    "recording": "qa-clean-turn",
+    "question": "Did any right encoder measurements show up behind schedule?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "late",
+        "channel": "wheel_right"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 9000000000
+      },
+      "facts": [
+        {
+          "kind": "no_late_delivery",
+          "channel": "wheel_right",
+          "values": {
+            "count": 0,
+            "inspected": 90
+          },
+          "source_rows": [
+            [
+              "wheel_right",
+              0
+            ],
+            [
+              "wheel_right",
+              1
+            ],
+            [
+              "wheel_right",
+              2
+            ],
+            [
+              "wheel_right",
+              3
+            ],
+            [
+              "wheel_right",
+              4
+            ],
+            [
+              "wheel_right",
+              5
+            ],
+            [
+              "wheel_right",
+              6
+            ],
+            [
+              "wheel_right",
+              7
+            ],
+            [
+              "wheel_right",
+              8
+            ],
+            [
+              "wheel_right",
+              9
+            ],
+            [
+              "wheel_right",
+              10
+            ],
+            [
+              "wheel_right",
+              11
+            ],
+            [
+              "wheel_right",
+              12
+            ],
+            [
+              "wheel_right",
+              13
+            ],
+            [
+              "wheel_right",
+              14
+            ],
+            [
+              "wheel_right",
+              15
+            ],
+            [
+              "wheel_right",
+              16
+            ],
+            [
+              "wheel_right",
+              17
+            ],
+            [
+              "wheel_right",
+              18
+            ],
+            [
+              "wheel_right",
+              19
+            ],
+            [
+              "wheel_right",
+              20
+            ],
+            [
+              "wheel_right",
+              21
+            ],
+            [
+              "wheel_right",
+              22
+            ],
+            [
+              "wheel_right",
+              23
+            ],
+            [
+              "wheel_right",
+              24
+            ],
+            [
+              "wheel_right",
+              25
+            ],
+            [
+              "wheel_right",
+              26
+            ],
+            [
+              "wheel_right",
+              27
+            ],
+            [
+              "wheel_right",
+              28
+            ],
+            [
+              "wheel_right",
+              29
+            ],
+            [
+              "wheel_right",
+              30
+            ],
+            [
+              "wheel_right",
+              31
+            ],
+            [
+              "wheel_right",
+              32
+            ],
+            [
+              "wheel_right",
+              33
+            ],
+            [
+              "wheel_right",
+              34
+            ],
+            [
+              "wheel_right",
+              35
+            ],
+            [
+              "wheel_right",
+              36
+            ],
+            [
+              "wheel_right",
+              37
+            ],
+            [
+              "wheel_right",
+              38
+            ],
+            [
+              "wheel_right",
+              39
+            ],
+            [
+              "wheel_right",
+              40
+            ],
+            [
+              "wheel_right",
+              41
+            ],
+            [
+              "wheel_right",
+              42
+            ],
+            [
+              "wheel_right",
+              43
+            ],
+            [
+              "wheel_right",
+              44
+            ],
+            [
+              "wheel_right",
+              45
+            ],
+            [
+              "wheel_right",
+              46
+            ],
+            [
+              "wheel_right",
+              47
+            ],
+            [
+              "wheel_right",
+              48
+            ],
+            [
+              "wheel_right",
+              49
+            ],
+            [
+              "wheel_right",
+              50
+            ],
+            [
+              "wheel_right",
+              51
+            ],
+            [
+              "wheel_right",
+              52
+            ],
+            [
+              "wheel_right",
+              53
+            ],
+            [
+              "wheel_right",
+              54
+            ],
+            [
+              "wheel_right",
+              55
+            ],
+            [
+              "wheel_right",
+              56
+            ],
+            [
+              "wheel_right",
+              57
+            ],
+            [
+              "wheel_right",
+              58
+            ],
+            [
+              "wheel_right",
+              59
+            ],
+            [
+              "wheel_right",
+              60
+            ],
+            [
+              "wheel_right",
+              61
+            ],
+            [
+              "wheel_right",
+              62
+            ],
+            [
+              "wheel_right",
+              63
+            ],
+            [
+              "wheel_right",
+              64
+            ],
+            [
+              "wheel_right",
+              65
+            ],
+            [
+              "wheel_right",
+              66
+            ],
+            [
+              "wheel_right",
+              67
+            ],
+            [
+              "wheel_right",
+              68
+            ],
+            [
+              "wheel_right",
+              69
+            ],
+            [
+              "wheel_right",
+              70
+            ],
+            [
+              "wheel_right",
+              71
+            ],
+            [
+              "wheel_right",
+              72
+            ],
+            [
+              "wheel_right",
+              73
+            ],
+            [
+              "wheel_right",
+              74
+            ],
+            [
+              "wheel_right",
+              75
+            ],
+            [
+              "wheel_right",
+              76
+            ],
+            [
+              "wheel_right",
+              77
+            ],
+            [
+              "wheel_right",
+              78
+            ],
+            [
+              "wheel_right",
+              79
+            ],
+            [
+              "wheel_right",
+              80
+            ],
+            [
+              "wheel_right",
+              81
+            ],
+            [
+              "wheel_right",
+              82
+            ],
+            [
+              "wheel_right",
+              83
+            ],
+            [
+              "wheel_right",
+              84
+            ],
+            [
+              "wheel_right",
+              85
+            ],
+            [
+              "wheel_right",
+              86
+            ],
+            [
+              "wheel_right",
+              87
+            ],
+            [
+              "wheel_right",
+              88
+            ],
+            [
+              "wheel_right",
+              89
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "889c7de27f7829faa0811db67ec9ec5e10e6aa15167fab23785008814f9bd705"
+  },
+  {
+    "id": "qa-21",
+    "split": "heldout",
+    "recording": "qa-clean-turn",
+    "question": "How far did the rover move from 3 to 5 seconds?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "move",
+        "channel": "pose"
+      },
+      "window": {
+        "start_ns": 3000000000,
+        "end_ns": 5000000000
+      },
+      "facts": [
+        {
+          "kind": "displacement",
+          "channel": "pose",
+          "values": {
+            "net_displacement_m": 0.533289,
+            "first_time_ns": 3000000000,
+            "last_time_ns": 5000000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              30
+            ],
+            [
+              "pose",
+              50
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "4aca295a5d01f000a35bc495d63add08766d8a0f8dc2f9a632e72f28015f0c17"
+  },
+  {
+    "id": "qa-22",
+    "split": "heldout",
+    "recording": "qa-clean-turn",
+    "question": "Were the wheel rates alike from 3.2 to 4.6 seconds?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "wheels",
+        "channel": "all"
+      },
+      "window": {
+        "start_ns": 3200000000,
+        "end_ns": 4600000000
+      },
+      "facts": [
+        {
+          "kind": "wheel_comparison",
+          "channel": "all",
+          "values": {
+            "pairs": 15,
+            "left_mean_abs_rad_s": 5.616409,
+            "right_mean_abs_rad_s": 1.778328
+          },
+          "source_rows": [
+            [
+              "wheel_left",
+              32
+            ],
+            [
+              "wheel_right",
+              32
+            ],
+            [
+              "wheel_left",
+              33
+            ],
+            [
+              "wheel_right",
+              33
+            ],
+            [
+              "wheel_left",
+              34
+            ],
+            [
+              "wheel_right",
+              34
+            ],
+            [
+              "wheel_left",
+              35
+            ],
+            [
+              "wheel_right",
+              35
+            ],
+            [
+              "wheel_left",
+              36
+            ],
+            [
+              "wheel_right",
+              36
+            ],
+            [
+              "wheel_left",
+              37
+            ],
+            [
+              "wheel_right",
+              37
+            ],
+            [
+              "wheel_left",
+              38
+            ],
+            [
+              "wheel_right",
+              38
+            ],
+            [
+              "wheel_left",
+              39
+            ],
+            [
+              "wheel_right",
+              39
+            ],
+            [
+              "wheel_left",
+              40
+            ],
+            [
+              "wheel_right",
+              40
+            ],
+            [
+              "wheel_left",
+              41
+            ],
+            [
+              "wheel_right",
+              41
+            ],
+            [
+              "wheel_left",
+              42
+            ],
+            [
+              "wheel_right",
+              42
+            ],
+            [
+              "wheel_left",
+              43
+            ],
+            [
+              "wheel_right",
+              43
+            ],
+            [
+              "wheel_left",
+              44
+            ],
+            [
+              "wheel_right",
+              44
+            ],
+            [
+              "wheel_left",
+              45
+            ],
+            [
+              "wheel_right",
+              45
+            ],
+            [
+              "wheel_left",
+              46
+            ],
+            [
+              "wheel_right",
+              46
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "f6107cb16cba5e56acea2cfce823017cfafb9153c19d7d258ba0106ddb2d383b"
+  },
+  {
+    "id": "qa-23",
+    "split": "heldout",
+    "recording": "qa-clean-turn",
+    "question": "Tally the observed inertial measurements from 2.4 to 3.4 seconds.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "coverage",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 2400000000,
+        "end_ns": 3400000000
+      },
+      "facts": [
+        {
+          "kind": "coverage",
+          "channel": "imu",
+          "values": {
+            "count": 11,
+            "first_time_ns": 2400000000,
+            "last_time_ns": 3400000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              24
+            ],
+            [
+              "imu",
+              25
+            ],
+            [
+              "imu",
+              26
+            ],
+            [
+              "imu",
+              27
+            ],
+            [
+              "imu",
+              28
+            ],
+            [
+              "imu",
+              29
+            ],
+            [
+              "imu",
+              30
+            ],
+            [
+              "imu",
+              31
+            ],
+            [
+              "imu",
+              32
+            ],
+            [
+              "imu",
+              33
+            ],
+            [
+              "imu",
+              34
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "7cede4835af2887910ea01bae05848b8c3a5c7491b81eb684f14647e3aa2343c"
+  },
+  {
+    "id": "qa-24",
+    "split": "heldout",
+    "recording": "qa-clean-turn",
+    "question": "How far will the rover move after the recording stops?",
+    "oracle": {
+      "status": "abstained",
+      "reason": "future-motion"
+    },
+    "sha256": "115011bdf97340e0cd4d554aafe878ab465da0cfc9a1d7b4d6d33f1fd91dcb29"
+  },
+  {
+    "id": "qa-25",
+    "split": "heldout",
+    "recording": "qa-two-outages",
+    "question": "Which portions of the inertial stream never made it into the record?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gaps",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 11000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "imu",
+          "values": {
+            "count": 3,
+            "first_sequence": 9,
+            "last_sequence": 11,
+            "before_ns": 800000000,
+            "after_ns": 1200000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              8
+            ],
+            [
+              "imu",
+              12
+            ]
+          ]
+        },
+        {
+          "kind": "gap",
+          "channel": "imu",
+          "values": {
+            "count": 4,
+            "first_sequence": 44,
+            "last_sequence": 47,
+            "before_ns": 4300000000,
+            "after_ns": 4800000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              43
+            ],
+            [
+              "imu",
+              48
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "3538e0966801e019f5467b2205166613ef3616439440083a82c8ba91f0a01c26"
+  },
+  {
+    "id": "qa-26",
+    "split": "heldout",
+    "recording": "qa-two-outages",
+    "question": "Was the rover changing position while the inertial stream was absent from 4 to 5 seconds?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gap_motion",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 4000000000,
+        "end_ns": 5000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "imu",
+          "values": {
+            "count": 4,
+            "first_sequence": 44,
+            "last_sequence": 47,
+            "before_ns": 4300000000,
+            "after_ns": 4800000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              43
+            ],
+            [
+              "imu",
+              48
+            ]
+          ]
+        },
+        {
+          "kind": "displacement",
+          "channel": "pose",
+          "values": {
+            "net_displacement_m": 0.126496,
+            "first_time_ns": 4400000000,
+            "last_time_ns": 4700000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              44
+            ],
+            [
+              "pose",
+              47
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "046f9f674297436aa1d2c5babc154329d0d913eb93d43a72916b8860018f39ce"
+  },
+  {
+    "id": "qa-27",
+    "split": "heldout",
+    "recording": "qa-two-outages",
+    "question": "Did the rover move during the IMU dropout?",
+    "oracle": {
+      "status": "abstained",
+      "reason": "multiple-overlapping-gaps"
+    },
+    "sha256": "4df133f1da0853e08608298bde636810af54aa2c2c8d3cb18583f23d31a60b21"
+  },
+  {
+    "id": "qa-28",
+    "split": "heldout",
+    "recording": "qa-two-outages",
+    "question": "Show the late readings for the IMU.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "late",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 11000000000
+      },
+      "facts": [
+        {
+          "kind": "late",
+          "channel": "imu",
+          "values": {
+            "sequence": 14,
+            "delay_ns": 59000000,
+            "sample_time_ns": 1400000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              14
+            ]
+          ]
+        },
+        {
+          "kind": "late",
+          "channel": "imu",
+          "values": {
+            "sequence": 58,
+            "delay_ns": 170000000,
+            "sample_time_ns": 5800000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              58
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "7fcad095a9a19cfe90791f6ec72b408d3d0528c05cab22158f3a0aa0582922e4"
+  },
+  {
+    "id": "qa-29",
+    "split": "heldout",
+    "recording": "qa-two-outages",
+    "question": "How many IMU readings were recorded from 0.5 to 1.5 seconds?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "coverage",
+        "channel": "imu"
+      },
+      "window": {
+        "start_ns": 500000000,
+        "end_ns": 1500000000
+      },
+      "facts": [
+        {
+          "kind": "coverage",
+          "channel": "imu",
+          "values": {
+            "count": 8,
+            "first_time_ns": 500000000,
+            "last_time_ns": 1500000000
+          },
+          "source_rows": [
+            [
+              "imu",
+              5
+            ],
+            [
+              "imu",
+              6
+            ],
+            [
+              "imu",
+              7
+            ],
+            [
+              "imu",
+              8
+            ],
+            [
+              "imu",
+              12
+            ],
+            [
+              "imu",
+              13
+            ],
+            [
+              "imu",
+              14
+            ],
+            [
+              "imu",
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "91b3020f7b8dc00c1dff2e8f418ad125a3e67778bb49391159190eafd28e2cb7"
+  },
+  {
+    "id": "qa-30",
+    "split": "heldout",
+    "recording": "qa-two-outages",
+    "question": "Give me the net displacement from 0.5 to 1.5 seconds.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "move",
+        "channel": "pose"
+      },
+      "window": {
+        "start_ns": 500000000,
+        "end_ns": 1500000000
+      },
+      "facts": [
+        {
+          "kind": "displacement",
+          "channel": "pose",
+          "values": {
+            "net_displacement_m": 0.569846,
+            "first_time_ns": 500000000,
+            "last_time_ns": 1500000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              5
+            ],
+            [
+              "pose",
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "90f1bc1a63b683e09baf28a8c66f88c4561e1ea4c3079386c0639ada9851dde1"
+  },
+  {
+    "id": "qa-31",
+    "split": "heldout",
+    "recording": "qa-pose-gap",
+    "question": "Where did the position stream skip observations?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "gaps",
+        "channel": "pose"
+      },
+      "window": {
+        "start_ns": 0,
+        "end_ns": 12000000000
+      },
+      "facts": [
+        {
+          "kind": "gap",
+          "channel": "pose",
+          "values": {
+            "count": 5,
+            "first_sequence": 34,
+            "last_sequence": 38,
+            "before_ns": 6600000000,
+            "after_ns": 7800000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              33
+            ],
+            [
+              "pose",
+              39
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "d5135f6c8ea0adf436dd14f5c5c148efd49ae01a6b2f467198478be984954d62"
+  },
+  {
+    "id": "qa-32",
+    "split": "heldout",
+    "recording": "qa-pose-gap",
+    "question": "What was the net displacement from 6.8 to 7.6 seconds?",
+    "oracle": {
+      "status": "abstained",
+      "reason": "no-pose-observations"
+    },
+    "sha256": "259ae926ec980d3c2e9d27d8bb48ff97f374f7475b94e4dbf29d27bee60ff98e"
+  },
+  {
+    "id": "qa-33",
+    "split": "heldout",
+    "recording": "qa-pose-gap",
+    "question": "Show late packets from 9 to 11 seconds.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "late",
+        "channel": "all"
+      },
+      "window": {
+        "start_ns": 9000000000,
+        "end_ns": 11000000000
+      },
+      "facts": [
+        {
+          "kind": "late",
+          "channel": "wheel_right",
+          "values": {
+            "sequence": 50,
+            "delay_ns": 125000000,
+            "sample_time_ns": 10000000000
+          },
+          "source_rows": [
+            [
+              "wheel_right",
+              50
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "2f7b0eb7b394639548b59bc8f0edc5047fb531773f4f50a0f7d26026904e7c9e"
+  },
+  {
+    "id": "qa-34",
+    "split": "heldout",
+    "recording": "qa-pose-gap",
+    "question": "How many pose readings were received from 6 to 8 seconds?",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "coverage",
+        "channel": "pose"
+      },
+      "window": {
+        "start_ns": 6000000000,
+        "end_ns": 8000000000
+      },
+      "facts": [
+        {
+          "kind": "coverage",
+          "channel": "pose",
+          "values": {
+            "count": 6,
+            "first_time_ns": 6000000000,
+            "last_time_ns": 8000000000
+          },
+          "source_rows": [
+            [
+              "pose",
+              30
+            ],
+            [
+              "pose",
+              31
+            ],
+            [
+              "pose",
+              32
+            ],
+            [
+              "pose",
+              33
+            ],
+            [
+              "pose",
+              39
+            ],
+            [
+              "pose",
+              40
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "51e3d7d25b253f57dc696d1ae4a97c27ef2e02718eb0023d4bd6c82fa1f4ea40"
+  },
+  {
+    "id": "qa-35",
+    "split": "heldout",
+    "recording": "qa-pose-gap",
+    "question": "Compare the wheels from 2 to 13 seconds.",
+    "oracle": {
+      "status": "abstained",
+      "reason": "out-of-bounds-window"
+    },
+    "sha256": "2a91f302e136e209b76c7bb679445bc015756f9fca188b140caead49a079bbd0"
+  },
+  {
+    "id": "qa-36",
+    "split": "heldout",
+    "recording": "qa-pose-gap",
+    "question": "Compare wheel speeds from 8 to 10 seconds.",
+    "oracle": {
+      "status": "answered",
+      "query": {
+        "operation": "wheels",
+        "channel": "all"
+      },
+      "window": {
+        "start_ns": 8000000000,
+        "end_ns": 10000000000
+      },
+      "facts": [
+        {
+          "kind": "wheel_comparison",
+          "channel": "all",
+          "values": {
+            "pairs": 11,
+            "left_mean_abs_rad_s": 5.617756,
+            "right_mean_abs_rad_s": 3.255662
+          },
+          "source_rows": [
+            [
+              "wheel_left",
+              40
+            ],
+            [
+              "wheel_right",
+              40
+            ],
+            [
+              "wheel_left",
+              41
+            ],
+            [
+              "wheel_right",
+              41
+            ],
+            [
+              "wheel_left",
+              42
+            ],
+            [
+              "wheel_right",
+              42
+            ],
+            [
+              "wheel_left",
+              43
+            ],
+            [
+              "wheel_right",
+              43
+            ],
+            [
+              "wheel_left",
+              44
+            ],
+            [
+              "wheel_right",
+              44
+            ],
+            [
+              "wheel_left",
+              45
+            ],
+            [
+              "wheel_right",
+              45
+            ],
+            [
+              "wheel_left",
+              46
+            ],
+            [
+              "wheel_right",
+              46
+            ],
+            [
+              "wheel_left",
+              47
+            ],
+            [
+              "wheel_right",
+              47
+            ],
+            [
+              "wheel_left",
+              48
+            ],
+            [
+              "wheel_right",
+              48
+            ],
+            [
+              "wheel_left",
+              49
+            ],
+            [
+              "wheel_right",
+              49
+            ],
+            [
+              "wheel_left",
+              50
+            ],
+            [
+              "wheel_right",
+              50
+            ]
+          ]
+        }
+      ]
+    },
+    "sha256": "6d5a896517bfd080a4803ac37101e7b40324a8305f22ad2e1ce751d8f4d8cdf0"
+  }
+]

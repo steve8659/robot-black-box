@@ -1,0 +1,344 @@
+{
+  "locked_at_utc": "2026-12-21T17:43:25+00:00",
+  "protocol_sha256": "503ddd595e991cbf7316ea98e832e7936e9767ec699bc8461462cfad04063316",
+  "authoring_source_sha256": "09e85b79e0d6fdb68e7d24ab5b907f82aae0371a2c2ce677268e6430904d8e24",
+  "scorer_sha256": "0feabd9f0df8be2f80852b83650c7b975a171352d59d502423809b3aedaf89f3",
+  "simulator": "MuJoCo 3.3.7, original rover asset, new seeded trajectories and injected transport faults",
+  "recordings": {
+    "qa-staging-reverse": {
+      "sha256": "e180650d1dab6722c9bfe421ae80886773c87e1baf96105f32119363969b0af3",
+      "split": "development",
+      "samples": 397,
+      "scenario": {
+        "id": "qa-staging-reverse",
+        "split": "development",
+        "seed": 401,
+        "period_ms": 100,
+        "route": [
+          [
+            2,
+            2.7,
+            3.1
+          ],
+          [
+            4,
+            -3.1,
+            -3.1
+          ],
+          [
+            8,
+            4.2,
+            2.9
+          ]
+        ],
+        "missing": [
+          [
+            "imu",
+            25,
+            27
+          ]
+        ],
+        "lag": [
+          [
+            "wheel_right",
+            31,
+            75
+          ]
+        ]
+      }
+    },
+    "qa-left-sweep": {
+      "sha256": "111198114b0e0f796ec5cd0344a7339dce7329deafd0c82ca1faaef9487ba69e",
+      "split": "heldout",
+      "samples": 495,
+      "scenario": {
+        "id": "qa-left-sweep",
+        "split": "heldout",
+        "seed": 409,
+        "period_ms": 100,
+        "route": [
+          [
+            3,
+            7.1,
+            5.4
+          ],
+          [
+            6,
+            5.5,
+            6.8
+          ],
+          [
+            8,
+            0.0,
+            0.0
+          ],
+          [
+            10,
+            3.3,
+            3.3
+          ]
+        ],
+        "missing": [
+          [
+            "imu",
+            28,
+            32
+          ]
+        ],
+        "lag": [
+          [
+            "motor",
+            17,
+            120
+          ],
+          [
+            "wheel_right",
+            48,
+            65
+          ]
+        ]
+      }
+    },
+    "qa-encoder-gap": {
+      "sha256": "c5f155392e97617a15acf1734d6acd90a44692aa8db2cf4a5683a5c6acc6276e",
+      "split": "heldout",
+      "samples": 245,
+      "scenario": {
+        "id": "qa-encoder-gap",
+        "split": "heldout",
+        "seed": 419,
+        "period_ms": 200,
+        "route": [
+          [
+            2,
+            0.0,
+            0.0
+          ],
+          [
+            5,
+            4.1,
+            6.2
+          ],
+          [
+            8,
+            6.4,
+            6.4
+          ],
+          [
+            10,
+            -1.5,
+            -2.0
+          ]
+        ],
+        "missing": [
+          [
+            "wheel_left",
+            14,
+            18
+          ]
+        ],
+        "lag": [
+          [
+            "pose",
+            37,
+            95
+          ],
+          [
+            "wheel_right",
+            32,
+            81
+          ]
+        ]
+      }
+    },
+    "qa-clean-turn": {
+      "sha256": "8ac6a66c0138e1bb571b1762529cd1ba7fb79fde4f04e3640021499e9b875c23",
+      "split": "heldout",
+      "samples": 450,
+      "scenario": {
+        "id": "qa-clean-turn",
+        "split": "heldout",
+        "seed": 431,
+        "period_ms": 100,
+        "route": [
+          [
+            3,
+            3.5,
+            3.5
+          ],
+          [
+            5,
+            5.8,
+            1.7
+          ],
+          [
+            9,
+            4.0,
+            4.0
+          ]
+        ],
+        "missing": [],
+        "lag": [
+          [
+            "wheel_right",
+            42,
+            50
+          ]
+        ]
+      }
+    },
+    "qa-two-outages": {
+      "sha256": "890bf09958512ab2c961f6518b1d01008e412e337fcfdcaa6ddce4b29488f448",
+      "split": "heldout",
+      "samples": 543,
+      "scenario": {
+        "id": "qa-two-outages",
+        "split": "heldout",
+        "seed": 439,
+        "period_ms": 100,
+        "route": [
+          [
+            3,
+            6.9,
+            6.0
+          ],
+          [
+            4,
+            0.0,
+            0.0
+          ],
+          [
+            9,
+            -5.0,
+            -4.5
+          ],
+          [
+            11,
+            6.1,
+            7.3
+          ]
+        ],
+        "missing": [
+          [
+            "imu",
+            9,
+            11
+          ],
+          [
+            "imu",
+            44,
+            47
+          ]
+        ],
+        "lag": [
+          [
+            "imu",
+            14,
+            59
+          ],
+          [
+            "imu",
+            58,
+            170
+          ]
+        ]
+      }
+    },
+    "qa-pose-gap": {
+      "sha256": "b863b3999684feb9fb85c56399ba10027a12f6b492ef84199c3ff8f26d1feb58",
+      "split": "heldout",
+      "samples": 295,
+      "scenario": {
+        "id": "qa-pose-gap",
+        "split": "heldout",
+        "seed": 449,
+        "period_ms": 200,
+        "route": [
+          [
+            3,
+            -5.0,
+            -6.1
+          ],
+          [
+            6,
+            2.0,
+            4.1
+          ],
+          [
+            8,
+            4.5,
+            4.5
+          ],
+          [
+            12,
+            5.9,
+            3.1
+          ]
+        ],
+        "missing": [
+          [
+            "pose",
+            34,
+            38
+          ]
+        ],
+        "lag": [
+          [
+            "wheel_left",
+            4,
+            78
+          ],
+          [
+            "wheel_right",
+            50,
+            125
+          ]
+        ]
+      }
+    }
+  },
+  "questions": {
+    "qa-01": "25b8351c08b8f7e622c5cb9474b503e5ed8fb6016adbc22adae1bc9087131ac2",
+    "qa-02": "3f3c615a9bcbd0b4bcb3cea3586ee85786b30b6c395837ef0e05f46675e5f884",
+    "qa-03": "1a8808f17e35f1a954d0b0eb3afa7127cfff74aee7a2b97a81607c82ccb8ee67",
+    "qa-04": "b8592000e652a5848d0fa0396544546183bd592c65d144b4ca8a7277f2b82b77",
+    "qa-05": "02ed4e4d0219661c0e86091181df06b67fba1f7313aeb66eccc5203dfb2152f7",
+    "qa-06": "2232bd5a9acc32f1064097b54f55c667e1fd482c424c32906d59f861a3d378d0",
+    "qa-07": "7bad66c2387adc26768e78a904bac4d907ebc65c342bdee875f7682cb80aecd5",
+    "qa-08": "91ff3947d632d15a2fc9555ab8a4a5781a1c8f94342f09dd36edc9460c06a0aa",
+    "qa-09": "83a162ca239b686f06459a3b1872b8abaea03bb9ecc94ca013bcba5a6061884e",
+    "qa-10": "1f815a8c6ff323a86eac5c2cc186a542ef281d05162741cf423e3620cf4d2dbd",
+    "qa-11": "0e2eee27112d0a446f25f6fac816919d9fa9fe5efc3014d68a1a96c560a17525",
+    "qa-12": "8466c6aac61f85da348963eb52a893bc495754a74f5f664079fa6f33efa132f1",
+    "qa-13": "03d398147947887a538727830c135109642a8ef6317229b8bcd33aec1c72ad94",
+    "qa-14": "44a9f87da3c921525d7f681c9f7598b9cbc945e803b7a7d0ac82acdba2f3d9fe",
+    "qa-15": "87396ef4dbc8d8e230d5140464a7e184c058297514264c10ee8948b4500ae683",
+    "qa-16": "9eea9df79c3db4a25540d035b39c52e5f06a6395810fedc95ed42e39727c101d",
+    "qa-17": "10ec9148dd60f1f19f10cbf8af0e05455931e6c3c1a47cf0819743521c675d10",
+    "qa-18": "3a28018bcc0cb8fccd0d8cd037a5434e5482fed720920dfdc41bb545bc07c6bd",
+    "qa-19": "b635b164b885753fa4a0af3c6a471c29c3ae3bee8e283581cbef7f5327488db1",
+    "qa-20": "889c7de27f7829faa0811db67ec9ec5e10e6aa15167fab23785008814f9bd705",
+    "qa-21": "4aca295a5d01f000a35bc495d63add08766d8a0f8dc2f9a632e72f28015f0c17",
+    "qa-22": "f6107cb16cba5e56acea2cfce823017cfafb9153c19d7d258ba0106ddb2d383b",
+    "qa-23": "7cede4835af2887910ea01bae05848b8c3a5c7491b81eb684f14647e3aa2343c",
+    "qa-24": "115011bdf97340e0cd4d554aafe878ab465da0cfc9a1d7b4d6d33f1fd91dcb29",
+    "qa-25": "3538e0966801e019f5467b2205166613ef3616439440083a82c8ba91f0a01c26",
+    "qa-26": "046f9f674297436aa1d2c5babc154329d0d913eb93d43a72916b8860018f39ce",
+    "qa-27": "4df133f1da0853e08608298bde636810af54aa2c2c8d3cb18583f23d31a60b21",
+    "qa-28": "7fcad095a9a19cfe90791f6ec72b408d3d0528c05cab22158f3a0aa0582922e4",
+    "qa-29": "91b3020f7b8dc00c1dff2e8f418ad125a3e67778bb49391159190eafd28e2cb7",
+    "qa-30": "90f1bc1a63b683e09baf28a8c66f88c4561e1ea4c3079386c0639ada9851dde1",
+    "qa-31": "d5135f6c8ea0adf436dd14f5c5c148efd49ae01a6b2f467198478be984954d62",
+    "qa-32": "259ae926ec980d3c2e9d27d8bb48ff97f374f7475b94e4dbf29d27bee60ff98e",
+    "qa-33": "2f7b0eb7b394639548b59bc8f0edc5047fb531773f4f50a0f7d26026904e7c9e",
+    "qa-34": "51e3d7d25b253f57dc696d1ae4a97c27ef2e02718eb0023d4bd6c82fa1f4ea40",
+    "qa-35": "2a91f302e136e209b76c7bb679445bc015756f9fca188b140caead49a079bbd0",
+    "qa-36": "6d5a896517bfd080a4803ac37101e7b40324a8305f22ad2e1ce751d8f4d8cdf0"
+  },
+  "split_counts": {
+    "development": 6,
+    "heldout": 30
+  },
+  "questions_file_sha256": "8d79b2c73f237ab619b2d366490ab5eae076c3be8f4f9b6ddd6df92beac6b235",
+  "recordings_file_sha256": "85ce847ff6e222ab61c3e30af77ad9b7a503f7f1d2ecfa3683d6be18bfd6b9d9"
+}

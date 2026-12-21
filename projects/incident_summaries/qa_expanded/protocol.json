@@ -1,0 +1,24 @@
+{
+  "protocol": "operator-recording-qa-v2",
+  "registered_at_utc": "2026-12-21T17:39:33Z",
+  "frozen_revision": "3334e83bc641982fae1457937e9cda34bcb97736",
+  "frozen_file_sha256": {
+    "projects/incident_summaries/operator_qa.py": "05dc38a36603e64762d4b22c29be2deb22d69ba152f5587926970c6a7dca81e2",
+    "projects/incident_summaries/evidence.py": "4c46dca040d7fdf1093286ac87e73595223ee93daa96cc6b988e940d53045d08",
+    "projects/telemetry_validation/benchmark.py": "d0e0200702150a51583a7286b9f4d0e2cd2b609790aa040201b61e589216a71a",
+    "robot_black_box/models.py": "43aa957b02f0942bec5c681ae87d4dc72ee09fd12e9a978edee5685ace5558bd",
+    "robot_black_box/simulator.py": "1dee50cd6bd9e6eb778a1a2fbea20cd4b9f71a3ece3da72faa0eda757a94c950",
+    "robot_black_box/assets/rover.xml": "456fb5003b53168ef758de81c13ba324c6c89bc5458beca5ed0faadee5f70b85"
+  },
+  "splits": {
+    "development": {"recordings": ["qa-staging-reverse"], "questions": 6},
+    "heldout": {"recordings": ["qa-left-sweep", "qa-encoder-gap", "qa-clean-turn", "qa-two-outages", "qa-pose-gap"], "questions": 30}
+  },
+  "reporting": {
+    "primary": "paired end-to-end correct outcomes on all 30 held-out questions, with all attempts in denominator",
+    "secondary": "separate results for development, answerable questions, expected abstentions, model-only wins, rules-only wins, and model request outcomes",
+    "scope": "same frozen router, answer code and question text for both methods; no model sees oracle results or telemetry; no prompt, policy or question tuning after observing model answers",
+    "case_inclusion": "all preregistered cases, including timeouts, unsupported questions and fallback cases",
+    "timeout_handling": "a timeout is a transport outcome, and the score for the combined answer follows the recorded fallback behavior"
+  }
+}
