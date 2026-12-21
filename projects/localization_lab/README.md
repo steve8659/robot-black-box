@@ -1,6 +1,6 @@
 # Rover Localization Under Sensor Loss
 
-This experiment compares odometry alone with a Kalman position estimate along a MuJoCo rover trajectory. A position sensor drops out from **4.0 to 7.5 seconds** while the odometry simulator introduces wheel-slip error. Both estimators see the same noisy odometry.
+A simulated rover loses its position updates while its wheels slip. The experiment measures how well two methods track its position before, during, and after that outage.
 
 ## Skills demonstrated
 
@@ -24,6 +24,8 @@ python -m pytest projects/localization_lab/test_localize.py
 Use `--seeds 42 43` to choose runs or `--json` to save machine-readable results. Running the rover simulation on CPU requires no graphics window.
 
 ## Measured results
+
+The position sensor stops reporting from **4.0 to 7.5 seconds**. Both estimators receive the same noisy wheel measurements.
 
 Seeds 42–49, 120 simulator poses per run. Each RMSE is computed from planar position error in meters.
 
