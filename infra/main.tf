@@ -3,7 +3,7 @@ terraform {
 }
 
 variable "vm_host" {
-  description = "DNS name or IPv4 address of an existing Ubuntu VPS whose SSH host key you have verified."
+  description = "Verified DNS name or IPv4 address for SSH, or the exact hostname reported by the VPS in on_host mode."
   type        = string
 
   validation {
@@ -12,12 +12,24 @@ variable "vm_host" {
   }
 }
 
-variable "ssh_user" {
-  description = "Existing SSH account that can run Docker on the VPS."
+variable "connection_mode" {
+  description = "Use ssh from a controller or on_host from a shell on the existing VPS."
   type        = string
+  default     = "ssh"
 
   validation {
-    condition     = can(regex("^[a-z_][a-z0-9_-]*$", var.ssh_user))
+    condition     = contains(["ssh", "on_host"], var.connection_mode)
+    error_message = "Set connection_mode to ssh or on_host."
+  }
+}
+
+variable "ssh_user" {
+  description = "Existing SSH account that can run Docker. Required in ssh mode."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.ssh_user == "" || can(regex("^[a-z_][a-z0-9_-]*$", var.ssh_user))
     error_message = "Set ssh_user to a valid Linux user name."
   }
 }
@@ -71,25 +83,33 @@ variable "public_domain" {
 }
 
 resource "terraform_data" "deployment" {
-  triggers_replace = {
+  triggers_replace = merge({
     host     = var.vm_host
     user     = var.ssh_user
     port     = var.ssh_port
     revision = var.git_revision
     workers  = var.worker_count
     domain   = var.public_domain
+  }, var.connection_mode == "on_host" ? { connection_mode = "on_host" } : {})
+
+  lifecycle {
+    precondition {
+      condition     = var.connection_mode != "ssh" || var.ssh_user != ""
+      error_message = "Set ssh_user to the existing deployment account in ssh mode."
+    }
   }
 
   provisioner "local-exec" {
     working_dir = path.module
     command     = "bash ./deploy.sh"
     environment = {
-      RBB_VM_HOST       = var.vm_host
-      RBB_SSH_USER      = var.ssh_user
-      RBB_SSH_PORT      = tostring(var.ssh_port)
-      RBB_GIT_REVISION  = var.git_revision
-      RBB_WORKER_COUNT  = tostring(var.worker_count)
-      RBB_PUBLIC_DOMAIN = var.public_domain
+      RBB_CONNECTION_MODE = var.connection_mode
+      RBB_VM_HOST         = var.vm_host
+      RBB_SSH_USER        = var.ssh_user
+      RBB_SSH_PORT        = tostring(var.ssh_port)
+      RBB_GIT_REVISION    = var.git_revision
+      RBB_WORKER_COUNT    = tostring(var.worker_count)
+      RBB_PUBLIC_DOMAIN   = var.public_domain
     }
   }
 }
@@ -97,8 +117,10 @@ resource "terraform_data" "deployment" {
 output "access" {
   description = "Explorer endpoint and command for accessing private services."
   value = {
-    explorer   = var.public_domain == "" ? "http://127.0.0.1:8000 via SSH tunnel" : "https://${var.public_domain}"
-    ssh_tunnel = "ssh -N -p ${var.ssh_port} -L 8000:127.0.0.1:8000 -L 9090:127.0.0.1:9090 ${var.ssh_user}@${var.vm_host}"
-    prometheus = "http://127.0.0.1:9090 via SSH tunnel"
+    explorer = var.public_domain != "" ? "https://${var.public_domain}" : (
+      var.connection_mode == "on_host" ? "http://127.0.0.1:8000 on the VPS" : "http://127.0.0.1:8000 via SSH tunnel"
+    )
+    ssh_tunnel = var.connection_mode == "ssh" ? "ssh -N -p ${var.ssh_port} -L 8000:127.0.0.1:8000 -L 9090:127.0.0.1:9090 ${var.ssh_user}@${var.vm_host}" : null
+    prometheus = var.connection_mode == "on_host" ? "http://127.0.0.1:9090 on the VPS" : "http://127.0.0.1:9090 via SSH tunnel"
   }
 }

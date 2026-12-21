@@ -1,6 +1,6 @@
 # Deploy Robot Black Box to an existing VPS
 
-Terraform ships a committed revision to an existing Ubuntu VM over SSH and starts the API, PostgreSQL, simulation workers, and Prometheus with Docker Compose. This works with an already-provisioned OVHcloud VPS. The Terraform configuration manages the deployment operation and does not order or terminate a server.
+Terraform starts the API, PostgreSQL, simulation workers, and Prometheus from a committed revision on an existing Ubuntu VPS. Apply it over SSH from a controller or directly in an authenticated shell on a DigitalOcean droplet or OVHcloud VPS.
 
 ```mermaid
 flowchart LR
@@ -18,11 +18,11 @@ flowchart LR
 
 ## Before applying
 
-- Use an existing Ubuntu VM with Docker Engine, Docker Compose 2.24.4 or newer, OpenSSH, `curl`, `openssl`, and `flock`. The SSH user needs Docker access. On a new VM, install Docker from the official Ubuntu instructions. [Docker installation](https://docs.docker.com/engine/install/ubuntu/)
-- Run Terraform 1.4 or newer from a trusted machine with Bash, Git, OpenSSH, and OpenSSL. On Windows, the controller can be WSL. Configure your SSH key or agent and verify the server host key against a trusted source before connecting. The deploy script requires strict host-key checking and noninteractive SSH.
+- Use an existing Ubuntu VM with Docker Engine, Docker Compose 2.24.4 or newer, `curl`, `openssl`, and `flock`. The deployment user needs Docker access. [Docker installation](https://docs.docker.com/engine/install/ubuntu/)
+- Run Terraform 1.4 or newer from a trusted machine with Bash, Git, and OpenSSL. For an SSH controller, also install OpenSSH, configure your key or agent, and verify the server host key against a trusted source. On Windows, the controller can be WSL. [Terraform installation](https://developer.hashicorp.com/terraform/install)
 - Allow SSH only from your administration addresses when possible. Keep the published loopback services on ports 8000 and 9090 private, and keep PostgreSQL and worker ports off the public interface. Only the optional HTTPS mode needs public TCP 80 and 443.
 
-## Apply from the repository root
+## Apply from an SSH controller
 
 Set the hostname or address and the SSH user for your existing VM. The checkout must contain the Git commit being deployed. The command ships a checksum-verified archive of the committed files, so workstation secrets, generated data, and other uncommitted files stay local.
 
@@ -35,7 +35,23 @@ terraform -chdir=infra init -backend=false && terraform -chdir=infra apply
 
 Set `TF_VAR_ssh_port` for a nonstandard SSH port and `TF_VAR_worker_count` to adjust the worker pool. Start with the default two workers and review memory and CPU before scaling on a small VPS. The API, database, and workers share that VM by default. To run workers on independent machines, use the worker image on those hosts with a private route to the same PostgreSQL database and ingestion API.
 
-By default the explorer and metrics are reachable through the `ssh_tunnel` command shown by `terraform -chdir=infra output`. Open `http://127.0.0.1:8000` for the explorer and `http://127.0.0.1:9090` for Prometheus after connecting.
+## Apply from Termius on the VPS
+
+Open the existing VPS session in Termius. From the repository clone on that VPS, check `hostname` and `docker compose version` before applying. On-host mode checks the VPS hostname and requires a local Unix-socket Docker context. It uses the same Git archive, checksum, activation script, and acceptance checks as the SSH controller mode.
+
+```bash
+export TF_VAR_connection_mode=on_host
+export TF_VAR_vm_host="$(hostname)"
+export TF_VAR_git_revision="$(git rev-parse HEAD)"
+terraform -chdir=infra init -backend=false
+terraform -chdir=infra apply
+```
+
+Terraform state stays in the clone's `infra` directory on the machine where you apply. Keep using that clone for later updates. The deployment binds to the VPS loopback addresses by default.
+
+## Open the explorer
+
+By default the explorer and Prometheus listen on ports 8000 and 9090 on the VPS loopback interface. In SSH controller mode, `terraform -chdir=infra output` shows a ready-to-run `ssh_tunnel` command. In an existing Termius connection, use local port forwarding to the VPS loopback addresses if you want to open them on your device.
 
 For an optional public demo, use a dedicated DNS name pointed at the VPS and set `TF_VAR_public_domain`. Open 80 and 443 before applying. Caddy obtains and renews the certificate. The public gateway allows only the explorer files and telemetry replay reads, so publish only recordings you intend to share. Prometheus, queue metrics and writes stay private. [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https)
 
