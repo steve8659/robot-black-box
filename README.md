@@ -4,10 +4,19 @@ Replay a robot simulation incident and compare missing sensor readings with an o
 
 Robot Black Box brings the incident-recording idea from commercial trucking to robot simulation. It captures two matched MuJoCo runs, stores them in PostgreSQL, and replays them in a browser. The explorer works on desktop and phone.
 
+## Computer science and robotics projects
+
+| Track | Project | Skills demonstrated | Verified demo result |
+| --- | --- | --- | --- |
+| Computer science · Platform engineering | [Simulation Job Queue](projects/simulation_queue/) | SQLite transactions, concurrent workers, idempotent requests, recovery | A replacement worker recovered an expired lease and saved 585 readings. The stale worker’s write was rejected. |
+| Computer science · Backend performance | [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) | FastAPI, PostgreSQL, concurrency, data consistency, p50/p95 latency | Verified all 2,400 stored samples after 16 deliveries across 4 workers, plus 4 conflicting writes. |
+| Robotics · Simulation validation | [Telemetry Fault Benchmark](projects/telemetry_validation/) | MuJoCo fault injection, telemetry analysis, precision and recall | Across 60 controlled replays, end-of-run reconciliation reduced false loss alerts from 96 to 0. |
+| Robotics · State estimation | [Rover Localization Under Sensor Loss](projects/localization_lab/) | Kalman filtering, sensor fusion, uncertainty, position error analysis | After simulated position fixes resumed, position RMSE fell from 0.377 m with odometry alone to 0.045 m with fusion across 8 runs. |
+
 ## See the incident in 30 seconds
 
-1. Open the explorer and select `run-002`.
-2. Jump to the first IMU gap. At **4.000 s**, the timeline has no IMU reading and the overhead replay still shows the rover.
+1. Download the [offline HTML demo](Robot_Black_Box_Demo.html) using GitHub's **Download raw file** button and open it in a browser. Select `run-002`.
+2. Select **Inspect IMU dropout**. At **4.000 s**, the timeline has no IMU reading and the overhead replay still shows the rover.
 3. Select `run-001` to compare the healthy run. It follows the same route with the same seed and retains all 120 IMU readings.
 
 The overhead replay draws a synthetic frame from the recorded MuJoCo pose at the selected timestamp. The browser scans that frame's pixels for the rover's colored marker and draws a bounding box and centroid around the detection. This demonstrates pixel-based localization and synchronization across telemetry channels in a controlled scene. The camera view depends on recorded simulator pose and uses a known marker under fixed rendering conditions.
@@ -29,7 +38,7 @@ flowchart LR
 
 ## Start the demo
 
-For a quick local preview, generate the self-contained HTML using the command under [Reproduce the run](#reproduce-the-run). GitHub Actions also builds it as the `Robot_Black_Box_Demo` workflow artifact.
+To rebuild the HTML demo, use the command under [Reproduce the run](#reproduce-the-run). GitHub Actions also builds it as the `Robot_Black_Box_Demo` workflow artifact.
 
 For the full API and database stack, use Docker and Compose from the repository root.
 
@@ -99,12 +108,12 @@ Use ROS 2 Jazzy with the [MCAP storage plugin](https://mcap.dev/guides/getting-s
 ## Run the tests
 
 ```sh
-python -m pytest
+python -m pytest tests projects
 node --test tests/vision.test.mjs
 ```
 
 Set `TEST_DATABASE_URL` to a PostgreSQL test database to include the API integration tests. They use a temporary schema and cover duplicate ingestion, time-window boundaries, and invalid inputs. The Python tests also verify the matched simulator runs and decode the MCAP messages. The Node tests verify that the detector reads its location from frame pixels.
 
-The roadmap includes more fault families, a C++ analyzer, a rules-versus-AI benchmark, and queued simulation workers with interruption recovery.
+The roadmap includes physical sensor simulation, a C++ analyzer, and comparison against recordings from a real robot.
 
 The vision replay was inspired by the computer-vision segment in [Jackk.flick’s reel](https://www.facebook.com/reel/1481121640188785/).
