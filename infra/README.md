@@ -41,7 +41,7 @@ For an optional public demo, use a dedicated DNS name pointed at the VPS and set
 
 ## Verify and operate
 
-Terraform waits for Compose, then verifies the API database check and Prometheus readiness. Public mode additionally checks the HTTPS replay route, confirms writes return `405`, and confirms the internal metrics path returns `404`.
+Terraform waits for Compose, verifies the API database check and Prometheus readiness, and checks the requested worker count. Before marking the revision current, it submits a fresh synthetic run and verifies queue completion, delivery, a count of 585 recorded readings, and the cited 15-reading IMU gap. The deployment log prints the run ID and smoke results. Public mode also checks HTTPS replay, writes returning `405`, and private metrics returning `404`.
 
 On the VPS, run the following from an SSH session to inspect the deployed stack and submit a test job.
 

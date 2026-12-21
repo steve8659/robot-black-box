@@ -76,6 +76,12 @@ fi
 "${compose[@]}" up -d --build --wait --wait-timeout 300 --scale "worker=$workers"
 curl --fail --silent --show-error --noproxy '*' --max-time 10 http://127.0.0.1:8000/api/health >/dev/null
 curl --fail --silent --show-error --noproxy '*' --max-time 10 http://127.0.0.1:9090/-/ready >/dev/null
+running_workers=$("${compose[@]}" ps --status running -q worker)
+if [[ $(printf '%s\n' "$running_workers" | grep -c .) -ne $workers ]]; then
+  echo 'The number of running simulation workers did not match the requested scale.' >&2
+  exit 1
+fi
+"${compose[@]}" exec -T worker python - < scripts/verify_queued_replay.py
 
 if [[ $domain != private ]]; then
   public_curl=(curl --silent --show-error --noproxy '*' --connect-timeout 4 --max-time 8
@@ -92,4 +98,4 @@ if [[ $domain != private ]]; then
 fi
 
 ln -sfn -- "$release" "$state/current"
-printf 'Deployed %s with %s worker containers. Private health checks passed.\n' "$revision" "$workers"
+printf 'Deployed %s with %s worker containers. A fresh queued run and cited replay passed.\n' "$revision" "$workers"
