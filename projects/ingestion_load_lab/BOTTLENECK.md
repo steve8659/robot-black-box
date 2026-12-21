@@ -18,7 +18,7 @@ CPU cores here mean user plus system CPU seconds across a process tree divided b
 
 ## Design decision and next test
 
-The deployed configuration remains 1×4. Doubling only the pool lowered median checkout wait by roughly 41%. The equal-budget 2×2 result increased API CPU use and median throughput while worsening pool wait, consistent with limited per-process CPU capacity alongside pool contention. On the target VM, repeat the comparison with two API processes at several fixed total connection budgets. Then test a bounded ingest concurrency limit against an explicit latency objective and report the added rejection rate alongside p95. Instrument PostgreSQL WAL sync separately if storage attribution becomes important.
+The checked-in Compose configuration uses 1×4. Doubling only the pool lowered median checkout wait by roughly 41%. The equal-budget 2×2 result increased API CPU use and median throughput while worsening pool wait, consistent with limited per-process CPU capacity alongside pool contention. On the target VM, repeat the comparison with two API processes at several fixed total connection budgets. Then test a bounded ingest concurrency limit against an explicit latency objective and report the added rejection rate alongside p95. Instrument PostgreSQL WAL sync separately if storage attribution becomes important.
 
 ## Reproduce locally
 
