@@ -1,0 +1,267 @@
+{
+  "mode": "local",
+  "model": "qwen2.5-1.5b-instruct-q4-k-m",
+  "fixture_limitation": null,
+  "workload": {
+    "first_seed": 42,
+    "seed_count": 1,
+    "max_sequences": 12
+  },
+  "price_usd_per_million_tokens": {
+    "input": null,
+    "output": null
+  },
+  "cost_scope": "Configured token prices only. It excludes local hardware and energy.",
+  "latency_scope": "Candidate generation and validation, plus evidence extraction where used. No fallback latency.",
+  "quality_gate": null,
+  "methods": {
+    "rule_template": {
+      "cases": 6,
+      "fault_type_accuracy": 1.0,
+      "citation_precision": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "abstention_correctness": 1.0,
+      "abstention_required": 1,
+      "correct_abstentions": 1,
+      "abstained": 1,
+      "citation_count": 24,
+      "correct_citation_count": 24,
+      "claim_count": 16,
+      "unsupported_claims": 0,
+      "invalid_schema_outputs": 0,
+      "missing_outputs": 0,
+      "completion_errors": 0,
+      "accepted_without_fallback": 6,
+      "needs_fallback": 0,
+      "p95_latency_ms": 16.191,
+      "mean_input_tokens": 0,
+      "mean_output_tokens": 0,
+      "input_usage_cases": 6,
+      "output_usage_cases": 6,
+      "cost_coverage_cases": 6,
+      "labeled_incident_count": 4,
+      "incident_cost_coverage_cases": 4,
+      "mean_estimated_cost_usd_per_incident": 0.0
+    },
+    "plain_model": {
+      "cases": 6,
+      "fault_type_accuracy": 0.0,
+      "citation_precision": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "abstention_correctness": 0.0,
+      "abstention_required": 1,
+      "correct_abstentions": 0,
+      "abstained": 0,
+      "citation_count": 1,
+      "correct_citation_count": 0,
+      "claim_count": 1,
+      "unsupported_claims": 1,
+      "invalid_schema_outputs": 0,
+      "missing_outputs": 5,
+      "completion_errors": 5,
+      "accepted_without_fallback": 0,
+      "needs_fallback": 6,
+      "p95_latency_ms": 90135.404,
+      "mean_input_tokens": 169,
+      "mean_output_tokens": 142,
+      "input_usage_cases": 1,
+      "output_usage_cases": 1,
+      "cost_coverage_cases": 0,
+      "labeled_incident_count": 4,
+      "incident_cost_coverage_cases": 0,
+      "mean_estimated_cost_usd_per_incident": null
+    },
+    "grounded_model": {
+      "cases": 6,
+      "fault_type_accuracy": 0.5,
+      "citation_precision": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "abstention_correctness": 0.5,
+      "abstention_required": 1,
+      "correct_abstentions": 1,
+      "abstained": 1,
+      "citation_count": 2,
+      "correct_citation_count": 2,
+      "claim_count": 1,
+      "unsupported_claims": 0,
+      "invalid_schema_outputs": 0,
+      "missing_outputs": 3,
+      "completion_errors": 3,
+      "accepted_without_fallback": 3,
+      "needs_fallback": 3,
+      "p95_latency_ms": 90193.968,
+      "mean_input_tokens": 174.66666666666666,
+      "mean_output_tokens": 49.333333333333336,
+      "input_usage_cases": 3,
+      "output_usage_cases": 3,
+      "cost_coverage_cases": 0,
+      "labeled_incident_count": 4,
+      "incident_cost_coverage_cases": 0,
+      "mean_estimated_cost_usd_per_incident": null
+    }
+  },
+  "cases": [
+    {
+      "seed": 42,
+      "case": "healthy",
+      "methods": {
+        "rule_template": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        },
+        "plain_model": {
+          "schema_valid": false,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 0
+        },
+        "grounded_model": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "case": "sequence_dropout",
+      "methods": {
+        "rule_template": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        },
+        "plain_model": {
+          "schema_valid": false,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 0
+        },
+        "grounded_model": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "case": "late_delivery",
+      "methods": {
+        "rule_template": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        },
+        "plain_model": {
+          "schema_valid": false,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 0
+        },
+        "grounded_model": {
+          "schema_valid": false,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "case": "duplicate_packet",
+      "methods": {
+        "rule_template": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        },
+        "plain_model": {
+          "schema_valid": false,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 0
+        },
+        "grounded_model": {
+          "schema_valid": false,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "case": "compound",
+      "methods": {
+        "rule_template": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        },
+        "plain_model": {
+          "schema_valid": false,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 0
+        },
+        "grounded_model": {
+          "schema_valid": false,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "case": "sparse",
+      "methods": {
+        "rule_template": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        },
+        "plain_model": {
+          "schema_valid": true,
+          "validator_accepted": false,
+          "fault_types_correct": false,
+          "abstention_correct": false,
+          "unsupported_claims": 1
+        },
+        "grounded_model": {
+          "schema_valid": true,
+          "validator_accepted": true,
+          "fault_types_correct": true,
+          "abstention_correct": true,
+          "unsupported_claims": 0
+        }
+      }
+    }
+  ]
+}
