@@ -66,10 +66,39 @@ The normalized estimation error squared (NEES) compares the true state error wit
 
 In the persistent condition, the bias-state filter's end position NEES, end full-state NEES, and return-fix NIS fell inside their pointwise intervals for all 18 route-duration combinations. In the gain-jump condition all 18 were above the upper bounds for each statistic. Position accuracy can improve while uncertainty remains overconfident. The report records the same checks for the comparator filters and the last measurement before the outage. The tests are correlated across paired conditions and epochs, so these counts are descriptive. [Full consistency report](bias-study-results.json)
 
+### Recovery after a suspected gain jump
+
+The filter can only raise a gain-change flag when a position fix provides an innovation. It tests the raw two-dimensional NIS at the first fix after a gap longer than 1.5 times the expected fix period. If the innovation crosses the gate, the filter adds uncertainty along the joint position and scale direction of the accumulated odometry, then adds extra scale process noise for 0.5 s. The reported trigger NIS uses covariance from before either adjustment. During the blackout both filters have identical inputs and covariance.
+
+The conservative initial recovery run used seeds 9100–9147 and a 99th-percentile NIS trigger. At the second fix after a 3.5 s gain-jump outage, it reduced pooled position RMSE from **0.062 m to 0.045 m**. All three routes entered the pointwise NIS bounds, with position NEES in bounds on one route and full-state NEES outside on all three. [Initial report](recovery-study-initial.json.gz)
+
+For a separate configuration, six candidates combined the 90th or 95th percentile NIS gate with three scale process-noise levels. Development seeds 9000–9023 selected the policy. Candidates had to flag at most 8% of stable-gain development trials. Selection maximized in-bound position NEES and NIS at the next fix for 3.5 s outages, then in-bound counts across all outage lengths, full-state consistency, and finally accuracy and stable-gain trigger rate. The selected policy was frozen before evaluation on seeds 9200–9247. [Development comparison](recovery-study-development.json)
+
+For a **3.5 s gain-jump outage**, the frozen 95th-percentile gate reduced pooled position RMSE at the second returning fix from **0.063 m to 0.039 m**. Position NEES and fix NIS moved into their pointwise reference bounds on **all three routes**. Full-state NEES entered the bounds on two routes. The right-slalom full-state mean remained high at 3.79 against an upper bound of 3.73. Outage-end NEES and the raw first-return NIS were identical for both filters across every condition and duration. [Evaluation results](recovery-study-results.json.gz)
+
+| Second returned fix | Fixed position NEES | Recovery position NEES | Fixed NIS | Recovery NIS |
+| --- | ---: | ---: | ---: | ---: |
+| Left turn | 7.88 | 1.99 | 5.96 | 1.64 |
+| Right slalom | 5.09 | 1.77 | 5.58 | 1.60 |
+| Stop and reverse | 3.28 | 2.01 | 2.87 | 1.89 |
+
+![At the second returning fix after a 3.5-second outage, all three routes' position NEES and NIS lie within the reference band after adaptation.](recovery-study.png)
+
+Across all **18** gain-jump route and duration combinations, the fixed filter fell within the next-fix bounds in zero cells for all three measures. Recovery reached **9/18** for position NEES, **8/18** for NIS, and **6/18** for full-state NEES. It triggered on **582/864** gain-jump trials and **42/864** stable-gain trials. These counts pool conditions that reuse planned seed draws, so interpret them descriptively. Short outages often supply too little evidence to trip the innovation gate. Real rover measurements and broader gain-changing conditions need separate calibration.
+
+The `.json.gz` files contain ordinary JSON. Use `gzip -dc` to unpack them. Reproduce the development sweep and frozen evaluation with:
+
+```sh
+python -m projects.localization_lab.recovery_study --calibrate --output /tmp/recovery-development.json
+python -m projects.localization_lab.recovery_study --nis-gate 5.991464547107979 --walk-std 0.20 \
+  --output /tmp/recovery-results.json --plot /tmp/recovery-study.png
+```
+
 ## Design decisions
 
 - The position-only filter estimates $(x,y)$. The history-calibrated filter also uses a causal least-squares fit of one odometry scale from cumulative displacement and fixes received so far. It uses that point estimate without propagating its uncertainty.
 - The bias-state filter estimates $(x,y,c)$, with motion increment $(1+c)$ times the observed displacement. Position fixes jointly update position and the scale correction through their cross-covariance. The scale is modeled as constant, so it can be learned before the blackout. That correction is held during the blackout, while its uncertainty contributes to position variance.
+- The recovery experiment compares two instances of the same bias-state filter. The adaptive variant changes covariance only after an observed fix exceeds the configured innovation gate. It scores recovery on all seeds at the next fix, including runs where the trigger stayed idle.
 - The observation simulator computes idealized displacement from successive MuJoCo poses, applies a seeded scale, and adds 6 mm of Gaussian odometry noise per axis. Position fixes have 4 cm of Gaussian noise per axis. The filters start from the same origin and use the same sensor noise assumptions.
 
 ## Limitations
