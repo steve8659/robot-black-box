@@ -20,6 +20,8 @@ docker compose -f compose.yml -f compose.platform.yml exec worker python -m proj
 
 Workers share a PostgreSQL queue. If one stops after claiming work, another can reclaim it after the lease expires. PostgreSQL accepts one result for a job. The accepted recording goes into a durable delivery queue and is sent to the telemetry API. The API accepts equivalent retries and rejects changed recordings that reuse the same ID.
 
+After telemetry delivery is acknowledged, the incident-summary worker checks the recording and stores a cited summary for replay. Open **Cited readings** in the explorer to jump to the observations behind a claim. The stack runs with the rule template by default. An optional private model can select and order findings, and its output must pass the same validator before publication. [Incident summaries and evaluation](projects/incident_summaries/)
+
 ```mermaid
 flowchart TB
     A[Submit simulation] --> B[PostgreSQL job queue]
@@ -42,6 +44,9 @@ The public deployment setup uses Terraform to deploy this stack to an existing U
 | Computer science · Backend performance | [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) | HTTP load testing, PostgreSQL profiling, bulk writes, p95/p99 latency | 31,200 measured requests. With 600-reading payloads and 200 clients, p95 went from 14.40 s to 6.75 s and timeouts went from 60 to 0 across 1,200 requests per version. |
 | Robotics · Simulation validation | [Telemetry Fault Benchmark](projects/telemetry_validation/) | MuJoCo fault injection, telemetry analysis, precision and recall | Across 60 controlled replays, end-of-run reconciliation reduced false loss alerts from 96 to 0. |
 | Robotics · State estimation | [Rover Localization Under Sensor Loss](projects/localization_lab/) | Kalman filtering, sensor fusion, uncertainty, position error analysis | After simulated position fixes resumed, position RMSE fell from 0.377 m with odometry alone to 0.045 m with fusion across 8 runs. |
+| Applied AI · Grounded incident summaries | [Incident Summaries](projects/incident_summaries/) | Evidence extraction, output validation, abstention, evaluation, model observability | The replay can show a verified 15-reading IMU dropout and link its bounding observations. A failed model output falls back to the validated rule summary. |
+
+The [engineering walkthrough](docs/engineering-walkthrough.md) covers the lease, outbox, ingestion and applied-AI design decisions.
 
 ## See the incident in 30 seconds
 
@@ -158,6 +163,8 @@ Open [Prometheus](http://127.0.0.1:9090/) on the host running Compose. The API e
 | Simulation retries over five minutes | `increase(robot_black_box_queue_simulation_retries_total[5m])` |
 | Delivery attempts that stopped retrying | `robot_black_box_queue_deliveries{state="dead"}` |
 | Ingest p95 latency in seconds | `histogram_quantile(0.95, sum by (le) (rate(robot_black_box_http_request_duration_seconds_bucket{method="POST",route="/api/runs"}[5m])))` |
+| Summary model p95 latency in seconds | `histogram_quantile(0.95, sum by (le) (rate(robot_black_box_summary_model_duration_seconds_bucket[5m])))` |
+| Rejected summary responses | `rate(robot_black_box_summary_validation_failures_total[5m])` |
 | Scrape health for the API and queue | `up{job=~"robot-black-box-.*"}` |
 
 The demo stack uses a single PostgreSQL instance as the source of truth and a single API process per container. Workers can connect from separate hosts over a private network. PostgreSQL backups and failover are separate operational decisions. The dashboard reports database-backed queue counts and API latencies by route template, with no per-recording labels.

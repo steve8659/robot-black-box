@@ -12,6 +12,8 @@ RUN python -m robot_black_box.simulator --output-dir /generated
 
 FROM simulator AS worker
 COPY projects/simulation_queue/ projects/simulation_queue/
+COPY projects/incident_summaries/ projects/incident_summaries/
+COPY projects/telemetry_validation/benchmark.py projects/telemetry_validation/benchmark.py
 USER 10001:10001
 CMD ["python", "-m", "projects.simulation_queue.postgres_queue", "worker"]
 

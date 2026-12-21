@@ -2,6 +2,7 @@ services:
   app:
     environment:
       ENABLE_METRICS: "true"
+      ENABLE_INCIDENT_SUMMARIES: "true"
 
   queue_init:
     image: robot-black-box-worker:local
@@ -21,13 +22,51 @@ services:
     environment:
       <<: *postgres_environment
       QUEUE_INGEST_URL: http://app:8000
+      QUEUE_ENQUEUE_SUMMARIES: "true"
     depends_on:
       queue_init:
+        condition: service_completed_successfully
+      summary_init:
         condition: service_completed_successfully
       app:
         condition: service_healthy
     restart: unless-stopped
     stop_grace_period: 30s
+
+  summary_init:
+    image: robot-black-box-worker:local
+    pull_policy: never
+    environment: *postgres_environment
+    depends_on:
+      queue_init:
+        condition: service_completed_successfully
+      app:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        python -m projects.incident_summaries.summary_queue init
+        python -m projects.incident_summaries.summary_queue submit run-001
+        python -m projects.incident_summaries.summary_queue submit run-002
+
+  summary_worker:
+    image: robot-black-box-worker:local
+    pull_policy: never
+    environment:
+      <<: *postgres_environment
+      RBB_MODEL_ENDPOINT: ${RBB_MODEL_ENDPOINT:-}
+      RBB_MODEL_NAME: ${RBB_MODEL_NAME:-}
+      RBB_MODEL_TIMEOUT: ${RBB_MODEL_TIMEOUT:-30}
+      RBB_MODEL_INPUT_USD_PER_MILLION: ${RBB_MODEL_INPUT_USD_PER_MILLION:-}
+      RBB_MODEL_OUTPUT_USD_PER_MILLION: ${RBB_MODEL_OUTPUT_USD_PER_MILLION:-}
+      SUMMARY_METRICS_PORT: "9109"
+    depends_on:
+      summary_init:
+        condition: service_completed_successfully
+    command: ["python", "-m", "projects.incident_summaries.summary_queue", "worker"]
+    restart: unless-stopped
+    stop_grace_period: 45s
 
   queue_metrics:
     image: robot-black-box-worker:local
