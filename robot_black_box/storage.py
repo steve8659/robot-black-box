@@ -8,6 +8,7 @@ from psycopg_pool import ConnectionPool
 from .models import Recording, RunSummary, Sample
 
 RUN_COLUMNS = "schema_version, run_id, scenario, seed, duration_ns, sample_count, channels"
+LOOKUP_RUN = f"SELECT {RUN_COLUMNS}, content_hash FROM runs WHERE run_id = %s"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
     run_id TEXT PRIMARY KEY,
@@ -44,6 +45,12 @@ def content_hash(recording: Recording) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _replayed_summary(row: dict, digest: str, run_id: str) -> tuple[RunSummary, bool]:
+    if row.pop("content_hash") != digest:
+        raise RecordingConflictError(run_id)
+    return RunSummary.model_validate(row), False
+
+
 class TelemetryStore:
     def __init__(self, database_url: str):
         self.pool = ConnectionPool(
@@ -71,9 +78,14 @@ class TelemetryStore:
 
     def upload(self, recording: Recording) -> tuple[RunSummary, bool]:
         digest = content_hash(recording)
-        channels = sorted({sample.channel for sample in recording.samples})
 
         with self.pool.connection() as connection:
+            # An established retry needs only a read and the original content comparison.
+            existing = connection.execute(LOOKUP_RUN, (recording.run_id,)).fetchone()
+            if existing is not None:
+                return _replayed_summary(existing, digest, recording.run_id)
+
+            channels = sorted({sample.channel for sample in recording.samples})
             row = connection.execute(
                 f"""
                 INSERT INTO runs (
@@ -97,36 +109,26 @@ class TelemetryStore:
             ).fetchone()
 
             if row is None:
-                # READ COMMITTED takes a fresh snapshot after a concurrent insert settles.
-                existing = connection.execute(
-                    f"SELECT {RUN_COLUMNS}, content_hash FROM runs WHERE run_id = %s",
-                    (recording.run_id,),
-                ).fetchone()
-                if existing.pop("content_hash") != digest:
-                    raise RecordingConflictError(recording.run_id)
-                return RunSummary.model_validate(existing), False
+                # Another upload won the insert. READ COMMITTED sees that committed run.
+                existing = connection.execute(LOOKUP_RUN, (recording.run_id,)).fetchone()
+                return _replayed_summary(existing, digest, recording.run_id)
 
             if recording.samples:
-                with connection.cursor() as cursor:
-                    cursor.executemany(
-                        """
-                        INSERT INTO samples (
-                            run_id, channel, sequence, sample_time_ns, arrival_time_ns, sensor_values
-                        )
-                        VALUES (%s, %s, %s, %s, %s, %s)
-                        """,
-                        [
-                            (
-                                recording.run_id,
-                                sample.channel,
-                                sample.sequence,
-                                sample.sample_time_ns,
-                                sample.arrival_time_ns,
-                                Jsonb(sample.values),
-                            )
-                            for sample in recording.samples
-                        ],
-                    )
+                # COPY streams readings together while retaining the run's transaction.
+                with connection.cursor().copy("""
+                    COPY samples (
+                        run_id, channel, sequence, sample_time_ns, arrival_time_ns, sensor_values
+                    ) FROM STDIN
+                """) as copy:
+                    for sample in recording.samples:
+                        copy.write_row((
+                            recording.run_id,
+                            sample.channel,
+                            sample.sequence,
+                            sample.sample_time_ns,
+                            sample.arrival_time_ns,
+                            Jsonb(sample.values),
+                        ))
             return RunSummary.model_validate(row), True
 
     def list_runs(self) -> list[RunSummary]:

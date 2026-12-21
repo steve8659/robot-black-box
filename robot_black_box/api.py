@@ -56,6 +56,10 @@ def create_app(
             store.close()
 
     app = FastAPI(title="Robot Black Box", version="0.1.0", lifespan=lifespan)
+    if os.environ.get("ENABLE_METRICS", "").lower() in {"1", "true"}:
+        from .observability import install_http_metrics
+
+        install_http_metrics(app)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_request: Request, error: RequestValidationError) -> JSONResponse:
