@@ -39,6 +39,8 @@ flowchart TB
 
 ## Run the evaluation
 
+The [cross-signal benchmark](DIAGNOSTIC_BENCHMARK.md) extends the transport-summary experiment to 44 simulated cases with 32 held out. It adds evidence from commands, wheel encoders, pose and packet delivery. The production replay uses its existing transport summary. The benchmark compares a separate cross-signal rule baseline with two Qwen checkpoints and reports how their candidate diagnoses failed validation.
+
 ```sh
 python -m pip install '.[simulation,test]'
 python -m projects.incident_summaries.evaluate --mode fixture --seeds 8 --gate
