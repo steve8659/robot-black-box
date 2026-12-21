@@ -1,6 +1,6 @@
 # Telemetry Ingestion Load Lab
 
-The recording API accepts one original payload for each run ID. Concurrent deliveries of equivalent telemetry return the saved run, while a conflicting payload returns `409` and leaves the original samples intact. This lab checks those guarantees under load and measures the cost of fresh writes, retries, and conflicting deliveries separately.
+This lab measures how quickly the API saves robot recordings when many clients send data at once. It checks that retrying an upload preserves the original recording and that conflicting uploads are rejected.
 
 ## Skills demonstrated
 
