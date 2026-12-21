@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       COMPOSE_FILE: compose.yml:compose.platform.yml
+      APP_WORKERS: "2"
+      APP_DB_POOL_SIZE: "3"
     services:
       postgres:
         image: postgres:17
@@ -47,6 +49,7 @@ jobs:
         run: |
           mkdir -p dist
           python -m projects.incident_summaries.evaluate --mode fixture --gate --seeds 8 --output dist/incident-summary-evaluation.json
+          python -m projects.incident_summaries.diagnostic_evaluate --split all --manifest dist/diagnostic-manifest.json --checkpoint dist/no-model-checkpoint.json --output dist/diagnostic-rules.json --gate-rules
       - name: Run the queue and simulation demos
         run: |
           python -m projects.simulation_queue.worker_queue demo
@@ -60,6 +63,7 @@ jobs:
           path: |
             dist/Robot_Black_Box_Demo.html
             dist/incident-summary-evaluation.json
+            dist/diagnostic-rules.json
           if-no-files-found: error
       - name: Generate a bag from the dropout run
         run: |
@@ -83,38 +87,15 @@ jobs:
         run: |
           python -m projects.ingestion_load_lab.load_lab
           python -m projects.ingestion_load_lab.benchmark --writes 20 --trials 1 --concurrency 2 --samples 20 --warmup 2
-      - name: Verify a worker publishes telemetry and exposes metrics
+      - name: Verify a fresh queued run reaches the cited replay and exposes metrics
         run: |
-          docker compose exec -T worker python -m projects.simulation_queue.postgres_queue submit ci-queue-dropout --seed 42 --drop-imu
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:8000/api/runs/ci-queue-dropout -o /tmp/ci-queue-run.json; then
-              break
-            fi
-            sleep 1
-          done
-          python -c 'import json; run = json.load(open("/tmp/ci-queue-run.json")); assert run["sample_count"] == 585'
+          docker compose exec -T worker python - < scripts/verify_queued_replay.py > /tmp/ci-queued-replay.json
+          cat /tmp/ci-queued-replay.json
+          python -c 'import json; assert json.load(open("/tmp/ci-queued-replay.json"))["summary_source"] == "rule"'
           docker compose exec -T worker python -c 'from urllib.request import urlopen; metrics = urlopen("http://queue_metrics:9108/metrics", timeout=5).read(); assert b"robot_black_box_queue_jobs" in metrics'
+          docker compose exec -T worker python -c 'from urllib.request import urlopen; assert b"robot_black_box_summary_incidents_total" in urlopen("http://summary_worker:9109/metrics", timeout=5).read()'
           curl --fail --silent http://127.0.0.1:8000/internal/metrics -o /tmp/ci-api-metrics.txt
           grep -q '^robot_black_box_http_requests_total' /tmp/ci-api-metrics.txt
-      - name: Verify a published run gets a cited incident summary
-        run: |
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:8000/api/runs/ci-queue-dropout/summary -o /tmp/ci-summary.json; then
-              break
-            fi
-            sleep 1
-          done
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          result = json.loads(Path('/tmp/ci-summary.json').read_text())
-          assert result['source'] == 'rule'
-          assert result['summary']['status'] == 'incident'
-          claim = result['summary']['claims'][0]
-          assert claim['kind'] == 'sequence_dropout' and claim['count'] == 15
-          assert set(claim['citation_ids']) == {reading['id'] for reading in result['readings']}
-          PY
-          docker compose exec -T worker python -c 'from urllib.request import urlopen; assert b"robot_black_box_summary_incidents_total" in urlopen("http://summary_worker:9109/metrics", timeout=5).read()'
       - name: Print Compose logs on failure
         if: failure()
         run: docker compose logs --no-color
