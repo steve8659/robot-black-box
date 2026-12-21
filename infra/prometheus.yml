@@ -10,3 +10,6 @@ scrape_configs:
   - job_name: robot-black-box-queue
     static_configs:
       - targets: ["queue_metrics:9108"]
+  - job_name: robot-black-box-summary
+    static_configs:
+      - targets: ["summary_worker:9109"]
