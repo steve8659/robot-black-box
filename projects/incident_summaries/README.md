@@ -4,6 +4,8 @@ A telemetry assistant answers questions about simulated rover recordings with me
 
 In the original held-out evaluation, model-assisted routing scored **28/30** across five recordings, compared with **19/30** for rules alone. [Benchmark and raw traces](qa_expanded/README.md)
 
+On a separate 30-question holdout, the model-assisted path scored **25/30** and rules alone scored **12/30**. Both paths correctly declined all six unanswerable questions, including three new forecasts. [Fresh results and recovered raw traces](qa_fresh/README.md)
+
 ![An operator asks whether the rover moved during an IMU gap. The verified answer cites two IMU readings and two pose readings.](../../docs/demos/05_Cited_Operator_QA.gif)
 
 [Watch the full cited answer demo](../../docs/demos/05_Cited_Operator_QA_Demo.mp4) · [System card](SYSTEM_CARD.md)
