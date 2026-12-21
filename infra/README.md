@@ -75,6 +75,15 @@ job_id="cloud-smoke-$(date +%s)"
 
 Recheck status until telemetry is accepted, then find the same run ID in the explorer. For public mode, add `--profile public` to Compose commands that inspect the gateway.
 
+To capture a fresh, end-to-end acceptance result from the same Termius shell, run the verifier against the active release. It submits its own synthetic job, so you can run it directly after defining `compose` above.
+
+```bash
+acceptance_file=$(mktemp)
+"${compose[@]}" exec -T worker python - < scripts/verify_queued_replay.py > "$acceptance_file" && cat "$acceptance_file"
+```
+
+For the README, save the passing JSON with the deployed commit from `basename "$(pwd -P)"`. The evidence should show a fresh run ID, successful delivery, 585 recorded readings, and the cited 15-reading IMU gap.
+
 The host-generated database password is preserved in a mode-0600 file outside the checkout and Terraform state. Back up that file and the database separately using your VPS backup policy. This example writes a SQL dump outside the checkout.
 
 ```bash
