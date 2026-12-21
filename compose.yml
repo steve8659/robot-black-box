@@ -18,6 +18,11 @@ services:
     environment:
       DATABASE_URL: postgresql://black_box:${POSTGRES_PASSWORD:-black_box_local}@db:5432/robot_black_box
       ENABLE_INGEST: "${ENABLE_INGEST:-true}"
+      WEB_CONCURRENCY: "${APP_WORKERS:-1}"
+      APP_DB_POOL_SIZE: "${APP_DB_POOL_SIZE:-4}"
+      PROMETHEUS_MULTIPROC_DIR: /tmp/rbb-http-metrics
+    tmpfs:
+      - /tmp/rbb-http-metrics:uid=10001,gid=10001,mode=0700
     depends_on:
       db:
         condition: service_healthy

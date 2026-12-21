@@ -34,17 +34,17 @@ flowchart TB
     H -->|Scrape| E
 ```
 
-The public deployment setup uses Terraform to deploy this stack to an existing Ubuntu VM. The reverse proxy exposes the replay over HTTPS, and workers send telemetry over the private container network. [Deployment guide](infra/README.md)
+The Terraform deployment configuration targets an existing Ubuntu VM. Release verification submits a synthetic simulation and confirms the cited replay before marking the release current. The queue and verification were exercised locally. [Deployment guide](infra/README.md)
 
-## Computer science and robotics projects
+## Portfolio projects
 
-| Track | Project | Skills demonstrated | Verified demo result |
-| --- | --- | --- | --- |
-| Computer science · Platform engineering | [Simulation Job Queue](projects/simulation_queue/) | PostgreSQL row locks, distributed leases, fencing, transactional outbox | A replacement worker recovers an expired lease. The stale worker cannot publish a result. |
-| Computer science · Backend performance | [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) | HTTP load testing, PostgreSQL profiling, bulk writes, p95/p99 latency | 31,200 measured requests. With 600-reading payloads and 200 clients, p95 went from 14.40 s to 6.75 s and timeouts went from 60 to 0 across 1,200 requests per version. |
-| Robotics · Simulation validation | [Telemetry Fault Benchmark](projects/telemetry_validation/) | MuJoCo fault injection, telemetry analysis, precision and recall | Across 60 controlled replays, end-of-run reconciliation reduced false loss alerts from 96 to 0. |
-| Robotics · State estimation | [Rover Localization Under Sensor Loss](projects/localization_lab/) | Kalman filtering, sensor fusion, uncertainty, position error analysis | After simulated position fixes resumed, position RMSE fell from 0.377 m with odometry alone to 0.045 m with fusion across 8 runs. |
-| Applied AI · Grounded incident summaries | [Incident Summaries](projects/incident_summaries/) | Evidence extraction, output validation, abstention, evaluation, model observability | The replay can show a verified 15-reading IMU dropout and link its bounding observations. A failed model output falls back to the validated rule summary. |
+| No. | Track | Project | Skills demonstrated | Verified demo result |
+| ---: | --- | --- | --- | --- |
+| 1 | Computer science · Platform engineering | [Simulation Job Queue](projects/simulation_queue/) | PostgreSQL row locks, distributed leases, fencing, transactional outbox | A replacement worker recovers an expired lease. The stale worker cannot publish a result. |
+| 2 | Computer science · Backend performance | [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) | HTTP load testing, PostgreSQL profiling, bulk writes, p95/p99 latency | Bulk ingestion reduced p95 from 14.40 s to 6.75 s at 200 clients. A separate matched test of process and pool tuning reduced p95 from 6.39 s to 5.08 s. |
+| 3 | Robotics · Simulation validation | [Telemetry Fault Benchmark](projects/telemetry_validation/) | MuJoCo fault injection, telemetry analysis, precision and recall | Across 60 controlled replays, end-of-run reconciliation reduced false loss alerts from 96 to 0. |
+| 4 | Robotics · State estimation | [Rover Localization Under Sensor Loss](projects/localization_lab/) | Kalman filtering, sensor fusion, uncertainty, position error analysis | After simulated position fixes resumed, position RMSE fell from 0.377 m with odometry alone to 0.045 m with fusion across eight runs. |
+| 5 | Applied AI · Grounded incident summaries | [Incident Summaries](projects/incident_summaries/) | Evidence extraction, output validation, abstention, evaluation, model observability | The replay links the readings behind a 15-reading IMU gap. A [cross-signal benchmark](projects/incident_summaries/DIAGNOSTIC_BENCHMARK.md) compares two local models with rules on 32 held-out cases. |
 
 The [engineering walkthrough](docs/engineering-walkthrough.md) covers the lease, outbox, ingestion and applied-AI design decisions.
 
