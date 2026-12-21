@@ -1,0 +1,22 @@
+{
+  "protocol": "fresh-rover-v1",
+  "recorded_at_utc": "2026-12-21T16:11:09+00:00",
+  "reference_git_commit": "5ac106f5be6a4c7d6a253c7f2c11b33181823547",
+  "frozen_file_sha256": {
+    "diagnostic_policy.py": "0266216f3a1456b352d3d13a3430a78d8af6353032fb605e05ee3bdd55c89f15",
+    "diagnostic_cases.py": "d9a8a66d9e41ff8f93aad9301c3d22fae9d30deeb8a9df95f6fe4e156f71000a",
+    "evidence.py": "4c46dca040d7fdf1093286ac87e73595223ee93daa96cc6b988e940d53045d08"
+  },
+  "generator_seed": 17683133038682004448,
+  "cases_per_assessment": 5,
+  "case_count": 40,
+  "design": "Randomized planar differential-drive simulation with eight pre-existing assessment labels, balanced by intervention and randomized order. Labels come from simulator interventions and data coverage selected before telemetry generation, without reading the extraction bands or scoring rules.",
+  "variation": [
+    "forward and reverse drive with curved and straight motion",
+    "sample cadence, phase, and window duration",
+    "wheel geometry, first-order motor response, and gains",
+    "wheel, position, and yaw measurement noise",
+    "packet jitter and independent decoy drop, late delivery, or duplication"
+  ],
+  "scoring": "One locked draw, no case filtering, and no threshold or policy changes after scoring. Report both label and exact evidence matches. This simulated challenge is not a field reliability estimate."
+}

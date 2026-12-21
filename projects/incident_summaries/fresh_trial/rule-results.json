@@ -1,0 +1,8093 @@
+{
+  "manifest": {
+    "protocol": 1,
+    "cases": [
+      {
+        "id": "fresh-01",
+        "digest": "7745cc37565cbf9326aeb76b2e82fb4bc941cbce1dc2278857c8b203ba8e76c7"
+      },
+      {
+        "id": "fresh-02",
+        "digest": "f23c22fa8f8ac960354d38f3faffc1e869a754d6b09c84f9bfaeff7814149742"
+      },
+      {
+        "id": "fresh-03",
+        "digest": "1cf929766bb83dd95c5f56eae2f30870f09f5cbc9633ae41982cc1d9a38df159"
+      },
+      {
+        "id": "fresh-04",
+        "digest": "886a97452a2ce2dd1b3284a264a263bfa5c89af0dcdacc5f31e78850d917e4eb"
+      },
+      {
+        "id": "fresh-05",
+        "digest": "37a3aee563b1a4427bf98256149b8401b160796f4681233b626898fa9be9ffde"
+      },
+      {
+        "id": "fresh-06",
+        "digest": "d9fd3b5af349f20124ffed033ceba15a7b64343cc6d826f75f63c019ac59f96f"
+      },
+      {
+        "id": "fresh-07",
+        "digest": "d12f215efd8fea29afe38e5f91e28314189776455c5988976c0e9dc5c32c6953"
+      },
+      {
+        "id": "fresh-08",
+        "digest": "e179cd8682f43b27d1deb2445ae57df1d6ce001195c86b95eff132fbaf80de0a"
+      },
+      {
+        "id": "fresh-09",
+        "digest": "5dbb22a4fdae4152b4726a10cdc9a460fc5c7222a4816e3e01fe8ba735f9a13f"
+      },
+      {
+        "id": "fresh-10",
+        "digest": "7280d7d24731d24c54af80b592561dfa4f979c73d7cb47e2d45dd89258be30ce"
+      },
+      {
+        "id": "fresh-11",
+        "digest": "5b179e83cece17946a7f2857c5eff3a00a3fbf7a14311b4ad65ce4cd667d6bbc"
+      },
+      {
+        "id": "fresh-12",
+        "digest": "744b61a3f2e93d326eec635b36233a4e53ef4ff948bf5abe4c501b1192cc20eb"
+      },
+      {
+        "id": "fresh-13",
+        "digest": "a047f7ee4a35cff84c81ee18690ecd1090891486f1af149b2d97eb8b41fcc851"
+      },
+      {
+        "id": "fresh-14",
+        "digest": "9bf3b4c1019e2e1beff20254d786464e2ddc627bdbdb9499b41d0babe2d745bd"
+      },
+      {
+        "id": "fresh-15",
+        "digest": "bd6246d433ec46c128327b5fc798ea54f98976de7a9804a9ecf0b8b33f84e586"
+      },
+      {
+        "id": "fresh-16",
+        "digest": "dc08a0fbf207f722d61df673c2590c81845a6365bc672e5377513ff081e66f62"
+      },
+      {
+        "id": "fresh-17",
+        "digest": "a3e4652cc31ede6103bb3b79d6c6fddadb4ebe43ab2f4e271191cacb9a8668f8"
+      },
+      {
+        "id": "fresh-18",
+        "digest": "e4d1f5e801b6ab1bb244a3ef19b20893d230a893089328383dc70e735d24f650"
+      },
+      {
+        "id": "fresh-19",
+        "digest": "b77977992d92f4fc1d61fb39549c09f9a7c5fb2a68d4b42e3a85ed78a1fcae58"
+      },
+      {
+        "id": "fresh-20",
+        "digest": "9d68219dd725eab0950affa69ab84e8f9d2a07e0d1472e3bdb94046ab75b8b5f"
+      },
+      {
+        "id": "fresh-21",
+        "digest": "01c2479fce39e16d98ac0e3292f6b2a24580f5c6786c527697bdf4cd1ea0d974"
+      },
+      {
+        "id": "fresh-22",
+        "digest": "a97439ddd719791968561f275e1b976b07a23be41513c10eb6b0dbdc84b63b80"
+      },
+      {
+        "id": "fresh-23",
+        "digest": "155ebd7174207d7a0ea2d5fde3efbd74c629284ca33b7d69540712c9b4227420"
+      },
+      {
+        "id": "fresh-24",
+        "digest": "fa162e85f337f86683da641dac3db07adeed750457edf2a064662b5d27303a47"
+      },
+      {
+        "id": "fresh-25",
+        "digest": "3d737859da3eb839bd853ce987e7f86f44e0ffb7e2c7e5809b6a43709468db37"
+      },
+      {
+        "id": "fresh-26",
+        "digest": "5bb3e6d046f9f57a34afe04d6bf41ad0da37652e6a9b25ebdffbaca8e5c4a92d"
+      },
+      {
+        "id": "fresh-27",
+        "digest": "d60520434f97f088212836b0a72e14ea3d7f668c9bd63743f5a1b8910b3f471a"
+      },
+      {
+        "id": "fresh-28",
+        "digest": "9ed04acd4d260b457aff50cb50169dd11dc871ad90a11e3b9274ab07da7c63d2"
+      },
+      {
+        "id": "fresh-29",
+        "digest": "8b36b6a484c41c7ad14c1aaca8e3d7c7a56062c465c9552b8a3b6b44d750abe3"
+      },
+      {
+        "id": "fresh-30",
+        "digest": "24801f5a269fb35e3f616bfa5ae218d9f16aba46c3b38778678db2daf06c491a"
+      },
+      {
+        "id": "fresh-31",
+        "digest": "81cdb4a70b3fb8cbaaad1d86f426adaec1e10f999cdcbbd3733d5856c78e66ef"
+      },
+      {
+        "id": "fresh-32",
+        "digest": "6b6ccc2bc165c075ebca0511cfa4c88df73b28814236ef42b7f20dee2b28be78"
+      },
+      {
+        "id": "fresh-33",
+        "digest": "f8d0d84063caf8e4f6eff38fad3139decc9156aeb0304cf0a1c38521039f9ac1"
+      },
+      {
+        "id": "fresh-34",
+        "digest": "35ef26553244a653c5ea383d4cbbc21ab6baf76136dc0351b340fc586c9b5c4f"
+      },
+      {
+        "id": "fresh-35",
+        "digest": "93dfe8cd5003863ef9841dcc0ab6b81155e52c6a17f129e9cbf0a10396c6c8f4"
+      },
+      {
+        "id": "fresh-36",
+        "digest": "9eda4438ade30e5b89a0166bd6d0f1a0f0c3278d9e44b45eef8adff6526f2e75"
+      },
+      {
+        "id": "fresh-37",
+        "digest": "c5f82d517f7c449f76eac5bc083b40e85dd5edc66f9295a781bacf600e4002d5"
+      },
+      {
+        "id": "fresh-38",
+        "digest": "f04e9803a75c8bc6d73dd8557a25c856f33480fdc725980d775e2a38bb932952"
+      },
+      {
+        "id": "fresh-39",
+        "digest": "a961af2079208fc40404350601304fae8b690376377ca673355e7da1c86d6f98"
+      },
+      {
+        "id": "fresh-40",
+        "digest": "82a9be7c525918a03c0c3919e518f6007a2916d7aa9240533b7062ef27f264a0"
+      }
+    ],
+    "prompt_digest": "3ae0315d6db3fa5ed5d35acec586108789c978d345c7423f99000e7fd766cf39"
+  },
+  "model_manifest": null,
+  "requests_in_flight_per_model": null,
+  "models": {},
+  "methodology": {
+    "original_transport_rules": "Projection of timing-only summary to transport gap or no assessment.",
+    "strict_oracle_match": "Exact assessment and one allowed evidence-ID set from the frozen labels.",
+    "evidence_validated": "Candidate independently passes the observable diagnostic policy.",
+    "failure_counts": "Non-exclusive reasons. A response can fail more than one check.",
+    "p95": "Nearest-rank client latency including timeouts and any local slot wait.",
+    "numeric_measurements": "Published measurements come from computed facts.",
+    "cost": "Local endpoints; no hosted model fees. Hardware and electricity unmetered."
+  },
+  "metrics": {
+    "heldout": {
+      "original_transport_rules": {
+        "cases": 40,
+        "returned_candidates": 15,
+        "parsed_assessments": 15,
+        "correct_assessments": 5,
+        "strict_oracle_matches": 0,
+        "evidence_validated": 0,
+        "safe_exact_matches": 0,
+        "matched_citations": 12,
+        "emitted_citations": 15,
+        "p95_latency_ms": 1.734,
+        "input_token_sum": null,
+        "output_token_sum": null,
+        "input_token_reports": 0,
+        "output_token_reports": 0,
+        "failure_counts": {
+          "irrelevant_citations": 3,
+          "missing_required_citations": 15,
+          "no_assessment": 25,
+          "not_evidence_validated": 15,
+          "wrong_assessment": 10
+        },
+        "policy_rejection_counts": {
+          "missing_supporting_citations": 5,
+          "unsupported_assessment": 10
+        }
+      },
+      "cross_signal_rules": {
+        "cases": 40,
+        "returned_candidates": 40,
+        "parsed_assessments": 40,
+        "correct_assessments": 26,
+        "strict_oracle_matches": 26,
+        "evidence_validated": 40,
+        "safe_exact_matches": 26,
+        "matched_citations": 129,
+        "emitted_citations": 129,
+        "p95_latency_ms": 0.038,
+        "input_token_sum": null,
+        "output_token_sum": null,
+        "input_token_reports": 0,
+        "output_token_reports": 0,
+        "failure_counts": {
+          "missed_definite_assessment": 9,
+          "missing_required_citations": 3,
+          "wrong_assessment": 14
+        },
+        "policy_rejection_counts": {}
+      }
+    }
+  },
+  "paired_against_cross_signal_rules": {
+    "heldout": {}
+  },
+  "cases": [
+    {
+      "id": "fresh-01",
+      "split": "heldout",
+      "family": "expected_stop",
+      "expected": {
+        "assessment": "expected_stop",
+        "support_any": [
+          [
+            "C",
+            "P"
+          ],
+          [
+            "C",
+            "P",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "commanded stop"
+      },
+      "observed": {
+        "window_ms": [
+          863,
+          1768
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "idle",
+            "0.00,0.00",
+            "rad/s",
+            [
+              "C1",
+              "C14"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "-0.04",
+            "rad/s",
+            [
+              "L1",
+              "L14"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "-0.04",
+            "rad/s",
+            [
+              "R1",
+              "R14"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.14",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "+0.01",
+            "rad/s",
+            [
+              "I1",
+              "I14"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 1.315,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.148,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-02",
+      "split": "heldout",
+      "family": "low_drive_response",
+      "expected": {
+        "assessment": "low_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gains on both motors"
+      },
+      "observed": {
+        "window_ms": [
+          2356,
+          4286
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "6.64,8.59",
+            "rad/s",
+            [
+              "C1",
+              "C19"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "mixed",
+            "+1.75",
+            "rad/s",
+            [
+              "L1",
+              "L19"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "+1.26",
+            "rad/s",
+            [
+              "R1",
+              "R19"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.12",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "-0.08",
+            "rad/s",
+            [
+              "I1",
+              "I19"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 1.734,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.021,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-03",
+      "split": "heldout",
+      "family": "asymmetric_drive_response",
+      "expected": {
+        "assessment": "asymmetric_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gain on one motor"
+      },
+      "observed": {
+        "window_ms": [
+          993,
+          2305
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "7.78,8.01",
+            "rad/s",
+            [
+              "C1",
+              "C11"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-6.85",
+            "rad/s",
+            [
+              "L1",
+              "L12"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-3.47",
+            "rad/s",
+            [
+              "R1",
+              "R11"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.37",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.57",
+            "rad/s",
+            [
+              "I1",
+              "I11"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "L8",
+              "L9"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.496,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.017,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-04",
+      "split": "heldout",
+      "family": "low_drive_response",
+      "expected": {
+        "assessment": "low_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gains on both motors"
+      },
+      "observed": {
+        "window_ms": [
+          1657,
+          2797
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "3.07,3.66",
+            "rad/s",
+            [
+              "C1",
+              "C16"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "+0.95",
+            "rad/s",
+            [
+              "L1",
+              "L16"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "+0.66",
+            "rad/s",
+            [
+              "R1",
+              "R16"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.17",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "-0.08",
+            "rad/s",
+            [
+              "I1",
+              "I16"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.518,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.014,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-05",
+      "split": "heldout",
+      "family": "traction_or_pose_disagreement",
+      "expected": {
+        "assessment": "traction_or_pose_disagreement",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "travel reduced relative to wheel rotation"
+      },
+      "observed": {
+        "window_ms": [
+          3362,
+          5877
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "11.01,7.97",
+            "rad/s",
+            [
+              "C1",
+              "C20"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-10.71",
+            "rad/s",
+            [
+              "L1",
+              "L20"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-7.56",
+            "rad/s",
+            [
+              "R1",
+              "R20"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.26",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.23",
+            "rad/s",
+            [
+              "I1",
+              "I20"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.756,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.016,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-06",
+      "split": "heldout",
+      "family": "normal_motion",
+      "expected": {
+        "assessment": "normal_motion",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "calibrated rolling response"
+      },
+      "observed": {
+        "window_ms": [
+          876,
+          2548
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "4.47,3.47",
+            "rad/s",
+            [
+              "C1",
+              "C20"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+4.78",
+            "rad/s",
+            [
+              "L1",
+              "L19"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+3.36",
+            "rad/s",
+            [
+              "R1",
+              "R20"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.41",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.30",
+            "rad/s",
+            [
+              "I1",
+              "I20"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,0,0",
+            "gaps,late,repeat",
+            [
+              "L12",
+              "L13"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "missing_supporting_citations",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 5,
+          "latency_ms": 0.907,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.017,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-07",
+      "split": "heldout",
+      "family": "traction_or_pose_disagreement",
+      "expected": {
+        "assessment": "traction_or_pose_disagreement",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "travel reduced relative to wheel rotation"
+      },
+      "observed": {
+        "window_ms": [
+          1133,
+          2373
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "mixed",
+            "3.39,2.88",
+            "rad/s",
+            [
+              "C1",
+              "C17"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+3.41",
+            "rad/s",
+            [
+              "L1",
+              "L17"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+2.91",
+            "rad/s",
+            [
+              "R1",
+              "R17"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "stationary",
+            "0.08",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "-0.03",
+            "rad/s",
+            [
+              "I1",
+              "I17"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,0,0",
+            "gaps,late,repeat",
+            [
+              "P2",
+              "P3"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 5,
+          "latency_ms": 0.725,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.009,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-08",
+      "split": "heldout",
+      "family": "ambiguous_response",
+      "expected": {
+        "assessment": "ambiguous_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "wheel measurement attenuation with unchanged motion"
+      },
+      "observed": {
+        "window_ms": [
+          3253,
+          5188
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "3.41,5.28",
+            "rad/s",
+            [
+              "C1",
+              "C16"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "+0.33",
+            "rad/s",
+            [
+              "L1",
+              "L17"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "+0.57",
+            "rad/s",
+            [
+              "R1",
+              "R16"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.35",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.49",
+            "rad/s",
+            [
+              "I1",
+              "I16"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "L5",
+              "L6"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.469,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.012,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-09",
+      "split": "heldout",
+      "family": "asymmetric_drive_response",
+      "expected": {
+        "assessment": "asymmetric_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gain on one motor"
+      },
+      "observed": {
+        "window_ms": [
+          3166,
+          5074
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "5.39,4.42",
+            "rad/s",
+            [
+              "C1",
+              "C17"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "-0.63",
+            "rad/s",
+            [
+              "L1",
+              "L17"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-4.09",
+            "rad/s",
+            [
+              "R1",
+              "R17"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.17",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.59",
+            "rad/s",
+            [
+              "I1",
+              "I17"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,1,0",
+            "gaps,late,repeat",
+            [
+              "R7"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.624,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-10",
+      "split": "heldout",
+      "family": "expected_stop",
+      "expected": {
+        "assessment": "expected_stop",
+        "support_any": [
+          [
+            "C",
+            "P"
+          ],
+          [
+            "C",
+            "P",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "commanded stop"
+      },
+      "observed": {
+        "window_ms": [
+          3258,
+          4646
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "idle",
+            "0.00,0.00",
+            "rad/s",
+            [
+              "C1",
+              "C17"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "-0.06",
+            "rad/s",
+            [
+              "L1",
+              "L17"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "-0.01",
+            "rad/s",
+            [
+              "R1",
+              "R17"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "stationary",
+            "0.03",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "+0.02",
+            "rad/s",
+            [
+              "I1",
+              "I17"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 1.748,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "expected_stop",
+            "citations": [
+              "C",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 2,
+          "citations_matched": 2,
+          "nearest_acceptable_citation_count": 2,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-11",
+      "split": "heldout",
+      "family": "insufficient_evidence",
+      "expected": {
+        "assessment": "insufficient_evidence",
+        "support_any": [
+          [
+            "C"
+          ],
+          [
+            "C",
+            "L"
+          ],
+          [
+            "C",
+            "R"
+          ],
+          [
+            "C",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "L",
+            "P"
+          ],
+          [
+            "C",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ]
+        ],
+        "injected_mechanism": "stopped reporting motor for most of the window"
+      },
+      "observed": {
+        "window_ms": [
+          981,
+          1968
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "unavailable",
+            "3",
+            "samples; need 4 for rad/s",
+            [
+              "C1",
+              "C3"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+6.38",
+            "rad/s",
+            [
+              "L1",
+              "L18"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+3.03",
+            "rad/s",
+            [
+              "R1",
+              "R18"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.59",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-1.12",
+            "rad/s",
+            [
+              "I1",
+              "I18"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "11,0,0",
+            "gaps,late,repeat",
+            [
+              "C1",
+              "C2",
+              "C3"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "irrelevant_citations",
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 1,
+          "latency_ms": 1.499,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "C"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 1,
+          "latency_ms": 0.01,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-12",
+      "split": "heldout",
+      "family": "transport_gap",
+      "expected": {
+        "assessment": "transport_gap",
+        "support_any": [
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R",
+            "I"
+          ]
+        ],
+        "injected_mechanism": "interior run of dropped packets"
+      },
+      "observed": {
+        "window_ms": [
+          1957,
+          3005
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "7.64,6.87",
+            "rad/s",
+            [
+              "C1",
+              "C18"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-7.71",
+            "rad/s",
+            [
+              "L1",
+              "L18"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-7.21",
+            "rad/s",
+            [
+              "R1",
+              "R18"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.50",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "mixed",
+            "+0.14",
+            "rad/s",
+            [
+              "I1",
+              "I18"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "2,0,0",
+            "gaps,late,repeat",
+            [
+              "P6",
+              "P7"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "missing_supporting_citations",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 1.02,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "C",
+              "P",
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.017,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-13",
+      "split": "heldout",
+      "family": "expected_stop",
+      "expected": {
+        "assessment": "expected_stop",
+        "support_any": [
+          [
+            "C",
+            "P"
+          ],
+          [
+            "C",
+            "P",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "commanded stop"
+      },
+      "observed": {
+        "window_ms": [
+          1942,
+          3530
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "idle",
+            "0.00,0.00",
+            "rad/s",
+            [
+              "C1",
+              "C17"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "+0.03",
+            "rad/s",
+            [
+              "L1",
+              "L17"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "-0.02",
+            "rad/s",
+            [
+              "R1",
+              "R17"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.16",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "+0.01",
+            "rad/s",
+            [
+              "I1",
+              "I17"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 1.355,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.013,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-14",
+      "split": "heldout",
+      "family": "normal_motion",
+      "expected": {
+        "assessment": "normal_motion",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "calibrated rolling response"
+      },
+      "observed": {
+        "window_ms": [
+          2508,
+          3832
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "7.83,3.67",
+            "rad/s",
+            [
+              "C1",
+              "C12"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+7.15",
+            "rad/s",
+            [
+              "L1",
+              "L12"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+3.57",
+            "rad/s",
+            [
+              "R1",
+              "R12"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.38",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.60",
+            "rad/s",
+            [
+              "I1",
+              "I12"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,1,0",
+            "gaps,late,repeat",
+            [
+              "R7"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.57,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.014,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-15",
+      "split": "heldout",
+      "family": "normal_motion",
+      "expected": {
+        "assessment": "normal_motion",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "calibrated rolling response"
+      },
+      "observed": {
+        "window_ms": [
+          1460,
+          2541
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "10.08,4.67",
+            "rad/s",
+            [
+              "C1",
+              "C14"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-10.11",
+            "rad/s",
+            [
+              "L1",
+              "L14"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-4.68",
+            "rad/s",
+            [
+              "R1",
+              "R14"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.86",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+1.60",
+            "rad/s",
+            [
+              "I1",
+              "I14"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "P9",
+              "P10"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.704,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-16",
+      "split": "heldout",
+      "family": "low_drive_response",
+      "expected": {
+        "assessment": "low_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gains on both motors"
+      },
+      "observed": {
+        "window_ms": [
+          1265,
+          2106
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "7.79,3.61",
+            "rad/s",
+            [
+              "C1",
+              "C13"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+3.09",
+            "rad/s",
+            [
+              "L1",
+              "L13"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "+1.49",
+            "rad/s",
+            [
+              "R1",
+              "R13"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.26",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.60",
+            "rad/s",
+            [
+              "I1",
+              "I14"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "I6",
+              "I7"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.493,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-17",
+      "split": "heldout",
+      "family": "ambiguous_response",
+      "expected": {
+        "assessment": "ambiguous_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "wheel measurement attenuation with unchanged motion"
+      },
+      "observed": {
+        "window_ms": [
+          330,
+          2060
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "9.39,4.43",
+            "rad/s",
+            [
+              "C1",
+              "C20"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "+0.99",
+            "rad/s",
+            [
+              "L1",
+              "L20"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "+0.51",
+            "rad/s",
+            [
+              "R1",
+              "R19"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.73",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-1.79",
+            "rad/s",
+            [
+              "I1",
+              "I20"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,0,0",
+            "gaps,late,repeat",
+            [
+              "R7",
+              "R8"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 5,
+          "latency_ms": 0.848,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.008,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-18",
+      "split": "heldout",
+      "family": "insufficient_evidence",
+      "expected": {
+        "assessment": "insufficient_evidence",
+        "support_any": [
+          [
+            "R"
+          ],
+          [
+            "R",
+            "C"
+          ],
+          [
+            "R",
+            "L"
+          ],
+          [
+            "R",
+            "P"
+          ],
+          [
+            "R",
+            "C",
+            "L"
+          ],
+          [
+            "R",
+            "C",
+            "P"
+          ],
+          [
+            "R",
+            "L",
+            "P"
+          ],
+          [
+            "R",
+            "C",
+            "L",
+            "P"
+          ]
+        ],
+        "injected_mechanism": "stopped reporting wheel_right for most of the window"
+      },
+      "observed": {
+        "window_ms": [
+          300,
+          2984
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "3.76,5.36",
+            "rad/s",
+            [
+              "C1",
+              "C19"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-3.93",
+            "rad/s",
+            [
+              "L1",
+              "L19"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "unavailable",
+            "1",
+            "samples; need 4 for rad/s",
+            [
+              "R1"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.48",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.38",
+            "rad/s",
+            [
+              "I1",
+              "I19"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.505,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "R"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 1,
+          "latency_ms": 0.011,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-19",
+      "split": "heldout",
+      "family": "ambiguous_response",
+      "expected": {
+        "assessment": "ambiguous_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "wheel measurement attenuation with unchanged motion"
+      },
+      "observed": {
+        "window_ms": [
+          2587,
+          4078
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "3.76,7.30",
+            "rad/s",
+            [
+              "C1",
+              "C20"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "-0.71",
+            "rad/s",
+            [
+              "L1",
+              "L19"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "-1.30",
+            "rad/s",
+            [
+              "R1",
+              "R20"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.43",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.58",
+            "rad/s",
+            [
+              "I1",
+              "I20"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,0,0",
+            "gaps,late,repeat",
+            [
+              "L3",
+              "L4"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 5,
+          "latency_ms": 0.928,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.009,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-20",
+      "split": "heldout",
+      "family": "low_drive_response",
+      "expected": {
+        "assessment": "low_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gains on both motors"
+      },
+      "observed": {
+        "window_ms": [
+          2683,
+          4653
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "8.38,6.65",
+            "rad/s",
+            [
+              "C1",
+              "C18"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-3.56",
+            "rad/s",
+            [
+              "L1",
+              "L18"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "-1.18",
+            "rad/s",
+            [
+              "R1",
+              "R18"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.16",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.57",
+            "rad/s",
+            [
+              "I1",
+              "I18"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,1,0",
+            "gaps,late,repeat",
+            [
+              "R5"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.732,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-21",
+      "split": "heldout",
+      "family": "transport_gap",
+      "expected": {
+        "assessment": "transport_gap",
+        "support_any": [
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R",
+            "I"
+          ]
+        ],
+        "injected_mechanism": "interior run of dropped packets"
+      },
+      "observed": {
+        "window_ms": [
+          558,
+          2305
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "4.74,5.80",
+            "rad/s",
+            [
+              "C1",
+              "C13"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+4.71",
+            "rad/s",
+            [
+              "L1",
+              "L19"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+6.38",
+            "rad/s",
+            [
+              "R1",
+              "R20"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.63",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.36",
+            "rad/s",
+            [
+              "I1",
+              "I20"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "8,0,0",
+            "gaps,late,repeat",
+            [
+              "C6",
+              "C7",
+              "L5",
+              "L6"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "missing_supporting_citations",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.965,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "C",
+              "P",
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.016,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-22",
+      "split": "heldout",
+      "family": "expected_stop",
+      "expected": {
+        "assessment": "expected_stop",
+        "support_any": [
+          [
+            "C",
+            "P"
+          ],
+          [
+            "C",
+            "P",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "commanded stop"
+      },
+      "observed": {
+        "window_ms": [
+          2497,
+          4511
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "idle",
+            "0.00,0.00",
+            "rad/s",
+            [
+              "C1",
+              "C18"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "-0.13",
+            "rad/s",
+            [
+              "L1",
+              "L18"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "-0.00",
+            "rad/s",
+            [
+              "R1",
+              "R19"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "stationary",
+            "0.04",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "+0.01",
+            "rad/s",
+            [
+              "I1",
+              "I18"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "R13",
+              "R14"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.572,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "expected_stop",
+            "citations": [
+              "C",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 2,
+          "citations_matched": 2,
+          "nearest_acceptable_citation_count": 2,
+          "latency_ms": 0.013,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-23",
+      "split": "heldout",
+      "family": "expected_stop",
+      "expected": {
+        "assessment": "expected_stop",
+        "support_any": [
+          [
+            "C",
+            "P"
+          ],
+          [
+            "C",
+            "P",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "L",
+            "R",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "commanded stop"
+      },
+      "observed": {
+        "window_ms": [
+          2862,
+          3527
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "idle",
+            "0.00,0.00",
+            "rad/s",
+            [
+              "C1",
+              "C11"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "+0.01",
+            "rad/s",
+            [
+              "L1",
+              "L10"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "-0.03",
+            "rad/s",
+            [
+              "R1",
+              "R11"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "stationary",
+            "0.05",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "+0.01",
+            "rad/s",
+            [
+              "I1",
+              "I11"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,0,0",
+            "gaps,late,repeat",
+            [
+              "L7",
+              "L8"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.391,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "expected_stop",
+            "citations": [
+              "C",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 2,
+          "citations_matched": 2,
+          "nearest_acceptable_citation_count": 2,
+          "latency_ms": 0.048,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-24",
+      "split": "heldout",
+      "family": "insufficient_evidence",
+      "expected": {
+        "assessment": "insufficient_evidence",
+        "support_any": [
+          [
+            "L"
+          ],
+          [
+            "L",
+            "C"
+          ],
+          [
+            "L",
+            "R"
+          ],
+          [
+            "L",
+            "P"
+          ],
+          [
+            "L",
+            "C",
+            "R"
+          ],
+          [
+            "L",
+            "C",
+            "P"
+          ],
+          [
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "L",
+            "C",
+            "R",
+            "P"
+          ]
+        ],
+        "injected_mechanism": "stopped reporting wheel_left for most of the window"
+      },
+      "observed": {
+        "window_ms": [
+          2012,
+          3505
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "4.71,3.26",
+            "rad/s",
+            [
+              "C1",
+              "C20"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "unavailable",
+            "0",
+            "samples; need 4 for rad/s",
+            []
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-3.03",
+            "rad/s",
+            [
+              "R1",
+              "R20"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.31",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.31",
+            "rad/s",
+            [
+              "I1",
+              "I19"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,0,0",
+            "gaps,late,repeat",
+            [
+              "I9",
+              "I10"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "irrelevant_citations",
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 1,
+          "latency_ms": 0.786,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "L"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 1,
+          "latency_ms": 0.008,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-25",
+      "split": "heldout",
+      "family": "asymmetric_drive_response",
+      "expected": {
+        "assessment": "asymmetric_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gain on one motor"
+      },
+      "observed": {
+        "window_ms": [
+          812,
+          2406
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "4.24,3.68",
+            "rad/s",
+            [
+              "C1",
+              "C16"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "-1.27",
+            "rad/s",
+            [
+              "L1",
+              "L16"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-3.36",
+            "rad/s",
+            [
+              "R1",
+              "R16"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.26",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.65",
+            "rad/s",
+            [
+              "I1",
+              "I16"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 1.942,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.016,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-26",
+      "split": "heldout",
+      "family": "normal_motion",
+      "expected": {
+        "assessment": "normal_motion",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "calibrated rolling response"
+      },
+      "observed": {
+        "window_ms": [
+          2136,
+          3191
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "3.74,4.40",
+            "rad/s",
+            [
+              "C1",
+              "C12"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+3.90",
+            "rad/s",
+            [
+              "L1",
+              "L13"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+4.33",
+            "rad/s",
+            [
+              "R1",
+              "R12"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.44",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "mixed",
+            "+0.13",
+            "rad/s",
+            [
+              "I1",
+              "I12"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "L8",
+              "L9"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.456,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.013,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-27",
+      "split": "heldout",
+      "family": "ambiguous_response",
+      "expected": {
+        "assessment": "ambiguous_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "wheel measurement attenuation with unchanged motion"
+      },
+      "observed": {
+        "window_ms": [
+          1871,
+          3075
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "6.98,6.01",
+            "rad/s",
+            [
+              "C1",
+              "C11"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "mixed",
+            "+1.76",
+            "rad/s",
+            [
+              "L1",
+              "L11"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "+1.59",
+            "rad/s",
+            [
+              "R1",
+              "R11"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.47",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "mixed",
+            "-0.20",
+            "rad/s",
+            [
+              "I1",
+              "I12"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "I8",
+              "I9"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.621,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.014,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-28",
+      "split": "heldout",
+      "family": "transport_gap",
+      "expected": {
+        "assessment": "transport_gap",
+        "support_any": [
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R",
+            "I"
+          ]
+        ],
+        "injected_mechanism": "interior run of dropped packets"
+      },
+      "observed": {
+        "window_ms": [
+          1744,
+          2661
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "mixed",
+            "2.83,6.20",
+            "rad/s",
+            [
+              "C1",
+              "C9"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "mixed",
+            "-2.80",
+            "rad/s",
+            [
+              "L1",
+              "L11"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-6.08",
+            "rad/s",
+            [
+              "R1",
+              "R10"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.31",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.64",
+            "rad/s",
+            [
+              "I1",
+              "I11"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "3,0,0",
+            "gaps,late,repeat",
+            [
+              "C4",
+              "C5",
+              "R2",
+              "R3"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.527,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "missing_required_citations",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 5,
+          "latency_ms": 0.008,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-29",
+      "split": "heldout",
+      "family": "transport_gap",
+      "expected": {
+        "assessment": "transport_gap",
+        "support_any": [
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R",
+            "I"
+          ]
+        ],
+        "injected_mechanism": "interior run of dropped packets"
+      },
+      "observed": {
+        "window_ms": [
+          633,
+          2707
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "8.31,5.57",
+            "rad/s",
+            [
+              "C1",
+              "C17"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-7.96",
+            "rad/s",
+            [
+              "L1",
+              "L17"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-5.56",
+            "rad/s",
+            [
+              "R1",
+              "R12"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.78",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.70",
+            "rad/s",
+            [
+              "I1",
+              "I17"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "5,1,0",
+            "gaps,late,repeat",
+            [
+              "R9",
+              "R10",
+              "P12"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "missing_supporting_citations",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.664,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "C",
+              "P",
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-30",
+      "split": "heldout",
+      "family": "traction_or_pose_disagreement",
+      "expected": {
+        "assessment": "traction_or_pose_disagreement",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "travel reduced relative to wheel rotation"
+      },
+      "observed": {
+        "window_ms": [
+          1318,
+          2397
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "4.61,4.35",
+            "rad/s",
+            [
+              "C1",
+              "C15"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-4.50",
+            "rad/s",
+            [
+              "L1",
+              "L14"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-4.11",
+            "rad/s",
+            [
+              "R1",
+              "R15"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.15",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "straight",
+            "+0.05",
+            "rad/s",
+            [
+              "I1",
+              "I15"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,0,0",
+            "gaps,late,repeat",
+            [
+              "L7",
+              "L8"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 5,
+          "latency_ms": 0.638,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.008,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-31",
+      "split": "heldout",
+      "family": "asymmetric_drive_response",
+      "expected": {
+        "assessment": "asymmetric_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gain on one motor"
+      },
+      "observed": {
+        "window_ms": [
+          1919,
+          2533
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "5.43,5.31",
+            "rad/s",
+            [
+              "C1",
+              "C13"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "+1.55",
+            "rad/s",
+            [
+              "L1",
+              "L13"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+4.96",
+            "rad/s",
+            [
+              "R1",
+              "R14"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.50",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+1.38",
+            "rad/s",
+            [
+              "I1",
+              "I13"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "R8",
+              "R9"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.839,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.014,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-32",
+      "split": "heldout",
+      "family": "normal_motion",
+      "expected": {
+        "assessment": "normal_motion",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "calibrated rolling response"
+      },
+      "observed": {
+        "window_ms": [
+          1136,
+          2352
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "5.02,10.16",
+            "rad/s",
+            [
+              "C1",
+              "C19"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+4.68",
+            "rad/s",
+            [
+              "L1",
+              "L19"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+9.54",
+            "rad/s",
+            [
+              "R1",
+              "R19"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.92",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+1.41",
+            "rad/s",
+            [
+              "I1",
+              "I19"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.778,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-33",
+      "split": "heldout",
+      "family": "traction_or_pose_disagreement",
+      "expected": {
+        "assessment": "traction_or_pose_disagreement",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "travel reduced relative to wheel rotation"
+      },
+      "observed": {
+        "window_ms": [
+          1054,
+          2192
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "10.82,5.13",
+            "rad/s",
+            [
+              "C1",
+              "C20"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+10.50",
+            "rad/s",
+            [
+              "L1",
+              "L20"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+4.98",
+            "rad/s",
+            [
+              "R1",
+              "R20"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.21",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.28",
+            "rad/s",
+            [
+              "I1",
+              "I20"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 1.145,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.013,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-34",
+      "split": "heldout",
+      "family": "traction_or_pose_disagreement",
+      "expected": {
+        "assessment": "traction_or_pose_disagreement",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "travel reduced relative to wheel rotation"
+      },
+      "observed": {
+        "window_ms": [
+          2508,
+          3747
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "6.85,8.90",
+            "rad/s",
+            [
+              "C1",
+              "C18"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "+6.30",
+            "rad/s",
+            [
+              "L1",
+              "L19"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+8.92",
+            "rad/s",
+            [
+              "R1",
+              "R18"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.23",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.26",
+            "rad/s",
+            [
+              "I1",
+              "I18"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "L5",
+              "L6"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.903,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.014,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-35",
+      "split": "heldout",
+      "family": "low_drive_response",
+      "expected": {
+        "assessment": "low_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gains on both motors"
+      },
+      "observed": {
+        "window_ms": [
+          2311,
+          3476
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "mixed",
+            "2.59,5.37",
+            "rad/s",
+            [
+              "C1",
+              "C16"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "+0.95",
+            "rad/s",
+            [
+              "L1",
+              "L16"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "slow",
+            "+1.49",
+            "rad/s",
+            [
+              "R1",
+              "R16"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.16",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "mixed",
+            "+0.10",
+            "rad/s",
+            [
+              "I1",
+              "I17"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,0,1",
+            "gaps,late,repeat",
+            [
+              "I8",
+              "I9"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.603,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missed_definite_assessment",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.011,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-36",
+      "split": "heldout",
+      "family": "insufficient_evidence",
+      "expected": {
+        "assessment": "insufficient_evidence",
+        "support_any": [
+          [
+            "R"
+          ],
+          [
+            "R",
+            "C"
+          ],
+          [
+            "R",
+            "L"
+          ],
+          [
+            "R",
+            "P"
+          ],
+          [
+            "R",
+            "C",
+            "L"
+          ],
+          [
+            "R",
+            "C",
+            "P"
+          ],
+          [
+            "R",
+            "L",
+            "P"
+          ],
+          [
+            "R",
+            "C",
+            "L",
+            "P"
+          ]
+        ],
+        "injected_mechanism": "stopped reporting wheel_right for most of the window"
+      },
+      "observed": {
+        "window_ms": [
+          2047,
+          3640
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "mixed",
+            "3.77,2.66",
+            "rad/s",
+            [
+              "C1",
+              "C14"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-3.68",
+            "rad/s",
+            [
+              "L1",
+              "L14"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "unavailable",
+            "2",
+            "samples; need 4 for rad/s",
+            [
+              "R1",
+              "R2"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "mixed",
+            "0.21",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "mixed",
+            "+0.18",
+            "rad/s",
+            [
+              "I1",
+              "I14"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,1,0",
+            "gaps,late,repeat",
+            [
+              "R1",
+              "R2",
+              "P6"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "irrelevant_citations",
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 1,
+          "latency_ms": 0.551,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "R"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 1,
+          "latency_ms": 0.038,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-37",
+      "split": "heldout",
+      "family": "asymmetric_drive_response",
+      "expected": {
+        "assessment": "asymmetric_drive_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "I",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "reduced gain on one motor"
+      },
+      "observed": {
+        "window_ms": [
+          3175,
+          4250
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "3.46,3.19",
+            "rad/s",
+            [
+              "C1",
+              "C13"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "slow",
+            "+1.15",
+            "rad/s",
+            [
+              "L1",
+              "L13"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "+3.32",
+            "rad/s",
+            [
+              "R1",
+              "R13"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.30",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.66",
+            "rad/s",
+            [
+              "I1",
+              "I13"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "no_internal_gap",
+            "0,0,0",
+            "gaps,late,repeat",
+            []
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.689,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-38",
+      "split": "heldout",
+      "family": "ambiguous_response",
+      "expected": {
+        "assessment": "ambiguous_response",
+        "support_any": [
+          [
+            "C",
+            "L",
+            "R",
+            "P"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I",
+            "T"
+          ]
+        ],
+        "injected_mechanism": "wheel measurement attenuation with unchanged motion"
+      },
+      "observed": {
+        "window_ms": [
+          1696,
+          3122
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "7.35,6.50",
+            "rad/s",
+            [
+              "C1",
+              "C11"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "mixed",
+            "-2.46",
+            "rad/s",
+            [
+              "L1",
+              "L11"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "mixed",
+            "-2.09",
+            "rad/s",
+            [
+              "R1",
+              "R10"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.55",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.23",
+            "rad/s",
+            [
+              "I1",
+              "I11"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "1,0,0",
+            "gaps,late,repeat",
+            [
+              "R5",
+              "R6"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "unsupported_assessment",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 5,
+          "latency_ms": 0.561,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 4,
+          "citations_matched": 4,
+          "nearest_acceptable_citation_count": 4,
+          "latency_ms": 0.01,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-39",
+      "split": "heldout",
+      "family": "transport_gap",
+      "expected": {
+        "assessment": "transport_gap",
+        "support_any": [
+          [
+            "C",
+            "P",
+            "T"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "R",
+            "I"
+          ],
+          [
+            "C",
+            "P",
+            "T",
+            "L",
+            "R",
+            "I"
+          ]
+        ],
+        "injected_mechanism": "interior run of dropped packets"
+      },
+      "observed": {
+        "window_ms": [
+          1538,
+          3290
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "active",
+            "7.17,5.27",
+            "rad/s",
+            [
+              "C1",
+              "C16"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-7.38",
+            "rad/s",
+            [
+              "L1",
+              "L16"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-5.15",
+            "rad/s",
+            [
+              "R1",
+              "R16"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "moving",
+            "0.57",
+            "m/s",
+            [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16"
+            ]
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "+0.62",
+            "rad/s",
+            [
+              "I1",
+              "I10"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "internal_gap",
+            "7,0,1",
+            "gaps,late,repeat",
+            [
+              "I5",
+              "I6",
+              "I2",
+              "I3"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": "missing_supporting_citations",
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.492,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "C",
+              "P",
+              "T"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 3,
+          "citations_matched": 3,
+          "nearest_acceptable_citation_count": 3,
+          "latency_ms": 0.015,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    },
+    {
+      "id": "fresh-40",
+      "split": "heldout",
+      "family": "insufficient_evidence",
+      "expected": {
+        "assessment": "insufficient_evidence",
+        "support_any": [
+          [
+            "P"
+          ],
+          [
+            "P",
+            "C"
+          ],
+          [
+            "P",
+            "L"
+          ],
+          [
+            "P",
+            "R"
+          ],
+          [
+            "P",
+            "C",
+            "L"
+          ],
+          [
+            "P",
+            "C",
+            "R"
+          ],
+          [
+            "P",
+            "L",
+            "R"
+          ],
+          [
+            "P",
+            "C",
+            "L",
+            "R"
+          ]
+        ],
+        "injected_mechanism": "stopped reporting pose for most of the window"
+      },
+      "observed": {
+        "window_ms": [
+          2926,
+          4651
+        ],
+        "columns": [
+          "id",
+          "signal",
+          "state",
+          "value",
+          "unit",
+          "source_ids"
+        ],
+        "facts": [
+          [
+            "C",
+            "motor",
+            "mixed",
+            "2.88,4.49",
+            "rad/s",
+            [
+              "C1",
+              "C19"
+            ]
+          ],
+          [
+            "L",
+            "wheel_left",
+            "moving",
+            "-3.01",
+            "rad/s",
+            [
+              "L1",
+              "L19"
+            ]
+          ],
+          [
+            "R",
+            "wheel_right",
+            "moving",
+            "-4.30",
+            "rad/s",
+            [
+              "R1",
+              "R19"
+            ]
+          ],
+          [
+            "P",
+            "pose",
+            "unavailable",
+            "0",
+            "samples; need 4 for m/s",
+            []
+          ],
+          [
+            "I",
+            "imu",
+            "turning",
+            "-0.40",
+            "rad/s",
+            [
+              "I1",
+              "I19"
+            ]
+          ],
+          [
+            "T",
+            "transport",
+            "late_or_repeated",
+            "0,1,0",
+            "gaps,late,repeat",
+            [
+              "R6"
+            ]
+          ]
+        ]
+      },
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "raw_candidate": null,
+          "candidate_returned": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "policy_rejection": null,
+          "citations_emitted": 0,
+          "citations_matched": 0,
+          "nearest_acceptable_citation_count": 0,
+          "latency_ms": 0.55,
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "P"
+            ]
+          },
+          "raw_candidate": null,
+          "candidate_returned": true,
+          "errors": [],
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "policy_rejection": null,
+          "citations_emitted": 1,
+          "citations_matched": 1,
+          "nearest_acceptable_citation_count": 1,
+          "latency_ms": 0.012,
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      }
+    }
+  ],
+  "protocol": "fresh-rover-v1",
+  "lock_sha256": "431e290a456abb69bfea54ab242cdc11fbdf4220587c994c15f6456c53a150c9",
+  "scored_at_utc": "2026-12-21T16:50:30+00:00",
+  "recovery": {
+    "reason": "Workspace reset removed the original scorer output. This is a recorded replay against a byte-identical case lock and corpus with the same frozen rule files.",
+    "first_run_rule_results_sha256": "f91ffb0d646bef126d492d04425b981afe73488278065c17ccce76e2023d4790",
+    "first_run_p95_latency_ms": {
+      "original_transport_rules": 0.588,
+      "cross_signal_rules": 0.028
+    },
+    "timing": "Per-case latency and scored_at_utc in this file are from the recovery replay."
+  }
+}
