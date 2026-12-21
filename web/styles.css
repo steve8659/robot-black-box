@@ -224,6 +224,33 @@ select {
 .panel-header h2 { margin: 0; font-size: 1.05rem; letter-spacing: -.035em; }
 .subtle { margin: 4px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
 
+.incident-panel { margin-bottom: 14px; }
+.incident-panel.has-incident { border-inline-start: 3px solid var(--orange); }
+.incident-header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 13px; margin-bottom: 7px; }
+.incident-source { margin: 0; color: var(--muted); font: .71rem/1.4 var(--mono); }
+.incident-status { margin: 0; color: var(--lime); font: .74rem/1.5 var(--mono); }
+.has-incident .incident-status { color: var(--orange); }
+.incident-narrative p { margin: 8px 0 0; color: var(--muted-focus); font-size: .84rem; line-height: 1.55; overflow-wrap: anywhere; }
+.incident-evidence { margin-top: 10px; border-top: 1px solid var(--border); }
+.incident-evidence summary { padding-block: 13px; color: var(--text); font-size: .79rem; cursor: pointer; }
+.incident-claims, .incident-citations { list-style: none; margin: 0; padding: 0; }
+.incident-claim + .incident-claim { margin-top: 10px; }
+.incident-claim h3 { margin: 0 0 4px; color: var(--muted-focus); font-size: .77rem; }
+.incident-citations { display: flex; flex-wrap: wrap; gap: 5px 11px; }
+.incident-citation { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; min-width: 0; }
+.incident-citation code { color: var(--muted); font: .72rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.incident-citation span, .incident-reading-button { font: .72rem/1.45 var(--mono); overflow-wrap: anywhere; }
+.incident-reading-button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 5px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--input);
+  color: var(--lime);
+  text-align: start;
+}
+
 .signal-controls {
   display: grid;
   gap: 8px;

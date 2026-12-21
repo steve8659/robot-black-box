@@ -56,6 +56,19 @@
           <div><dt title="Missing sequence numbers between observed readings">Missing readings</dt><dd id="missing-count"></dd></div>
         </dl>
 
+        <section id="incident-panel" class="panel incident-panel" aria-labelledby="incident-title" hidden>
+          <header class="panel-header incident-header">
+            <h2 id="incident-title">Incident summary</h2>
+            <p id="incident-source" class="incident-source" hidden></p>
+          </header>
+          <p id="incident-status" class="incident-status"></p>
+          <div id="incident-narrative" class="incident-narrative"></div>
+          <details id="incident-evidence" class="incident-evidence" hidden>
+            <summary>Cited readings</summary>
+            <ul id="incident-claims" class="incident-claims"></ul>
+          </details>
+        </section>
+
         <div class="evidence-layout">
           <section class="panel signal-panel" aria-labelledby="signal-title">
             <header class="panel-header">

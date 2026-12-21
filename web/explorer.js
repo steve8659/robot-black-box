@@ -7,6 +7,7 @@ const visionFrame = $("vision-frame");
 const visionContext = visionFrame.getContext("2d", { willReadFrequently: true });
 const visionOverlay = $("vision-overlay");
 const visionJump = $("vision-gap-jump");
+const incidentPanel = $("incident-panel");
 const runSelect = $("run-select");
 const channelSelect = $("channel-select");
 const metricSelect = $("metric-select");
@@ -27,6 +28,32 @@ const channels = {
   wheel_left: "Left wheel",
   wheel_right: "Right wheel",
   motor: "Motor command",
+};
+
+const incidentStatuses = {
+  incident: "Incident detected",
+  no_fault_detected: "No fault detected",
+  insufficient_evidence: "Insufficient evidence",
+};
+
+const incidentSources = {
+  llm: "Model · evidence checked",
+  rule: "Rule-based summary",
+  fallback: "Rule-based fallback",
+};
+
+const fallbackLabels = {
+  model_unavailable: "Model unavailable",
+  invalid_response: "Model response rejected",
+  validation_failed: "Model response rejected",
+  finding_limit: "Evidence exceeds model limit",
+  prompt_limit: "Evidence exceeds model limit",
+};
+
+const faultLabels = {
+  sequence_dropout: "Sequence gap",
+  late_delivery: "Late delivery",
+  duplicate_packet: "Duplicate packet",
 };
 
 const measurements = {
@@ -532,6 +559,103 @@ function openChannel() {
   renderReading(0);
 }
 
+function readingKey({ channel, sequence, sample_time_ns, arrival_time_ns }) {
+  return `${channel}:${sequence}:${sample_time_ns}:${arrival_time_ns}`;
+}
+
+function citationRow(id, reading, sampleIndexes) {
+  const item = element("li", undefined, "incident-citation");
+  item.append(element("code", id));
+  if (!reading || !Object.hasOwn(channels, reading.channel) || !Number.isSafeInteger(reading.sequence)
+      || !Number.isSafeInteger(reading.sample_time_ns) || !Number.isSafeInteger(reading.arrival_time_ns)) {
+    return item;
+  }
+
+  const channel = channelLabel(reading.channel);
+  const time = seconds(reading.sample_time_ns);
+  const index = sampleIndexes.get(readingKey(reading)) ?? -1;
+  const label = `${channel} #${reading.sequence} · ${time} capture · ${seconds(reading.arrival_time_ns)} arrival`;
+  if (index === -1) {
+    item.append(element("span", label));
+    return item;
+  }
+
+  const button = element("button", label, "incident-reading-button");
+  button.type = "button";
+  button.setAttribute("aria-label", `Inspect ${channel} reading ${reading.sequence} at ${time}`);
+  button.addEventListener("click", () => {
+    channelSelect.value = reading.channel;
+    openChannel();
+    renderReading(index);
+    $("sample-title").focus();
+  });
+  item.append(button);
+  return item;
+}
+
+function renderIncidentSummary(payload) {
+  const summary = payload?.summary;
+  if (!summary || !Object.hasOwn(incidentStatuses, summary.status) || !Array.isArray(summary.claims)) return;
+
+  const source = $("incident-source");
+  const knownSource = Object.hasOwn(incidentSources, payload.source);
+  source.textContent = knownSource ? incidentSources[payload.source] : "";
+  if (payload.source === "fallback" && Object.hasOwn(fallbackLabels, payload.fallback_reason)) {
+    source.textContent += ` · ${fallbackLabels[payload.fallback_reason]}`;
+  }
+  source.hidden = !knownSource;
+  $("incident-status").textContent = incidentStatuses[summary.status];
+  incidentPanel.classList.toggle("has-incident", summary.status === "incident");
+
+  const narrative = Array.isArray(payload.narrative) ? payload.narrative : [payload.narrative];
+  $("incident-narrative").replaceChildren(...narrative.filter((line) => typeof line === "string" && line.trim())
+    .map((line) => element("p", line)));
+
+  const readings = new Map();
+  for (const reading of Array.isArray(payload.readings) ? payload.readings : []) {
+    const id = reading?.reading_id ?? reading?.id;
+    if (typeof id === "string") readings.set(id, reading);
+  }
+  const sampleIndexes = new Map();
+  if (readings.size > 0) {
+    for (const signal of signals.values()) {
+      signal.forEach((sample, index) => {
+        const key = readingKey(sample);
+        sampleIndexes.set(key, sampleIndexes.has(key) ? -1 : index);
+      });
+    }
+  }
+  const items = [];
+  for (const claim of summary.claims) {
+    if (!claim || !Object.hasOwn(faultLabels, claim.kind) || !Object.hasOwn(channels, claim.channel)
+        || !Array.isArray(claim.citation_ids)) continue;
+    const ids = [...new Set(claim.citation_ids.filter((id) => typeof id === "string"))];
+    if (ids.length === 0) continue;
+
+    const item = element("li", undefined, "incident-claim");
+    const label = `${faultLabels[claim.kind]} · ${channelLabel(claim.channel)}`;
+    const sources = element("ul", undefined, "incident-citations");
+    sources.append(...ids.map((id) => citationRow(id, readings.get(id), sampleIndexes)));
+    item.append(element("h3", label), sources);
+    items.push(item);
+  }
+  $("incident-claims").replaceChildren(...items);
+  const details = $("incident-evidence");
+  details.open = false;
+  details.hidden = items.length === 0;
+  incidentPanel.hidden = false;
+}
+
+async function loadIncidentSummary(recording, attempt, signal) {
+  try {
+    const payload = staticPreview ? recording.incident_summary
+      : await fetchJson(`/api/runs/${encodeURIComponent(recording.run_id)}/summary`, signal);
+    if (attempt === requestNumber) renderIncidentSummary(payload);
+  } catch {
+    // A missing summary or unavailable service does not interrupt the replay.
+  }
+}
+
 async function openRun(id) {
   const recording = runs.find((item) => item.run_id === id);
   if (!recording) return;
@@ -540,6 +664,7 @@ async function openRun(id) {
   const attempt = ++requestNumber;
   readController?.abort();
   readController = new AbortController();
+  incidentPanel.hidden = true;
   loadState(`Loading ${id}…`, false);
 
   try {
@@ -566,6 +691,7 @@ async function openRun(id) {
     $("run-content").hidden = false;
     openChannel();
     $("run-view-live").textContent = `${id} loaded with ${readings.length} readings.`;
+    void loadIncidentSummary(recording, attempt, readController.signal);
     try {
       const current = new URL(location.href);
       current.searchParams.set("run", id);
