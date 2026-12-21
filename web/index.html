@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131412">
+  <meta name="description" content="Inspect robot telemetry, sequence gaps, and synchronized overhead replay frames.">
+  <title>Robot Black Box</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/explorer.js"></script>
+</head>
+<body data-source="api">
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/" aria-label="Robot Black Box home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Robot Black Box</span>
+      </a>
+      <span class="source-tag"><span aria-hidden="true"></span> MuJoCo telemetry</span>
+    </div>
+  </header>
+
+  <main class="shell workspace">
+    <aside class="recordings" aria-labelledby="recordings-title">
+      <div class="section-label">
+        <h2 id="recordings-title">Recordings</h2>
+        <span id="run-count" class="counter" hidden></span>
+      </div>
+      <div id="run-list" class="run-list" role="group" aria-label="Choose a recording"></div>
+      <label id="mobile-run" class="mobile-run" hidden>
+        <span class="sr-only">Choose a recording</span>
+        <select id="run-select"></select>
+      </label>
+    </aside>
+
+    <section class="run-view" aria-labelledby="run-title">
+      <p id="run-view-live" class="sr-only" role="status"></p>
+      <div id="load-state" class="panel load-state">
+        <p id="load-text" role="status">Loading recordings…</p>
+        <button id="retry" class="secondary-button" type="button" hidden>Try again</button>
+      </div>
+
+      <div id="run-content" hidden>
+        <header class="run-header">
+          <div>
+            <p class="kicker">Run explorer</p>
+            <h1 id="run-title"></h1>
+            <p id="run-context" class="run-context"></p>
+          </div>
+          <div id="run-badge" class="run-badge"></div>
+        </header>
+
+        <dl class="run-metrics">
+          <div><dt>Duration</dt><dd id="duration"></dd></div>
+          <div><dt>Samples</dt><dd id="sample-count"></dd></div>
+          <div><dt title="Missing sequence numbers between observed readings">Missing readings</dt><dd id="missing-count"></dd></div>
+        </dl>
+
+        <div class="evidence-layout">
+          <section class="panel signal-panel" aria-labelledby="signal-title">
+            <header class="panel-header">
+              <div>
+                <h2 id="signal-title">Signal timeline</h2>
+                <p id="signal-subtitle" class="subtle">Readings by elapsed simulation time</p>
+              </div>
+            </header>
+
+            <div class="signal-controls">
+              <label>Channel <select id="channel-select"></select></label>
+              <label>Measurement <select id="metric-select"></select></label>
+            </div>
+
+            <div class="chart-region">
+              <canvas id="timeline" role="img" aria-label="Signal chart" aria-describedby="chart-description"></canvas>
+              <p id="chart-description" class="sr-only"></p>
+            </div>
+            <div class="chart-legend" aria-hidden="true">
+              <span><i class="legend-line"></i> Recorded reading</span>
+              <span id="gap-legend" hidden><i class="legend-gap"></i> Missing readings</span>
+            </div>
+
+            <label class="slider-label" for="sample-slider">
+              Inspect sample <output id="sample-position" for="sample-slider"></output>
+            </label>
+            <input id="sample-slider" type="range" min="0" max="0" value="0">
+
+            <div id="gap-panel" class="gap-panel" hidden>
+              <h3>Gaps in this channel</h3>
+              <ul id="gap-list"></ul>
+            </div>
+          </section>
+
+          <section class="panel vision-panel" aria-labelledby="vision-title">
+            <header class="panel-header vision-header">
+              <div>
+                <h2 id="vision-title">Vision replay</h2>
+                <p class="subtle">Synthetic overhead view from recorded rover poses</p>
+              </div>
+              <button id="vision-gap-jump" class="secondary-button" type="button" hidden>Inspect IMU dropout</button>
+            </header>
+            <p id="vision-unavailable" class="vision-empty" hidden>This recording has no usable rover pose samples.</p>
+            <div id="vision-content" hidden>
+              <figure class="vision-figure">
+                <div class="vision-image">
+                  <canvas id="vision-frame" width="640" height="360" role="img" aria-label="Synthetic overhead scene" aria-describedby="vision-frame-summary"></canvas>
+                </div>
+                <figcaption id="vision-frame-summary" class="vision-caption"></figcaption>
+              </figure>
+              <dl id="vision-values" class="vision-values"></dl>
+              <label class="vision-toggle">
+                <input id="vision-overlay" type="checkbox" checked> Show marker outline and center
+              </label>
+              <p class="subtle">The detector reads the colored marker from frame pixels.</p>
+            </div>
+          </section>
+
+          <section class="panel sample-panel" aria-labelledby="sample-title">
+            <header class="panel-header">
+              <div>
+                <h2 id="sample-title" tabindex="-1">Reading detail</h2>
+                <p id="reading-subtitle" class="subtle"></p>
+              </div>
+            </header>
+            <dl id="sample-clocks" class="sample-clocks"></dl>
+            <h3 id="measurement-title">Measurements</h3>
+            <dl id="sample-values" class="sample-values" aria-labelledby="measurement-title"></dl>
+            <a class="recording-link" id="recording-link" href="/api/runs">Open raw samples <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <noscript><p class="panel load-state">Enable JavaScript to explore the recorded readings.</p></noscript>
+  </main>
+</body>
+</html>
