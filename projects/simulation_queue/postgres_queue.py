@@ -13,6 +13,7 @@ from signal import SIGINT, SIGTERM, signal
 from socket import gethostname
 from threading import Event
 from time import monotonic, sleep
+from typing import Self
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -105,20 +106,22 @@ def retry_seconds(generation: int) -> float:
     return min(60.0, 0.5 * 2 ** (generation - 1))
 
 
-class PostgresSimulationQueue:
+class PostgresQueueConnections:
     def __init__(self, database_url: str):
         self.pool = ConnectionPool(
             database_url, min_size=1, max_size=4, timeout=5,
             kwargs={"row_factory": dict_row}, open=False,
         )
 
-    def __enter__(self) -> "PostgresSimulationQueue":
+    def __enter__(self) -> Self:
         self.pool.open(wait=True)
         return self
 
     def __exit__(self, *exc: object) -> None:
         self.pool.close()
 
+
+class PostgresSimulationQueue(PostgresQueueConnections):
     def initialize(self) -> None:
         with self.pool.connection() as connection:
             connection.execute("SELECT pg_advisory_xact_lock(hashtext('rbb-simulation-queue-schema-v1'))")
@@ -258,7 +261,9 @@ class PostgresSimulationQueue:
                 """, (job_id, job_id, worker_id, seconds)).fetchone()
         return DeliveryLease(row["job_id"], worker_id, row["attempts"], row["result"]) if row else None
 
-    def record_delivery(self, lease: DeliveryLease, error: DeliveryError | None = None) -> None:
+    def record_delivery(
+        self, lease: DeliveryLease, error: DeliveryError | None = None, *, enqueue_summary: bool = False,
+    ) -> None:
         with self.pool.connection() as connection:
             changed = connection.execute("""
                 WITH locked AS MATERIALIZED (
@@ -276,6 +281,13 @@ class PostgresSimulationQueue:
                       retry_seconds(lease.generation))).rowcount
             if changed != 1:
                 raise LeaseLost(f"cannot update delivery of {lease.job_id!r} using generation {lease.generation}")
+            if error is None and enqueue_summary:
+                # A publisher can die after the HTTP receipt. Make the acknowledged
+                # delivery and its downstream job visible in one DB transaction.
+                connection.execute("""
+                    INSERT INTO rbb_incident_summary_jobs (run_id) VALUES (%s)
+                    ON CONFLICT (run_id) DO NOTHING
+                    """, (lease.job_id,))
 
     def status(self, job_id: str) -> dict:
         with self.pool.connection() as connection:
@@ -395,7 +407,8 @@ def simulate_one(queue: PostgresSimulationQueue, worker_id: str, seconds: float,
 
 
 def dispatch_one(queue: PostgresSimulationQueue, worker_id: str, seconds: float,
-                 post_recording: Callable[[dict], int], *, job_id: str | None = None) -> bool:
+                 post_recording: Callable[[dict], int], *, job_id: str | None = None,
+                 enqueue_summary: bool = False) -> bool:
     lease = queue.claim_delivery(worker_id, seconds, job_id=job_id)
     if not lease:
         return False
@@ -408,7 +421,7 @@ def dispatch_one(queue: PostgresSimulationQueue, worker_id: str, seconds: float,
         status, outcome = error.status, error
     elapsed = round((monotonic() - started) * 1000, 3)
     try:
-        queue.record_delivery(lease, outcome)
+        queue.record_delivery(lease, outcome, enqueue_summary=enqueue_summary)
         event("delivery_accepted" if outcome is None else "delivery_failed", lease,
               http_status=status, duration_ms=elapsed, error=str(outcome) if outcome else None)
     except LeaseLost:
@@ -432,7 +445,8 @@ def work(queue: PostgresSimulationQueue, args) -> None:
     while not stop.is_set():
         simulated = args.role != "publish" and simulate_one(queue, args.worker_id, args.lease_seconds)
         published = not stop.is_set() and client and dispatch_one(
-            queue, args.worker_id, args.delivery_lease_seconds, client.post_recording
+            queue, args.worker_id, args.delivery_lease_seconds, client.post_recording,
+            enqueue_summary=args.enqueue_summaries,
         )
         if args.once:
             return
@@ -484,6 +498,8 @@ def main() -> None:
     worker.add_argument("--delivery-lease-seconds", type=float, default=30)
     worker.add_argument("--poll-seconds", type=float, default=0.5)
     worker.add_argument("--once", action="store_true")
+    worker.add_argument("--enqueue-summaries", action="store_true",
+                        default=environ.get("QUEUE_ENQUEUE_SUMMARIES", "").lower() in {"1", "true"})
     demo_args = commands.add_parser("demo")
     for command in (worker, demo_args):
         command.add_argument("--ingest-url", default=environ.get("QUEUE_INGEST_URL"))
