@@ -1,6 +1,6 @@
 # Simulation Job Queue
 
-A headless MuJoCo worker records rover telemetry through the same simulator used by Robot Black Box. SQLite stores submissions, lease ownership, retry counts, and completed recordings. Multiple workers on one host can process jobs concurrently.
+A MuJoCo job can be retried after its worker dies. The database accepts at most one completed result for a job, and a transactional outbox keeps that result available for telemetry delivery across worker restarts.
 
 **Portfolio area** · Backend engineering, reliability, and simulation infrastructure
 
@@ -8,12 +8,48 @@ A headless MuJoCo worker records rover telemetry through the same simulator used
 
 | Skill | What you can inspect |
 | --- | --- |
-| SQL transactions and concurrency | An atomic SQLite claim plus an eight-worker contention test |
+| PostgreSQL locking and concurrency | Each worker opens a lease using `FOR UPDATE SKIP LOCKED`, then releases the SQL transaction before running MuJoCo. |
 | Idempotency and retry design | Identical submissions reuse the same job ID. Failed jobs stop at a configurable attempt limit. |
 | Fault recovery and data consistency | A replacement worker reclaims an expired lease. The attempt number blocks stale workers from overwriting results. |
-| Robotics simulation integration | A headless MuJoCo worker runs the original rover simulation and persists a replayable telemetry recording. |
+| Reliable service integration | A successful result and its outbox entry commit together. The publisher sends it to the same FastAPI ingestion path used by the replay. |
+| Observability | Worker logs include job IDs and generations. Prometheus exposes queue depth, retry totals, and API latency. |
 
-## See a worker crash and a recovery
+## Run with independent workers
+
+```sh
+docker compose -f compose.yml -f compose.platform.yml up --build --wait --scale worker=2
+```
+
+```sh
+docker compose -f compose.yml -f compose.platform.yml exec worker python -m projects.simulation_queue.postgres_queue submit rover-42 --drop-imu
+docker compose -f compose.yml -f compose.platform.yml exec worker python -m projects.simulation_queue.postgres_queue status rover-42
+```
+
+Look for `state` equal to `completed` and `delivery_state` equal to `delivered`, then open run `rover-42` in the [explorer](http://127.0.0.1:8000/). Worker replicas have distinct identities. For workers on separate hosts, configure the same PostgreSQL DSN and ingestion origin on a private network with `DATABASE_URL` and `QUEUE_INGEST_URL`.
+
+```mermaid
+flowchart TB
+    A[Submit job] --> B[PostgreSQL lease]
+    B --> C[MuJoCo worker]
+    C --> D[Guarded result and outbox commit]
+    D --> E[Publisher]
+    E --> F[Idempotent telemetry API]
+```
+
+## Design decisions and tradeoffs
+
+- The database uses its own clock for lease deadlines. A write must match the worker ID and the current attempt while the lease is active. A retry may execute the simulation again, while the transaction accepts at most one result for the job.
+- Delivery uses a separate lease and retries with backoff. If the HTTP response is lost after ingestion committed, posting the same run again is safe. A changed payload for the same run ID is rejected and marked dead for investigation.
+- A lease is fixed for an attempt. Set `--lease-seconds` longer than the expected simulation runtime. Running workers close together in Docker is a reproducible setup. Remote workers use the same coordination mechanism, and the shared database is still a single point of failure in the example deployment.
+- The job table and delivery table keep records for inspection. A long-running deployment needs explicit storage retention and database backups.
+
+Run the PostgreSQL integration tests with a disposable database selected through `TEST_DATABASE_URL`.
+
+```sh
+python -m pytest tests/test_postgres_queue.py
+```
+
+## SQLite teaching demo
 
 From the repository root, with Python 3.12 or newer:
 
