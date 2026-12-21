@@ -1,0 +1,26 @@
+{
+  "evidence_source": "Completed benchmark terminal output and a post-run audit of the original JSON. Retains the fields printed in the audit; lower-level details from the original report were lost in a workspace reset.",
+  "environment": {
+    "client_cpu_affinity_count": 9,
+    "python": "3.12.16",
+    "postgres": "postgres (PostgreSQL) 16.2",
+    "api_request_metrics_enabled": false
+  },
+  "workload": {
+    "clients": 200,
+    "requests_per_trial": 600,
+    "samples_per_recording": 600,
+    "fresh_writes_per_trial": 300,
+    "retry_writes_per_trial": 270,
+    "conflict_writes_per_trial": 30,
+    "warmup_requests_per_trial": 100
+  },
+  "trials": [
+    {"api_processes": 1, "pool_max_connections_per_process": 4, "requests_per_second": 40.66, "http_p95_ms": 5979.684, "mean_wait_per_queued_checkout_ms": 510.6096256684492, "api_cpu_core_equivalent": 1.029, "postgres_cpu_core_equivalent": 0.365, "status_counts": {"200": 270, "201": 300, "409": 30}, "invalid_responses": 0, "replay_mismatches": 0, "replay_audits": 48},
+    {"api_processes": 2, "pool_max_connections_per_process": 3, "requests_per_second": 56.27, "http_p95_ms": 4581.950, "mean_wait_per_queued_checkout_ms": 602.0503597122303, "api_cpu_core_equivalent": 1.725, "postgres_cpu_core_equivalent": 0.519, "status_counts": {"200": 270, "201": 300, "409": 30}, "invalid_responses": 0, "replay_mismatches": 0, "replay_audits": 48},
+    {"api_processes": 2, "pool_max_connections_per_process": 4, "requests_per_second": 48.70, "http_p95_ms": 5087.141, "mean_wait_per_queued_checkout_ms": 466.4551971326165, "api_cpu_core_equivalent": 1.251, "postgres_cpu_core_equivalent": 0.444, "status_counts": {"200": 270, "201": 300, "409": 30}, "invalid_responses": 0, "replay_mismatches": 0, "replay_audits": 48},
+    {"api_processes": 2, "pool_max_connections_per_process": 4, "requests_per_second": 30.79, "http_p95_ms": 8133.023, "mean_wait_per_queued_checkout_ms": 486.42549019607844, "api_cpu_core_equivalent": 1.136, "postgres_cpu_core_equivalent": 0.339, "status_counts": {"200": 270, "201": 300, "409": 30}, "invalid_responses": 0, "replay_mismatches": 0, "replay_audits": 48},
+    {"api_processes": 2, "pool_max_connections_per_process": 3, "requests_per_second": 45.16, "http_p95_ms": 5576.984, "mean_wait_per_queued_checkout_ms": 496.17677642980937, "api_cpu_core_equivalent": 1.212, "postgres_cpu_core_equivalent": 0.379, "status_counts": {"200": 270, "201": 300, "409": 30}, "invalid_responses": 0, "replay_mismatches": 0, "replay_audits": 48},
+    {"api_processes": 1, "pool_max_connections_per_process": 4, "requests_per_second": 35.35, "http_p95_ms": 6800.028, "mean_wait_per_queued_checkout_ms": 508.0109489051095, "api_cpu_core_equivalent": 1.005, "postgres_cpu_core_equivalent": 0.370, "status_counts": {"200": 270, "201": 300, "409": 30}, "invalid_responses": 0, "replay_mismatches": 0, "replay_audits": 48}
+  ]
+}

@@ -88,7 +88,9 @@ The full-recording workload measured another 7,200 requests using all 600 sample
 
 The 200-client test exposed client timeouts in both baseline trials. The revision eliminated them in both optimized trials and nearly doubled attempted throughput. A 6.75-second p95 at that tier still reflects heavy queuing on the measured host.
 
-A follow-up found API CPU pressure and measurable pool waits. At 200 clients, an eight-connection pool lowered mean queued checkout from 507 ms to 299 ms, while two API processes with four total connections raised median throughput from 33.30 to 54.76 requests/s. The next test is to tune API process count and pool size together on the target VM. [Bottleneck diagnosis](BOTTLENECK.md)
+A follow-up found API CPU pressure and measurable pool waits. A second controlled sweep enabled **two API processes with three connections each**. Against one process with four connections in the same sweep at 200 clients, median p95 moved from **6.390 s to 5.079 s**, and throughput moved from **38.01 to 50.72 requests/s**. All 3,600 responses and 288 audited replays were correct. Connection waits remained visible. [Tuning method and results](WORKER_TUNING.md)
+
+Enable the tuned profile with `APP_WORKERS=2 APP_DB_POOL_SIZE=3 docker compose -p rbb-load-lab up --build --wait`. One API process with four connections is the default for small hosts. [Original bottleneck diagnosis](BOTTLENECK.md)
 
 ![Before-and-after throughput and p95 latency at 10, 50, and 200 clients for both 20-reading and 600-reading requests.](benchmark-results.png)
 

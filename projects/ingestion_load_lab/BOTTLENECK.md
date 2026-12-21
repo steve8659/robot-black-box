@@ -1,6 +1,6 @@
 # What limits ingestion at 200 clients?
 
-The follow-up shows two contributors. API process CPU stayed near one full core with a single server process, and database connection checkout also added queueing. Increasing only the pool reduced checkout wait. Adding an API process with the same total connection budget raised throughput even though checkout wait increased. The next experiment is to size both controls together under a fixed PostgreSQL connection budget.
+The follow-up shows two contributors. API process CPU stayed near one full core with a single server process, and database connection checkout also added queueing. Increasing only the pool reduced checkout wait. Adding an API process with the same total connection budget raised throughput even though checkout wait increased. A second sweep tested combinations of both settings. [Tuning results at 200 clients](WORKER_TUNING.md)
 
 ## Measured comparison
 
@@ -18,7 +18,7 @@ CPU cores here mean user plus system CPU seconds across a process tree divided b
 
 ## Design decision and next test
 
-The checked-in Compose configuration uses 1×4. Doubling only the pool lowered median checkout wait by roughly 41%. The equal-budget 2×2 result increased API CPU use and median throughput while worsening pool wait, consistent with limited per-process CPU capacity alongside pool contention. On the target VM, repeat the comparison with two API processes at several fixed total connection budgets. Then test a bounded ingest concurrency limit against an explicit latency objective and report the added rejection rate alongside p95. Instrument PostgreSQL WAL sync separately if storage attribution becomes important.
+The default Compose configuration uses 1×4. Doubling only the pool lowered median checkout wait by roughly 41%. The equal-budget 2×2 result increased API CPU use and median throughput while worsening pool wait, consistent with limited per-process CPU capacity alongside pool contention. The tuned two-process profile ships as an opt-in Compose configuration. [See the selected configuration and its measurements](WORKER_TUNING.md)
 
 ## Reproduce locally
 

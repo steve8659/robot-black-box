@@ -25,19 +25,13 @@ SWEEP = ((1, 4), (2, 2), (1, 8), (1, 8), (2, 2), (1, 4))
 
 
 def diagnostic_app():
-    """Create the normal app with a lab-only pool size and pool-counter sampler."""
-    from psycopg.rows import dict_row
-    from psycopg_pool import ConnectionPool
-
+    """Create the normal app with an extra pool-counter sampler."""
     from robot_black_box import api
     from robot_black_box.storage import TelemetryStore
 
     class DiagnosticStore(TelemetryStore):
-        def __init__(self, database_url):
-            self.pool = ConnectionPool(
-                database_url, min_size=1, max_size=int(os.environ["RBB_DIAG_POOL"]), timeout=5,
-                kwargs={"row_factory": dict_row}, open=False,
-            )
+        def __init__(self, database_url, *, pool_size):
+            super().__init__(database_url, pool_size=pool_size)
             self.stop = Event()
             self.sampler = Thread(target=self.sample, daemon=True)
 
@@ -134,7 +128,7 @@ def perform_trial(args, directory, db_process, fixture, index, api_processes, po
     trial.mkdir()
     dsn = f"postgresql://postgres@127.0.0.1:{args.postgres_port}/{name}"
     subprocess.run([args.postgres_bin / "createdb", "-h", "127.0.0.1", "-p", str(args.postgres_port), "-U", "postgres", name], check=True)
-    env = dict(os.environ, DATABASE_URL=dsn, ENABLE_METRICS="false", RBB_DIAG_POOL=str(pool_size), RBB_DIAG_TRIAL=str(trial))
+    env = dict(os.environ, DATABASE_URL=dsn, ENABLE_METRICS="false", APP_DB_POOL_SIZE=str(pool_size), RBB_DIAG_TRIAL=str(trial))
     env.pop("DEMO_RECORDINGS_DIR", None)
     api = LocalApi(args.port)
     with ExitStack() as stack:
@@ -173,6 +167,16 @@ def perform_trial(args, directory, db_process, fixture, index, api_processes, po
                 "errors": (response_errors + replay_errors)[:6]}
 
 
+def parse_configuration(value):
+    try:
+        workers, connections = (int(part) for part in value.split("x"))
+    except ValueError:
+        raise argparse.ArgumentTypeError("use WORKERSxCONNECTIONS, for example 2x4") from None
+    if min(workers, connections) < 1:
+        raise argparse.ArgumentTypeError("workers and connections must both be positive")
+    return workers, connections
+
+
 def main():
     import psycopg
     from robot_black_box.simulator import simulate
@@ -182,6 +186,8 @@ def main():
     parser.add_argument("--port", type=int, default=18543)
     parser.add_argument("--postgres-port", type=int, default=55543)
     parser.add_argument("--output", type=Path, default=Path("bottleneck-results.json"))
+    parser.add_argument("--configuration", type=parse_configuration, action="append",
+                        help="WORKERSxCONNECTIONS to test, repeated in mirrored order")
     args = parser.parse_args()
     if args.port == args.postgres_port or not all(1024 <= port <= 65535 for port in (args.port, args.postgres_port)):
         parser.error("choose two distinct unprivileged loopback ports")
@@ -207,7 +213,9 @@ def main():
         wait_until(postgres_ready, database, "Local PostgreSQL")
         fixture = simulate("benchmark-fixture", seed=42)
         rows = []
-        for index, (workers, pool) in enumerate(SWEEP):
+        configs = args.configuration
+        sweep = SWEEP if configs is None else (*configs, *reversed(configs))
+        for index, (workers, pool) in enumerate(sweep):
             row = perform_trial(args, directory, database, fixture, index, workers, pool)
             rows.append(row)
             print(f"{workers}×{pool}: {row['requests_per_second']:.2f} req/s; p95 {row['latency']['p95_ms']:.0f} ms", flush=True)
