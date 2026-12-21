@@ -24,6 +24,7 @@ class Result:
     false_alerts: int
     detected_losses: int
     missed_losses: int
+    flushed_losses: int
 
 
 def results_from_report(report: Mapping) -> list[Result]:
@@ -40,6 +41,7 @@ def results_from_report(report: Mapping) -> list[Result]:
                 dropout["false_positives"],
                 dropout["true_positives"],
                 dropout["false_negatives"],
+                scores.get("close_flush", {}).get("true_losses", 0),
             )
         )
     return results
@@ -58,7 +60,7 @@ def render(report: Mapping, output: Path) -> None:
     line = "#d7e2ed"
     teal = "#007d78"
     close = "#68468b"
-    missed = "#8e4b0a"
+    flush = "#8e4b0a"
     paper = "#ffffff"
 
     figure = Figure(figsize=(8.4, 7.1), dpi=165, facecolor=paper)
@@ -127,14 +129,14 @@ def render(report: Mapping, output: Path) -> None:
             "—" if row.delay_seconds is None else f"{row.delay_seconds:.2f} s",
             str(row.false_alerts),
             f"{row.detected_losses}/{labeled_losses}",
-            str(row.missed_losses),
+            str(row.flushed_losses),
         ]
         for row in results
     ]
     values = table.table(
         cellText=body,
-        colLabels=["Detector", "True-loss p95", "False alerts", "Detected", "Missed"],
-        colWidths=[0.31, 0.195, 0.18, 0.19, 0.125],
+        colLabels=["Detector", "True-loss p95", "False alerts", "Detected", "Flushed"],
+        colWidths=[0.31, 0.195, 0.18, 0.18, 0.135],
         cellLoc="right",
         colLoc="right",
         bbox=(0, 0, 1, 1),
@@ -149,9 +151,9 @@ def render(report: Mapping, output: Path) -> None:
         if index == 0:
             cell.set_facecolor("#e9f1f7")
             cell.set_text_props(color=ink, weight="bold")
-        elif results[index - 1].missed_losses:
+        elif results[index - 1].flushed_losses:
             cell.set_facecolor("#fbf4ea")
-            cell.set_text_props(color=missed, weight="semibold")
+            cell.set_text_props(color=flush, weight="semibold")
         else:
             cell.set_facecolor(paper if index % 2 == 0 else "#f5f8fb")
             cell.set_text_props(color=close if index == len(results) else ink)
@@ -159,10 +161,11 @@ def render(report: Mapping, output: Path) -> None:
     figure.text(
         0.085,
         0.074,
-        "Delay includes detected losses only. Missed losses count against each method at receiver close.",
+        "Flushed counts true losses announced at close before their grace timers expired.",
         fontsize=10,
         color=muted,
     )
+    figure.text(0.085, 0.048, "Delay includes detected losses only.", fontsize=10, color=muted)
     figure.savefig(output, format="png", facecolor=paper, metadata={"Software": "Robot Black Box"})
 
 
