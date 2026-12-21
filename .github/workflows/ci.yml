@@ -43,6 +43,10 @@ jobs:
         env:
           TEST_DATABASE_URL: postgresql://black_box:black_box_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/black_box_test
       - run: node --test tests/vision.test.mjs
+      - name: Gate incident-summary grounding on labeled replays
+        run: |
+          mkdir -p dist
+          python -m projects.incident_summaries.evaluate --mode fixture --gate --seeds 8 --output dist/incident-summary-evaluation.json
       - name: Run the queue and simulation demos
         run: |
           python -m projects.simulation_queue.worker_queue demo
@@ -53,7 +57,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Robot_Black_Box_Demo
-          path: dist/Robot_Black_Box_Demo.html
+          path: |
+            dist/Robot_Black_Box_Demo.html
+            dist/incident-summary-evaluation.json
           if-no-files-found: error
       - name: Generate a bag from the dropout run
         run: |
@@ -90,6 +96,25 @@ jobs:
           docker compose exec -T worker python -c 'from urllib.request import urlopen; metrics = urlopen("http://queue_metrics:9108/metrics", timeout=5).read(); assert b"robot_black_box_queue_jobs" in metrics'
           curl --fail --silent http://127.0.0.1:8000/internal/metrics -o /tmp/ci-api-metrics.txt
           grep -q '^robot_black_box_http_requests_total' /tmp/ci-api-metrics.txt
+      - name: Verify a published run gets a cited incident summary
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/api/runs/ci-queue-dropout/summary -o /tmp/ci-summary.json; then
+              break
+            fi
+            sleep 1
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path('/tmp/ci-summary.json').read_text())
+          assert result['source'] == 'rule'
+          assert result['summary']['status'] == 'incident'
+          claim = result['summary']['claims'][0]
+          assert claim['kind'] == 'sequence_dropout' and claim['count'] == 15
+          assert set(claim['citation_ids']) == {reading['id'] for reading in result['readings']}
+          PY
+          docker compose exec -T worker python -c 'from urllib.request import urlopen; assert b"robot_black_box_summary_incidents_total" in urlopen("http://summary_worker:9109/metrics", timeout=5).read()'
       - name: Print Compose logs on failure
         if: failure()
         run: docker compose logs --no-color
