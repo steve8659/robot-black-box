@@ -35,3 +35,17 @@ The full [raw checkpoint](results-qwen25-7b.jsonl.gz) contains the manifest fing
 The original source corpus and protocol files were not recovered after the workspace reset. The checkpoint supports inspection and re-scoring of the recorded cases. Reproducing the full run from raw rover recordings requires the original locked inputs.
 
 The archive is gzip-compressed. The checkpoint checksum above applies to the decompressed JSONL bytes.
+
+## Verify the datasets and export the release archive
+
+From the repository root, install the pinned simulation dependency and run the verifier.
+
+```sh
+python -m pip install '.[simulation]'
+python -m scripts.verify_operator_datasets
+python -m scripts.verify_operator_datasets --release robot-black-box-operator-qa-evidence.zip
+```
+
+The verifier regenerates the six earlier expanded recordings and their question bank from the repository's seeded scenarios. It checks the recording bytes, per-recording fingerprints, and exact question-bank file against the original lock. It also verifies the fresh checkpoint as an archive of recorded outcomes, with checks for all 30 cases, saved answers, and returned response bodies. The fresh raw recordings remain unavailable.
+
+The release ZIP contains both surviving datasets and `SHA256SUMS` for every data file in the ZIP. Run `sha256sum -c SHA256SUMS` from the extracted directory to verify it.
