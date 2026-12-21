@@ -2,9 +2,11 @@
 
 This benchmark asked whether a rover moved as commanded, its sensors disagreed, or the recording was too incomplete to tell. It extended the earlier timing-only summary, which detects missing, late, and repeated readings. The cross-signal methods used the drive commands, left and right wheel rates, pose, yaw, and transport observations from the same time window.
 
+The 32 original evaluation cases now serve as a regression suite. They share the scenario families and evidence design used to build the cross-signal rules. The original 32/32 measures performance on that suite. The [fresh trial](fresh_trial/README.md) freezes the rules first and uses a separate randomized generator. The [original-corpus rerun](LEGACY_REPLAY.md) preserves the restored measurement evidence from new model calls.
+
 ## Results
 
-| Method | Correct assessments on held-out cases | Exact cited answers accepted by policy | p95 |
+| Method | Correct assessments on original cases | Exact cited answers accepted by policy | p95 |
 | --- | ---: | ---: | ---: |
 | Original timing-only rule, projected to triage | 4/32 | 0/32 | 0.585 ms |
 | Cross-signal rules | 32/32 | 32/32 | 0.029 ms |
@@ -13,11 +15,11 @@ This benchmark asked whether a rover moved as commanded, its sensors disagreed, 
 
 The cross-signal rules also passed all 12 development cases. Both models returned 32 responses during the final phased run. The rules produced all of the validated diagnoses on this benchmark, so the results support the rule-based assessment as the default. Hardware and electricity were unmetered. Hosted inference fees were $0.
 
-The table and failure counts below were recovered from the saved tool output of the completed run after a workspace reset. The original machine-readable 44-case report and full raw predictions are unavailable. The examples below are limited to individual outputs visible in the retained transcript. There was no new measurement after the reset.
+The table and failure counts below were recovered from recorded output of the original run. Its machine-readable report and raw predictions were lost in the workspace reset. The [rerun](LEGACY_REPLAY.md) records fresh responses to the same 32 cases with the original model checkpoints and prompts.
 
 ## Model failures
 
-| Failure in the 32 held-out cases | 1.5B | 3B |
+| Failure in the 32 original evaluation cases | 1.5B | 3B |
 | --- | ---: | ---: |
 | Request timed out in the final run | 0 | 0 |
 | Repeated citation IDs prevented parsing | 0 | 2 |

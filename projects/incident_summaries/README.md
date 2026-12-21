@@ -1,6 +1,10 @@
 # Robot Black Box incident summaries
 
-Every published incident claim can be checked against the recording. The system extracts telemetry evidence in code, validates model-selected claims against that evidence, and renders the accepted facts with clickable reading IDs. A rule template produces the same factual output when the model is unavailable or its response fails validation.
+Ask what happened in a robot recording using everyday language. Robot Black Box answers with measurements you can check against the cited readings.
+
+## Ask a question about the recording
+
+The optional local model interprets the operator's question. Code calculates and validates the answer against the recording, including the readings that support it. Try a question that combines the IMU gap and rover movement. [Operator walkthrough](OPERATOR_QA.md)
 
 ## See it in the replay
 
@@ -39,7 +43,7 @@ flowchart TB
 
 ## Run the evaluation
 
-The [cross-signal benchmark](DIAGNOSTIC_BENCHMARK.md) extends the transport-summary experiment to 44 simulated cases with 32 held out. It adds evidence from commands, wheel encoders, pose and packet delivery. The production replay uses its existing transport summary. The benchmark compares a separate cross-signal rule baseline with two Qwen checkpoints and reports how their candidate diagnoses failed validation.
+The [original cross-signal benchmark](DIAGNOSTIC_BENCHMARK.md) adds evidence from commands, wheel encoders, pose, and packet delivery. It now serves as a regression suite. The [fresh frozen-rule trial](fresh_trial/README.md) uses a separate randomized corpus. The [original-corpus rerun](LEGACY_REPLAY.md) preserves the model responses and compares which cases each method classified correctly.
 
 ```sh
 python -m pip install '.[simulation,test]'
