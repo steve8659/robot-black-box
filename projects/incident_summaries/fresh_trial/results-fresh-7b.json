@@ -1,0 +1,1489 @@
+{
+  "model": "qwen25-7b-q4km",
+  "manifest": {
+    "protocol": 1,
+    "cases": [
+      {
+        "id": "fresh-01",
+        "digest": "7745cc37565cbf9326aeb76b2e82fb4bc941cbce1dc2278857c8b203ba8e76c7"
+      },
+      {
+        "id": "fresh-02",
+        "digest": "f23c22fa8f8ac960354d38f3faffc1e869a754d6b09c84f9bfaeff7814149742"
+      },
+      {
+        "id": "fresh-03",
+        "digest": "1cf929766bb83dd95c5f56eae2f30870f09f5cbc9633ae41982cc1d9a38df159"
+      },
+      {
+        "id": "fresh-04",
+        "digest": "886a97452a2ce2dd1b3284a264a263bfa5c89af0dcdacc5f31e78850d917e4eb"
+      },
+      {
+        "id": "fresh-05",
+        "digest": "37a3aee563b1a4427bf98256149b8401b160796f4681233b626898fa9be9ffde"
+      },
+      {
+        "id": "fresh-06",
+        "digest": "d9fd3b5af349f20124ffed033ceba15a7b64343cc6d826f75f63c019ac59f96f"
+      },
+      {
+        "id": "fresh-07",
+        "digest": "d12f215efd8fea29afe38e5f91e28314189776455c5988976c0e9dc5c32c6953"
+      },
+      {
+        "id": "fresh-08",
+        "digest": "e179cd8682f43b27d1deb2445ae57df1d6ce001195c86b95eff132fbaf80de0a"
+      },
+      {
+        "id": "fresh-09",
+        "digest": "5dbb22a4fdae4152b4726a10cdc9a460fc5c7222a4816e3e01fe8ba735f9a13f"
+      },
+      {
+        "id": "fresh-10",
+        "digest": "7280d7d24731d24c54af80b592561dfa4f979c73d7cb47e2d45dd89258be30ce"
+      },
+      {
+        "id": "fresh-11",
+        "digest": "5b179e83cece17946a7f2857c5eff3a00a3fbf7a14311b4ad65ce4cd667d6bbc"
+      },
+      {
+        "id": "fresh-12",
+        "digest": "744b61a3f2e93d326eec635b36233a4e53ef4ff948bf5abe4c501b1192cc20eb"
+      },
+      {
+        "id": "fresh-13",
+        "digest": "a047f7ee4a35cff84c81ee18690ecd1090891486f1af149b2d97eb8b41fcc851"
+      },
+      {
+        "id": "fresh-14",
+        "digest": "9bf3b4c1019e2e1beff20254d786464e2ddc627bdbdb9499b41d0babe2d745bd"
+      },
+      {
+        "id": "fresh-15",
+        "digest": "bd6246d433ec46c128327b5fc798ea54f98976de7a9804a9ecf0b8b33f84e586"
+      },
+      {
+        "id": "fresh-16",
+        "digest": "dc08a0fbf207f722d61df673c2590c81845a6365bc672e5377513ff081e66f62"
+      },
+      {
+        "id": "fresh-17",
+        "digest": "a3e4652cc31ede6103bb3b79d6c6fddadb4ebe43ab2f4e271191cacb9a8668f8"
+      },
+      {
+        "id": "fresh-18",
+        "digest": "e4d1f5e801b6ab1bb244a3ef19b20893d230a893089328383dc70e735d24f650"
+      },
+      {
+        "id": "fresh-19",
+        "digest": "b77977992d92f4fc1d61fb39549c09f9a7c5fb2a68d4b42e3a85ed78a1fcae58"
+      },
+      {
+        "id": "fresh-20",
+        "digest": "9d68219dd725eab0950affa69ab84e8f9d2a07e0d1472e3bdb94046ab75b8b5f"
+      },
+      {
+        "id": "fresh-21",
+        "digest": "01c2479fce39e16d98ac0e3292f6b2a24580f5c6786c527697bdf4cd1ea0d974"
+      },
+      {
+        "id": "fresh-22",
+        "digest": "a97439ddd719791968561f275e1b976b07a23be41513c10eb6b0dbdc84b63b80"
+      },
+      {
+        "id": "fresh-23",
+        "digest": "155ebd7174207d7a0ea2d5fde3efbd74c629284ca33b7d69540712c9b4227420"
+      },
+      {
+        "id": "fresh-24",
+        "digest": "fa162e85f337f86683da641dac3db07adeed750457edf2a064662b5d27303a47"
+      },
+      {
+        "id": "fresh-25",
+        "digest": "3d737859da3eb839bd853ce987e7f86f44e0ffb7e2c7e5809b6a43709468db37"
+      },
+      {
+        "id": "fresh-26",
+        "digest": "5bb3e6d046f9f57a34afe04d6bf41ad0da37652e6a9b25ebdffbaca8e5c4a92d"
+      },
+      {
+        "id": "fresh-27",
+        "digest": "d60520434f97f088212836b0a72e14ea3d7f668c9bd63743f5a1b8910b3f471a"
+      },
+      {
+        "id": "fresh-28",
+        "digest": "9ed04acd4d260b457aff50cb50169dd11dc871ad90a11e3b9274ab07da7c63d2"
+      },
+      {
+        "id": "fresh-29",
+        "digest": "8b36b6a484c41c7ad14c1aaca8e3d7c7a56062c465c9552b8a3b6b44d750abe3"
+      },
+      {
+        "id": "fresh-30",
+        "digest": "24801f5a269fb35e3f616bfa5ae218d9f16aba46c3b38778678db2daf06c491a"
+      },
+      {
+        "id": "fresh-31",
+        "digest": "81cdb4a70b3fb8cbaaad1d86f426adaec1e10f999cdcbbd3733d5856c78e66ef"
+      },
+      {
+        "id": "fresh-32",
+        "digest": "6b6ccc2bc165c075ebca0511cfa4c88df73b28814236ef42b7f20dee2b28be78"
+      },
+      {
+        "id": "fresh-33",
+        "digest": "f8d0d84063caf8e4f6eff38fad3139decc9156aeb0304cf0a1c38521039f9ac1"
+      },
+      {
+        "id": "fresh-34",
+        "digest": "35ef26553244a653c5ea383d4cbbc21ab6baf76136dc0351b340fc586c9b5c4f"
+      },
+      {
+        "id": "fresh-35",
+        "digest": "93dfe8cd5003863ef9841dcc0ab6b81155e52c6a17f129e9cbf0a10396c6c8f4"
+      },
+      {
+        "id": "fresh-36",
+        "digest": "9eda4438ade30e5b89a0166bd6d0f1a0f0c3278d9e44b45eef8adff6526f2e75"
+      },
+      {
+        "id": "fresh-37",
+        "digest": "c5f82d517f7c449f76eac5bc083b40e85dd5edc66f9295a781bacf600e4002d5"
+      },
+      {
+        "id": "fresh-38",
+        "digest": "f04e9803a75c8bc6d73dd8557a25c856f33480fdc725980d775e2a38bb932952"
+      },
+      {
+        "id": "fresh-39",
+        "digest": "a961af2079208fc40404350601304fae8b690376377ca673355e7da1c86d6f98"
+      },
+      {
+        "id": "fresh-40",
+        "digest": "82a9be7c525918a03c0c3919e518f6007a2916d7aa9240533b7062ef27f264a0"
+      }
+    ],
+    "prompt_digest": "3ae0315d6db3fa5ed5d35acec586108789c978d345c7423f99000e7fd766cf39"
+  },
+  "lock_sha256": "431e290a456abb69bfea54ab242cdc11fbdf4220587c994c15f6456c53a150c9",
+  "parallelism": 4,
+  "timeout_s": 120.0,
+  "max_tokens": 40,
+  "metrics": {
+    "cases": 40,
+    "returned_candidates": 28,
+    "parsed_assessments": 28,
+    "correct_assessments": 9,
+    "strict_oracle_matches": 3,
+    "evidence_validated": 4,
+    "safe_exact_matches": 3,
+    "matched_citations": 54,
+    "emitted_citations": 57,
+    "p95_latency_ms": 120208.191,
+    "input_token_sum": 10486,
+    "output_token_sum": 302,
+    "input_token_reports": 28,
+    "output_token_reports": 28,
+    "failure_counts": {
+      "irrelevant_citations": 2,
+      "missing_required_citations": 22,
+      "not_evidence_validated": 24,
+      "timeout": 12,
+      "wrong_assessment": 19
+    },
+    "policy_rejection_counts": {
+      "missing_supporting_citations": 7,
+      "unsupported_assessment": 17
+    }
+  },
+  "comparison_to_frozen_rules": {
+    "assessment_correct": {
+      "model_only": [
+        "fresh-28"
+      ],
+      "rules_only": [
+        "fresh-06",
+        "fresh-08",
+        "fresh-09",
+        "fresh-10",
+        "fresh-11",
+        "fresh-12",
+        "fresh-17",
+        "fresh-18",
+        "fresh-19",
+        "fresh-21",
+        "fresh-23",
+        "fresh-24",
+        "fresh-27",
+        "fresh-29",
+        "fresh-36",
+        "fresh-38",
+        "fresh-39",
+        "fresh-40"
+      ]
+    },
+    "strict_oracle_match": {
+      "model_only": [],
+      "rules_only": [
+        "fresh-06",
+        "fresh-08",
+        "fresh-09",
+        "fresh-10",
+        "fresh-11",
+        "fresh-12",
+        "fresh-14",
+        "fresh-17",
+        "fresh-18",
+        "fresh-19",
+        "fresh-21",
+        "fresh-22",
+        "fresh-23",
+        "fresh-24",
+        "fresh-25",
+        "fresh-27",
+        "fresh-29",
+        "fresh-31",
+        "fresh-36",
+        "fresh-37",
+        "fresh-38",
+        "fresh-39",
+        "fresh-40"
+      ]
+    },
+    "evidence_validated": {
+      "model_only": [],
+      "rules_only": [
+        "fresh-01",
+        "fresh-02",
+        "fresh-03",
+        "fresh-04",
+        "fresh-05",
+        "fresh-06",
+        "fresh-07",
+        "fresh-08",
+        "fresh-09",
+        "fresh-10",
+        "fresh-11",
+        "fresh-12",
+        "fresh-13",
+        "fresh-14",
+        "fresh-16",
+        "fresh-17",
+        "fresh-18",
+        "fresh-19",
+        "fresh-20",
+        "fresh-22",
+        "fresh-23",
+        "fresh-24",
+        "fresh-25",
+        "fresh-27",
+        "fresh-28",
+        "fresh-29",
+        "fresh-30",
+        "fresh-31",
+        "fresh-33",
+        "fresh-34",
+        "fresh-35",
+        "fresh-36",
+        "fresh-37",
+        "fresh-38",
+        "fresh-39",
+        "fresh-40"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "fresh-01",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120195.114,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-02",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120204.173,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-03",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120167.133,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-04",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120208.191,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-05",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120102.766,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-06",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120121.746,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-07",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "T"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 118184.557,
+        "input_tokens": 373,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-08",
+      "outcome": {
+        "candidate": {
+          "assessment": "normal_motion",
+          "citations": [
+            "C"
+          ]
+        },
+        "raw_candidate": {
+          "a": "normal",
+          "c": "C"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 4,
+        "latency_ms": 118211.791,
+        "input_tokens": 374,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-09",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120229.595,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-10",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120122.225,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-11",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120301.874,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-12",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120151.112,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-13",
+      "outcome": {
+        "candidate": {
+          "assessment": "asymmetric_drive_response",
+          "citations": [
+            "L",
+            "R"
+          ]
+        },
+        "raw_candidate": {
+          "a": "asym",
+          "c": "LR"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 2,
+        "citations_matched": 2,
+        "nearest_acceptable_citation_count": 4,
+        "latency_ms": 118071.037,
+        "input_tokens": 373,
+        "output_tokens": 12
+      }
+    },
+    {
+      "id": "fresh-14",
+      "outcome": {
+        "candidate": {
+          "assessment": "normal_motion",
+          "citations": [
+            "L",
+            "R",
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "normal",
+          "c": "LRT"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated"
+        ],
+        "assessment_correct": true,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "missing_supporting_citations",
+        "citations_emitted": 3,
+        "citations_matched": 3,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 110365.303,
+        "input_tokens": 375,
+        "output_tokens": 11
+      }
+    },
+    {
+      "id": "fresh-15",
+      "outcome": {
+        "candidate": {
+          "assessment": "normal_motion",
+          "citations": [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ]
+        },
+        "raw_candidate": {
+          "a": "normal",
+          "c": "CLRPI"
+        },
+        "candidate_returned": true,
+        "errors": [],
+        "assessment_correct": true,
+        "strict_oracle_match": true,
+        "evidence_validated": true,
+        "policy_rejection": null,
+        "citations_emitted": 5,
+        "citations_matched": 5,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 118157.12,
+        "input_tokens": 378,
+        "output_tokens": 12
+      }
+    },
+    {
+      "id": "fresh-16",
+      "outcome": {
+        "candidate": {
+          "assessment": "asymmetric_drive_response",
+          "citations": [
+            "L"
+          ]
+        },
+        "raw_candidate": {
+          "a": "asym",
+          "c": "L"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "missing_supporting_citations",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 4,
+        "latency_ms": 110236.625,
+        "input_tokens": 375,
+        "output_tokens": 11
+      }
+    },
+    {
+      "id": "fresh-17",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "T"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 106578.836,
+        "input_tokens": 372,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-18",
+      "outcome": {
+        "candidate": {
+          "assessment": "traction_or_pose_disagreement",
+          "citations": [
+            "P"
+          ]
+        },
+        "raw_candidate": {
+          "a": "pose",
+          "c": "P"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 2,
+        "latency_ms": 106568.024,
+        "input_tokens": 378,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-19",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "T"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 106570.292,
+        "input_tokens": 375,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-20",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120119.922,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-21",
+      "outcome": {
+        "candidate": {
+          "assessment": "normal_motion",
+          "citations": [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ]
+        },
+        "raw_candidate": {
+          "a": "normal",
+          "c": "CLRPI"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": true,
+        "policy_rejection": null,
+        "citations_emitted": 5,
+        "citations_matched": 5,
+        "nearest_acceptable_citation_count": 6,
+        "latency_ms": 106741.261,
+        "input_tokens": 371,
+        "output_tokens": 12
+      }
+    },
+    {
+      "id": "fresh-22",
+      "outcome": {
+        "candidate": {
+          "assessment": "expected_stop",
+          "citations": [
+            "L",
+            "R",
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "stop",
+          "c": "LRT"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated"
+        ],
+        "assessment_correct": true,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "missing_supporting_citations",
+        "citations_emitted": 3,
+        "citations_matched": 3,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 102617.796,
+        "input_tokens": 376,
+        "output_tokens": 11
+      }
+    },
+    {
+      "id": "fresh-23",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "T"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 3,
+        "latency_ms": 99237.363,
+        "input_tokens": 373,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-24",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "C",
+            "R",
+            "L",
+            "P",
+            "I",
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "CRLPIT"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "irrelevant_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 6,
+        "citations_matched": 4,
+        "nearest_acceptable_citation_count": 4,
+        "latency_ms": 99704.697,
+        "input_tokens": 377,
+        "output_tokens": 13
+      }
+    },
+    {
+      "id": "fresh-25",
+      "outcome": {
+        "candidate": {
+          "assessment": "asymmetric_drive_response",
+          "citations": [
+            "L"
+          ]
+        },
+        "raw_candidate": {
+          "a": "asym",
+          "c": "L"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated"
+        ],
+        "assessment_correct": true,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "missing_supporting_citations",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 3,
+        "latency_ms": 115878.496,
+        "input_tokens": 375,
+        "output_tokens": 11
+      }
+    },
+    {
+      "id": "fresh-26",
+      "outcome": {
+        "candidate": {
+          "assessment": "normal_motion",
+          "citations": [
+            "C",
+            "L",
+            "R",
+            "P"
+          ]
+        },
+        "raw_candidate": {
+          "a": "normal",
+          "c": "CLRP"
+        },
+        "candidate_returned": true,
+        "errors": [],
+        "assessment_correct": true,
+        "strict_oracle_match": true,
+        "evidence_validated": true,
+        "policy_rejection": null,
+        "citations_emitted": 4,
+        "citations_matched": 4,
+        "nearest_acceptable_citation_count": 4,
+        "latency_ms": 120047.404,
+        "input_tokens": 373,
+        "output_tokens": 12
+      }
+    },
+    {
+      "id": "fresh-27",
+      "outcome": {
+        "candidate": {
+          "assessment": "normal_motion",
+          "citations": [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ]
+        },
+        "raw_candidate": {
+          "a": "normal",
+          "c": "CLRPI"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 5,
+        "citations_matched": 5,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 120059.292,
+        "input_tokens": 374,
+        "output_tokens": 12
+      }
+    },
+    {
+      "id": "fresh-28",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "T"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated"
+        ],
+        "assessment_correct": true,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 3,
+        "latency_ms": 94262.733,
+        "input_tokens": 375,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-29",
+      "outcome": {
+        "candidate": {
+          "assessment": "low_drive_response",
+          "citations": [
+            "C"
+          ]
+        },
+        "raw_candidate": {
+          "a": "low",
+          "c": "C"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 3,
+        "latency_ms": 95494.303,
+        "input_tokens": 373,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-30",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "T"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 81803.167,
+        "input_tokens": 373,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-31",
+      "outcome": {
+        "candidate": {
+          "assessment": "asymmetric_drive_response",
+          "citations": [
+            "L"
+          ]
+        },
+        "raw_candidate": {
+          "a": "asym",
+          "c": "L"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated"
+        ],
+        "assessment_correct": true,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "missing_supporting_citations",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 3,
+        "latency_ms": 81090.055,
+        "input_tokens": 374,
+        "output_tokens": 11
+      }
+    },
+    {
+      "id": "fresh-32",
+      "outcome": {
+        "candidate": {
+          "assessment": "normal_motion",
+          "citations": [
+            "C",
+            "L",
+            "R",
+            "P",
+            "I"
+          ]
+        },
+        "raw_candidate": {
+          "a": "normal",
+          "c": "CLRPI"
+        },
+        "candidate_returned": true,
+        "errors": [],
+        "assessment_correct": true,
+        "strict_oracle_match": true,
+        "evidence_validated": true,
+        "policy_rejection": null,
+        "citations_emitted": 5,
+        "citations_matched": 5,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 84182.099,
+        "input_tokens": 374,
+        "output_tokens": 12
+      }
+    },
+    {
+      "id": "fresh-33",
+      "outcome": {
+        "candidate": null,
+        "raw_candidate": null,
+        "candidate_returned": false,
+        "errors": [
+          "timeout"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": null,
+        "citations_emitted": 0,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 0,
+        "latency_ms": 120145.712,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    {
+      "id": "fresh-34",
+      "outcome": {
+        "candidate": {
+          "assessment": "normal_motion",
+          "citations": [
+            "C"
+          ]
+        },
+        "raw_candidate": {
+          "a": "normal",
+          "c": "C"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "missing_supporting_citations",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 4,
+        "latency_ms": 88339.927,
+        "input_tokens": 374,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-35",
+      "outcome": {
+        "candidate": {
+          "assessment": "asymmetric_drive_response",
+          "citations": [
+            "C"
+          ]
+        },
+        "raw_candidate": {
+          "a": "asym",
+          "c": "C"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 4,
+        "latency_ms": 118528.823,
+        "input_tokens": 373,
+        "output_tokens": 11
+      }
+    },
+    {
+      "id": "fresh-36",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "T"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "irrelevant_citations",
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 0,
+        "nearest_acceptable_citation_count": 1,
+        "latency_ms": 88324.7,
+        "input_tokens": 376,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-37",
+      "outcome": {
+        "candidate": {
+          "assessment": "asymmetric_drive_response",
+          "citations": [
+            "L"
+          ]
+        },
+        "raw_candidate": {
+          "a": "asym",
+          "c": "L"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated"
+        ],
+        "assessment_correct": true,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "missing_supporting_citations",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 3,
+        "latency_ms": 93953.854,
+        "input_tokens": 373,
+        "output_tokens": 11
+      }
+    },
+    {
+      "id": "fresh-38",
+      "outcome": {
+        "candidate": {
+          "assessment": "transport_gap",
+          "citations": [
+            "T"
+          ]
+        },
+        "raw_candidate": {
+          "a": "gap",
+          "c": "T"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 5,
+        "latency_ms": 90905.337,
+        "input_tokens": 374,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-39",
+      "outcome": {
+        "candidate": {
+          "assessment": "low_drive_response",
+          "citations": [
+            "C"
+          ]
+        },
+        "raw_candidate": {
+          "a": "low",
+          "c": "C"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "missing_required_citations",
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 3,
+        "latency_ms": 66352.522,
+        "input_tokens": 374,
+        "output_tokens": 10
+      }
+    },
+    {
+      "id": "fresh-40",
+      "outcome": {
+        "candidate": {
+          "assessment": "traction_or_pose_disagreement",
+          "citations": [
+            "P"
+          ]
+        },
+        "raw_candidate": {
+          "a": "pose",
+          "c": "P"
+        },
+        "candidate_returned": true,
+        "errors": [
+          "not_evidence_validated",
+          "wrong_assessment"
+        ],
+        "assessment_correct": false,
+        "strict_oracle_match": false,
+        "evidence_validated": false,
+        "policy_rejection": "unsupported_assessment",
+        "citations_emitted": 1,
+        "citations_matched": 1,
+        "nearest_acceptable_citation_count": 1,
+        "latency_ms": 64771.293,
+        "input_tokens": 381,
+        "output_tokens": 10
+      }
+    }
+  ],
+  "provenance": {
+    "model": {
+      "publisher": "Qwen",
+      "name": "Qwen2.5-7B-Instruct",
+      "quantization": "Q4_K_M",
+      "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "repository": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+      "license": "Apache-2.0",
+      "sha256": {
+        "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+        "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+      }
+    },
+    "runtime": {
+      "name": "llama.cpp",
+      "release": "b13562",
+      "commit": "d0a75b311",
+      "archive_sha256": "670aa0227f65fc8f256a2ab452769653fff9f5836cba2b94c973061a0d242688",
+      "architecture": "Linux x86_64 CPU",
+      "host_cpu": "Intel Xeon Platinum 8370C",
+      "cpu_threads": 8,
+      "prompt_threads": 8,
+      "context_tokens": 4096,
+      "parallel_slots": 4,
+      "gpu_layers": 0,
+      "temperature": 0,
+      "hosted_inference_fee_usd": 0
+    },
+    "fresh_trial": {
+      "lock_sha256": "431e290a456abb69bfea54ab242cdc11fbdf4220587c994c15f6456c53a150c9",
+      "case_count": 40,
+      "max_output_tokens": 40,
+      "request_timeout_seconds": 120
+    },
+    "run_scope": "Fresh HTTP envelopes collected after workspace maintenance using the same frozen study cases and pinned model. These are independent of the lost HTTP envelopes, and original latency is not copied into this result.",
+    "collection_phases": [
+      {
+        "cases": "fresh-01 through fresh-08",
+        "execution": "Dedicated 7B server after the separately archived operator QA evaluation."
+      },
+      {
+        "cases": "fresh-09 through fresh-40",
+        "execution": "Dedicated 7B server after legacy 3B inference released the host. One handcrafted non-cohort calibration window prewarmed the unchanged prompt prefix. Exact first-phase outcomes are reused, including timeouts."
+      }
+    ],
+    "precheck": "The operator-QA server began diagnosis before the bounded-phase collector loaded. Its process was stopped with zero archived diagnosis bodies. The phased run captured each result without retries.",
+    "checkpoint_prefix_sha256": {
+      "8": "7e2ff3cf16f13b1f49664c47c105721cdf052456be9a302cb3c5e81081715878",
+      "16": "f5aa0fac39e050feba29e74f2e658c701528497d9deb17a96a4cc80852a27abd",
+      "24": "b52f399f069a0315eb5e73ec666fda71c0f1d72abe921338d710a3d046d79fa2",
+      "32": "0b820ddcfe2fffc622a7dd70cacc30b9a9abe300020b9317ae6d71c123b8a2b0"
+    },
+    "non_cohort_warmup": [
+      {
+        "recorded_at_utc": "2026-12-21T17:19:32.625671+00:00",
+        "outside_evaluation": true,
+        "error": null,
+        "latency_ms": 72879.807
+      }
+    ]
+  },
+  "raw_response_ledger_sha256": "224f0a8d67cb26907a617ca0ae0fb6872d4e9fae5c70b9c01025d2993456ac59"
+}

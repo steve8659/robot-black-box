@@ -6,6 +6,7 @@ We froze the existing diagnosis rules and ran them on 40 newly simulated recordi
 | --- | ---: | ---: | ---: |
 | Original timing-only projection | 5/40 | 0/40 | 0/40 |
 | Frozen cross-signal rules | 26/40 | 26/40 | 40/40 |
+| Qwen2.5-7B-Instruct, archived replay | 9/40 | 3/40 | 4/40 |
 
 The timing projection emits only a transport-gap label or no assessment. The cross-signal policy checks whether the cited evidence supports an assessment under its own rules. A policy pass can still disagree with the simulated intervention, as 14 cases demonstrate here.
 
@@ -21,6 +22,16 @@ The timing projection emits only a transport-gap label or no assessment. The cro
 | Ambiguous response | 5/5 |
 
 For example, `fresh-03` has comparable reverse commands and one side turning about half as fast as the other. Both wheels still cross the frozen moving threshold, so the rules call it normal. In `fresh-28`, an actual three-reading gap overlaps unequal drive commands. The rules return an ambiguous response because one command falls below their active band. The recorded per-case results preserve these misses. [Rule outputs](rule-results.json)
+
+## Larger model on the same cases
+
+Qwen2.5-7B-Instruct Q4_K_M returned **28 responses** and reached the **120-second deadline** on 12 requests. It chose the right label on nine cases, with three correct assessments backed by the required citations. Four responses passed the evidence policy. That policy checks coherence with the observed signals, while exact scoring also requires the answer to agree with the independent label.
+
+`fresh-28` was the only case where the model chose the correct label and the rules did not. It cited the transport gap and omitted the required command and pose evidence. The policy rejected it, so the model produced zero exact validated diagnoses that the rules missed. The [case scores](results-fresh-7b.json) retain the label, citation and runtime failures separately. The [raw ledger](raw-fresh-7b.jsonl) records all 40 attempts and the exact HTTP response bodies where available.
+
+The evaluation used the publisher-pinned Q4_K_M checkpoint and llama.cpp `b13562` on an Intel CPU with eight inference threads and four slots. A pause between phases let the smaller-model run use the machine. The second phase used one calibration example outside the 40 locked cases to warm the shared prompt. Timeout records from the first phase stay in the data. Client p95 was **120.208 seconds** on this host. The scores file records the checkpoint hashes and runtime settings. [Model weights](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/bb5d59e06d9551d752d08b292a50eb208b07ab1f)
+
+The [operator Q&A comparison](../OPERATOR_QA.md) tests a separate job, interpreting natural-language questions about one recording. In that evaluation the same 7B model helped select the requested evidence, and code calculated the answer.
 
 ## Protocol and reproduction
 
@@ -38,3 +49,14 @@ From the repository root, install the project dependencies and score a new outpu
 python -m pip install -e .
 python -m projects.incident_summaries.fresh_diagnostic_trial score --output /tmp/rbb-fresh-rule-reproduction.json
 ```
+
+With the pinned model already served on `127.0.0.1:18767`, collect and grade a new set of replies on the same locked cases.
+
+```bash
+python -m projects.incident_summaries.diagnostic_stronger_eval \
+  --lock projects/incident_summaries/fresh_trial/case-lock.json \
+  --output-dir /tmp/rbb-fresh-7b --model qwen25-7b-q4km \
+  --parallelism 4 --timeout 120 --max-tokens 40 --max-new-cases 40
+```
+
+For a phased run, start with `--max-new-cases 8` and reuse the same output directory with `--resume`. The collector reuses stored outcomes and runs only cases still missing from the archive.
