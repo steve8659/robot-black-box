@@ -1,0 +1,727 @@
+{
+  "configurations_in_execution_order": [
+    "baseline",
+    "optimized",
+    "optimized",
+    "baseline"
+  ],
+  "methodology": {
+    "postgres": "postgres (PostgreSQL) 16.2",
+    "uvicorn_workers": 1,
+    "api_postgres_pool_max": 4,
+    "api_port": 18500,
+    "server_logging": "warn only, access logging off",
+    "tenant_isolation": "fresh database for each sweep in one dedicated local PostgreSQL cluster",
+    "scheduled_concurrency_pattern": "ascending, descending, ascending, descending"
+  },
+  "sweeps": [
+    {
+      "label": "baseline",
+      "started_at_utc": "2026-12-21T07:39:01+00:00",
+      "environment": {
+        "client_python": "3.12.16",
+        "client_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "client_cpu_affinity_count": 9
+      },
+      "workload": {
+        "concurrency_levels": [
+          10,
+          50,
+          200
+        ],
+        "trials_per_level": 1,
+        "writes_per_trial": 2000,
+        "samples_per_recording": 20,
+        "warmup_requests_per_trial": 250,
+        "fixture_seed": 42,
+        "fresh_writes_per_trial": 1000,
+        "equivalent_retries_per_trial": 900,
+        "conflicting_writes_per_trial": 100,
+        "id_prefix": "bench-71a48c4287"
+      },
+      "results": [
+        {
+          "concurrency": 10,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 12.982,
+          "requests_per_second": 154.05,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 59.648,
+            "p95_ms": 114.444,
+            "p99_ms": 149.534
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 68.144,
+                "p95_ms": 123.975,
+                "p99_ms": 155.701
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 50.915,
+                "p95_ms": 98.783,
+                "p99_ms": 128.072
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 49.55,
+                "p95_ms": 92.668,
+                "p99_ms": 111.631
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 50,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 13.624,
+          "requests_per_second": 146.8,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 319.279,
+            "p95_ms": 534.285,
+            "p99_ms": 597.075
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 324.62,
+                "p95_ms": 542.341,
+                "p99_ms": 617.267
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 313.126,
+                "p95_ms": 523.199,
+                "p99_ms": 566.346
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 284.305,
+                "p95_ms": 437.621,
+                "p99_ms": 542.28
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 11.249,
+          "requests_per_second": 177.8,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 1062.577,
+            "p95_ms": 1465.223,
+            "p99_ms": 1680.889
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 1076.994,
+                "p95_ms": 1475.298,
+                "p99_ms": 1704.149
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 1070.14,
+                "p95_ms": 1451.351,
+                "p99_ms": 1678.438
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 751.739,
+                "p95_ms": 1050.307,
+                "p99_ms": 1185.395
+              }
+            }
+          },
+          "invalid_responses": 0
+        }
+      ]
+    },
+    {
+      "label": "optimized",
+      "started_at_utc": "2026-12-21T07:39:46+00:00",
+      "environment": {
+        "client_python": "3.12.16",
+        "client_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "client_cpu_affinity_count": 9
+      },
+      "workload": {
+        "concurrency_levels": [
+          200,
+          50,
+          10
+        ],
+        "trials_per_level": 1,
+        "writes_per_trial": 2000,
+        "samples_per_recording": 20,
+        "warmup_requests_per_trial": 250,
+        "fixture_seed": 42,
+        "fresh_writes_per_trial": 1000,
+        "equivalent_retries_per_trial": 900,
+        "conflicting_writes_per_trial": 100,
+        "id_prefix": "bench-2eeca72635"
+      },
+      "results": [
+        {
+          "concurrency": 200,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 9.941,
+          "requests_per_second": 201.19,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 988.338,
+            "p95_ms": 1184.047,
+            "p99_ms": 1264.262
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 998.883,
+                "p95_ms": 1193.26,
+                "p99_ms": 1267.077
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 989.623,
+                "p95_ms": 1179.63,
+                "p99_ms": 1252.201
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 689.305,
+                "p95_ms": 852.243,
+                "p99_ms": 886.482
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 50,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 9.03,
+          "requests_per_second": 221.47,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 210.179,
+            "p95_ms": 315.854,
+            "p99_ms": 345.725
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 215.413,
+                "p95_ms": 323.553,
+                "p99_ms": 350.354
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 204.334,
+                "p95_ms": 310.899,
+                "p99_ms": 342.753
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 190.583,
+                "p95_ms": 260.735,
+                "p99_ms": 272.321
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 10,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 9.141,
+          "requests_per_second": 218.8,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 41.215,
+            "p95_ms": 83.714,
+            "p99_ms": 103.94
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 46.795,
+                "p95_ms": 87.725,
+                "p99_ms": 108.151
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 35.955,
+                "p95_ms": 73.936,
+                "p99_ms": 99.111
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 35.061,
+                "p95_ms": 65.771,
+                "p99_ms": 91.033
+              }
+            }
+          },
+          "invalid_responses": 0
+        }
+      ]
+    },
+    {
+      "label": "optimized",
+      "started_at_utc": "2026-12-21T07:40:21+00:00",
+      "environment": {
+        "client_python": "3.12.16",
+        "client_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "client_cpu_affinity_count": 9
+      },
+      "workload": {
+        "concurrency_levels": [
+          10,
+          50,
+          200
+        ],
+        "trials_per_level": 1,
+        "writes_per_trial": 2000,
+        "samples_per_recording": 20,
+        "warmup_requests_per_trial": 250,
+        "fixture_seed": 42,
+        "fresh_writes_per_trial": 1000,
+        "equivalent_retries_per_trial": 900,
+        "conflicting_writes_per_trial": 100,
+        "id_prefix": "bench-daeb31cf93"
+      },
+      "results": [
+        {
+          "concurrency": 10,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 8.745,
+          "requests_per_second": 228.69,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 39.546,
+            "p95_ms": 73.275,
+            "p99_ms": 126.822
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 45.049,
+                "p95_ms": 78.341,
+                "p99_ms": 132.414
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 34.706,
+                "p95_ms": 62.703,
+                "p99_ms": 116.606
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 31.974,
+                "p95_ms": 63.997,
+                "p99_ms": 122.122
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 50,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 10.52,
+          "requests_per_second": 190.12,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 251.271,
+            "p95_ms": 364.137,
+            "p99_ms": 407.31
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 258.559,
+                "p95_ms": 371.521,
+                "p99_ms": 411.552
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 244.16,
+                "p95_ms": 354.03,
+                "p99_ms": 404.712
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 224.219,
+                "p95_ms": 337.813,
+                "p99_ms": 386.128
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 9.719,
+          "requests_per_second": 205.78,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 949.809,
+            "p95_ms": 1218.773,
+            "p99_ms": 1316.853
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 964.032,
+                "p95_ms": 1224.502,
+                "p99_ms": 1347.253
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 953.49,
+                "p95_ms": 1215.906,
+                "p99_ms": 1297.076
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 656.562,
+                "p95_ms": 934.821,
+                "p99_ms": 1010.3
+              }
+            }
+          },
+          "invalid_responses": 0
+        }
+      ]
+    },
+    {
+      "label": "baseline",
+      "started_at_utc": "2026-12-21T07:40:58+00:00",
+      "environment": {
+        "client_python": "3.12.16",
+        "client_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "client_cpu_affinity_count": 9
+      },
+      "workload": {
+        "concurrency_levels": [
+          200,
+          50,
+          10
+        ],
+        "trials_per_level": 1,
+        "writes_per_trial": 2000,
+        "samples_per_recording": 20,
+        "warmup_requests_per_trial": 250,
+        "fixture_seed": 42,
+        "fresh_writes_per_trial": 1000,
+        "equivalent_retries_per_trial": 900,
+        "conflicting_writes_per_trial": 100,
+        "id_prefix": "bench-72c4936ab4"
+      },
+      "results": [
+        {
+          "concurrency": 200,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 12.07,
+          "requests_per_second": 165.7,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 1158.697,
+            "p95_ms": 1506.945,
+            "p99_ms": 1712.165
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 1179.607,
+                "p95_ms": 1510.34,
+                "p99_ms": 1712.165
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 1157.54,
+                "p95_ms": 1521.595,
+                "p99_ms": 1719.838
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 817.234,
+                "p95_ms": 1074.584,
+                "p99_ms": 1180.914
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 50,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 10.576,
+          "requests_per_second": 189.11,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 255.324,
+            "p95_ms": 340.203,
+            "p99_ms": 378.689
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 263.944,
+                "p95_ms": 345.252,
+                "p99_ms": 384.88
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 248.072,
+                "p95_ms": 328.659,
+                "p99_ms": 363.538
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 233.989,
+                "p95_ms": 303.241,
+                "p99_ms": 316.223
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 10,
+          "warmup_requests": 250,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 2000,
+          "elapsed_s": 12.944,
+          "requests_per_second": 154.51,
+          "statuses": {
+            "200": 900,
+            "201": 1000,
+            "409": 100
+          },
+          "latency": {
+            "p50_ms": 54.141,
+            "p95_ms": 130.134,
+            "p99_ms": 216.282
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 1000,
+              "passed": 1000,
+              "latency": {
+                "p50_ms": 62.661,
+                "p95_ms": 146.065,
+                "p99_ms": 219.979
+              }
+            },
+            "equivalent_retry": {
+              "requests": 900,
+              "passed": 900,
+              "latency": {
+                "p50_ms": 46.767,
+                "p95_ms": 114.352,
+                "p99_ms": 208.675
+              }
+            },
+            "conflict": {
+              "requests": 100,
+              "passed": 100,
+              "latency": {
+                "p50_ms": 45.659,
+                "p95_ms": 88.664,
+                "p99_ms": 132.821
+              }
+            }
+          },
+          "invalid_responses": 0
+        }
+      ]
+    }
+  ]
+}
