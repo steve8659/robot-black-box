@@ -82,7 +82,7 @@ def test_concurrent_bootstrap_and_submission_are_idempotent(dsn):
             instance.submit("same", 43)
 
 
-def test_workers_skip_locked_jobs_and_claim_distinct_generations(queue, dsn):
+def test_worker_claims_later_job_while_oldest_job_is_locked(queue, dsn):
     queue.submit("older", 1)
     queue.submit("later", 2)
     with psycopg.connect(dsn) as connection:
@@ -97,7 +97,7 @@ def test_workers_skip_locked_jobs_and_claim_distinct_generations(queue, dsn):
     assert lease.generation == 1
 
 
-def test_expired_worker_cannot_commit_but_replacement_queues_one_result(queue, dsn):
+def test_late_result_from_expired_lease_is_rejected(queue, dsn):
     queue.submit("run", 42)
     stale = queue.claim("lost-host", 30)
     expire_job(dsn)
@@ -123,7 +123,7 @@ def test_expired_worker_cannot_commit_but_replacement_queues_one_result(queue, d
     }
 
 
-def test_completion_checks_lease_after_waiting_on_row_lock(queue, dsn):
+def test_completion_is_rejected_when_lease_expires_while_waiting_for_lock(queue, dsn):
     queue.submit("contended", 42)
     writer_name = "rbb-waiting-completion"
     with PostgresSimulationQueue(make_conninfo(dsn, application_name=writer_name)) as writer:
@@ -152,7 +152,7 @@ def test_completion_checks_lease_after_waiting_on_row_lock(queue, dsn):
     assert queue.status("contended")["delivery_state"] is None
 
 
-def test_active_job_retry_and_final_expired_attempt_are_bounded(queue, dsn):
+def test_retry_waits_for_backoff_and_fails_after_final_lease_expires(queue, dsn):
     queue.submit("expired", 42, max_attempts=2)
     first = queue.claim("first-host", 30)
     queue.fail(first, "temporary error")
@@ -167,7 +167,7 @@ def test_active_job_retry_and_final_expired_attempt_are_bounded(queue, dsn):
     assert queue.status("expired")["delivery_state"] is None
 
 
-def test_lost_ingestion_receipt_reuses_the_accepted_result(queue, dsn):
+def test_lost_ingestion_response_is_retried_without_duplicate_recordings(queue, dsn):
     queue.submit("replay", 42)
     lease = queue.claim("simulator", 30)
     expected = recording("replay", 42)
