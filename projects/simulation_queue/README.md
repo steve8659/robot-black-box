@@ -1,6 +1,12 @@
 # Simulation Job Queue
 
-If a worker stops during a robot simulation, another worker can take over. The database accepts one result at most and saves it for delivery, even if a worker restarts.
+A PostgreSQL job queue runs MuJoCo simulations with expiring worker leases and durable result delivery.
+
+In the local recovery demo, attempt 2 produced **585 readings** after the first lease expired, and the queue rejected the stale result.
+
+![Local queue recovery. A replacement worker completes attempt 2 with 585 readings, and the database rejects the expired worker's write.](../../docs/demos/01_Simulation_Queue.gif)
+
+[Watch the full queue demo](../../docs/demos/01_Simulation_Queue_Demo.mp4)
 
 **Portfolio area** · Backend engineering, reliability, and simulation infrastructure
 
@@ -14,7 +20,9 @@ If a worker stops during a robot simulation, another worker can take over. The d
 | Reliable service integration | A successful result and its outbox entry commit together. The publisher sends it to the same FastAPI ingestion path used by the replay. |
 | Observability | Worker logs include job IDs and generations. Prometheus exposes queue depth, retry totals, and API latency. |
 
-## Run with independent workers
+## Quickstart
+
+From the repository root with Docker Compose installed, start two independent workers.
 
 ```sh
 docker compose -f compose.yml -f compose.platform.yml up --build --wait --scale worker=2
@@ -27,6 +35,8 @@ docker compose -f compose.yml -f compose.platform.yml exec worker python -m proj
 
 Look for `state` equal to `completed` and `delivery_state` equal to `delivered`, then open run `rover-42` in the [explorer](http://127.0.0.1:8000/). Worker replicas have distinct identities. For workers on separate hosts, configure the same PostgreSQL DSN and ingestion origin on a private network with `DATABASE_URL` and `QUEUE_INGEST_URL`.
 
+## Architecture
+
 ```mermaid
 flowchart TB
     A[Submit job] --> B[PostgreSQL lease]
@@ -36,12 +46,20 @@ flowchart TB
     E --> F[Idempotent telemetry API]
 ```
 
-## Design decisions and tradeoffs
+## Results
+
+| Local check | Observed result |
+| --- | --- |
+| SQLite recovery demo with MuJoCo | Attempt 2 completed with 585 readings, including 105 IMU readings. The expired attempt's write was rejected. |
+| PostgreSQL and FastAPI loopback acceptance | The run completed and delivered 585 readings. The rule-based summary cited both bounds of a 15-reading IMU gap. |
+
+[PostgreSQL acceptance details](../../infra/verification.md)
+
+## Design decisions
 
 - The database uses its own clock for lease deadlines. A write must match the worker ID and the current attempt while the lease is active. A retry may execute the simulation again, while the transaction accepts at most one result for the job.
 - Delivery uses a separate lease and retries with backoff. If the HTTP response is lost after ingestion committed, posting the same run again is safe. A changed payload for the same run ID is rejected and marked dead for investigation.
-- A lease is fixed for an attempt. Set `--lease-seconds` longer than the expected simulation runtime. Running workers close together in Docker is a reproducible setup. Remote workers use the same coordination mechanism, and the shared database is still a single point of failure in the example deployment.
-- The job table and delivery table keep records for inspection. A long-running deployment needs explicit storage retention and database backups.
+- The job and delivery tables keep records for inspection.
 
 Run the PostgreSQL integration tests with a disposable database selected through `TEST_DATABASE_URL`.
 
@@ -69,7 +87,7 @@ The demo creates a fresh SQLite database under `build/`. It submits the same con
 | `completed_job.state` and `attempt` | `completed` on attempt `2` |
 | `completed_job.samples` and `imu_samples` | `585` total samples and `105` IMU samples |
 
-For a regular submission, pass the desired configuration and run one worker per terminal as needed. `work` exits after processing one job or finding no available work.
+For a regular SQLite submission, pass the desired configuration and run one worker per terminal as needed. `work` exits after processing one job or finding no available work.
 
 ```sh
 python -m projects.simulation_queue.worker_queue submit rover-42 --drop-imu
@@ -85,4 +103,12 @@ python -m projects.simulation_queue.worker_queue export rover-42 > build/rover-4
 - Repeated submissions with the same job ID and configuration return the existing job. Reusing the ID with different work is rejected.
 - Failed workers can retry up to the configured limit. The next polling worker marks a final expired attempt as failed.
 
-The simulator runs outside the database transaction, and result publication occurs inside a short transaction guarded by the lease. A job can execute again after a crash, while the database accepts only one completed recording. This design uses a single local SQLite file and a fixed lease duration. Size the lease for the expected job runtime. Multi-host execution would require a shared queue or coordination service.
+The simulator runs outside the database transaction. A short, lease-guarded transaction publishes the result. A job can execute again after a crash, and the database accepts at most one completed recording.
+
+## Limitations
+
+The PostgreSQL deployment depends on one shared database, and the SQLite teaching demo coordinates local processes. Leases are fixed for an attempt, so size `--lease-seconds` for the expected simulation runtime.
+
+## What I'd do next
+
+Test lease renewal for unpredictable runtimes and rehearse database backup and recovery before relying on the queue for long-running workloads.
