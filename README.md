@@ -10,7 +10,7 @@ Robot Black Box records what a simulated rover was doing when something went wro
 4. [Rover Localization Under Sensor Loss](projects/localization_lab/) · **Robotics state estimation**. A simulated rover loses its position updates while its wheels slip. The experiment measures how well it recovers its position when the updates return.
 5. [Grounded Incident Summaries](projects/incident_summaries/) · **Applied AI engineering**. Ask what happened in a robot recording using everyday language. Answers link to the readings behind each claim so you can check them.
 
-The [engineering walkthrough](docs/engineering-walkthrough.md) covers the queue, ingestion, and applied AI design decisions.
+The [captioned video demos](docs/demos/) show each project in about two minutes. The [engineering walkthrough](docs/engineering-walkthrough.md) covers the queue, ingestion, and applied AI design decisions.
 
 ## Run the simulation platform
 
