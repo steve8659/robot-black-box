@@ -1,0 +1,502 @@
+{
+  "started_with_optimized_ingest": true,
+  "method": "Repeated local 200-client full-recording trial with matched fresh, retry and conflict writes. Pool snapshots and process counters cover the measured writes, with a post-write statistics flush before replay audits.",
+  "environment": {
+    "client_cpu_affinity_count": 9,
+    "python": "3.12.16",
+    "postgres": "postgres (PostgreSQL) 16.2"
+  },
+  "workload": {
+    "clients": 200,
+    "requests_per_trial": 600,
+    "samples_per_recording": 600,
+    "fresh_writes_per_trial": 300,
+    "retry_writes_per_trial": 270,
+    "conflict_writes_per_trial": 30,
+    "warmup_requests_per_trial": 100
+  },
+  "results": [
+    {
+      "requests": 600,
+      "elapsed_s": 15.468,
+      "requests_per_second": 38.79,
+      "statuses": {
+        "200": 270,
+        "201": 300,
+        "409": 30
+      },
+      "latency": {
+        "p50_ms": 5068.482,
+        "p95_ms": 6252.073,
+        "p99_ms": 6656.866
+      },
+      "lanes": {
+        "fresh_write": {
+          "requests": 300,
+          "passed": 300,
+          "latency": {
+            "p50_ms": 5154.746,
+            "p95_ms": 6258.405,
+            "p99_ms": 6656.866
+          }
+        },
+        "equivalent_retry": {
+          "requests": 270,
+          "passed": 270,
+          "latency": {
+            "p50_ms": 5057.679,
+            "p95_ms": 6272.321,
+            "p99_ms": 6691.278
+          }
+        },
+        "conflict": {
+          "requests": 30,
+          "passed": 30,
+          "latency": {
+            "p50_ms": 3611.121,
+            "p95_ms": 4552.831,
+            "p99_ms": 5163.877
+          }
+        }
+      },
+      "invalid_responses": 0,
+      "api_processes": 1,
+      "pool_max_connections_per_process": 4,
+      "process_cpu_equivalent": {
+        "api": 1.039,
+        "postgres": 0.356,
+        "benchmark_client": 1.449
+      },
+      "pool_counter_change": {
+        "connections_num": 0,
+        "connections_ms": 0,
+        "requests_num": 600,
+        "usage_ms": 48822,
+        "requests_queued": 561,
+        "requests_wait_ms": 262358
+      },
+      "pool_after": [
+        {
+          "pool_min": 1,
+          "pool_max": 4,
+          "pool_size": 4,
+          "pool_available": 4,
+          "requests_waiting": 0
+        }
+      ],
+      "postgres_database_stats_change": {
+        "block_read_ms": 0.0,
+        "block_write_ms": 244.478,
+        "blocks_read": 0,
+        "cache_hits": 1790377
+      },
+      "replay_audits": 48,
+      "replay_mismatches": 0,
+      "errors": []
+    },
+    {
+      "requests": 600,
+      "elapsed_s": 12.911,
+      "requests_per_second": 46.47,
+      "statuses": {
+        "200": 270,
+        "201": 300,
+        "409": 30
+      },
+      "latency": {
+        "p50_ms": 2798.286,
+        "p95_ms": 6771.519,
+        "p99_ms": 7951.074
+      },
+      "lanes": {
+        "fresh_write": {
+          "requests": 300,
+          "passed": 300,
+          "latency": {
+            "p50_ms": 3031.359,
+            "p95_ms": 6682.129,
+            "p99_ms": 7769.308
+          }
+        },
+        "equivalent_retry": {
+          "requests": 270,
+          "passed": 270,
+          "latency": {
+            "p50_ms": 2784.08,
+            "p95_ms": 7341.033,
+            "p99_ms": 8042.067
+          }
+        },
+        "conflict": {
+          "requests": 30,
+          "passed": 30,
+          "latency": {
+            "p50_ms": 2252.067,
+            "p95_ms": 6088.178,
+            "p99_ms": 6668.737
+          }
+        }
+      },
+      "invalid_responses": 0,
+      "api_processes": 2,
+      "pool_max_connections_per_process": 2,
+      "process_cpu_equivalent": {
+        "api": 1.369,
+        "postgres": 0.46,
+        "benchmark_client": 1.898
+      },
+      "pool_counter_change": {
+        "connections_num": 0,
+        "connections_ms": 0,
+        "requests_num": 600,
+        "usage_ms": 31400,
+        "requests_queued": 586,
+        "requests_wait_ms": 459561
+      },
+      "pool_after": [
+        {
+          "pool_min": 1,
+          "pool_max": 2,
+          "pool_size": 2,
+          "pool_available": 2,
+          "requests_waiting": 0
+        },
+        {
+          "pool_min": 1,
+          "pool_max": 2,
+          "pool_size": 2,
+          "pool_available": 2,
+          "requests_waiting": 0
+        }
+      ],
+      "postgres_database_stats_change": {
+        "block_read_ms": 0.406,
+        "block_write_ms": 431.951,
+        "blocks_read": 13,
+        "cache_hits": 1885302
+      },
+      "replay_audits": 48,
+      "replay_mismatches": 0,
+      "errors": []
+    },
+    {
+      "requests": 600,
+      "elapsed_s": 12.538,
+      "requests_per_second": 47.86,
+      "statuses": {
+        "200": 270,
+        "201": 300,
+        "409": 30
+      },
+      "latency": {
+        "p50_ms": 4048.022,
+        "p95_ms": 4748.978,
+        "p99_ms": 5121.185
+      },
+      "lanes": {
+        "fresh_write": {
+          "requests": 300,
+          "passed": 300,
+          "latency": {
+            "p50_ms": 4087.449,
+            "p95_ms": 4748.978,
+            "p99_ms": 5140.468
+          }
+        },
+        "equivalent_retry": {
+          "requests": 270,
+          "passed": 270,
+          "latency": {
+            "p50_ms": 4037.825,
+            "p95_ms": 4913.466,
+            "p99_ms": 5024.55
+          }
+        },
+        "conflict": {
+          "requests": 30,
+          "passed": 30,
+          "latency": {
+            "p50_ms": 2874.409,
+            "p95_ms": 3821.427,
+            "p99_ms": 4029.79
+          }
+        }
+      },
+      "invalid_responses": 0,
+      "api_processes": 1,
+      "pool_max_connections_per_process": 8,
+      "process_cpu_equivalent": {
+        "api": 1.052,
+        "postgres": 0.449,
+        "benchmark_client": 1.556
+      },
+      "pool_counter_change": {
+        "connections_num": 0,
+        "connections_ms": 0,
+        "requests_num": 600,
+        "usage_ms": 67671,
+        "requests_queued": 485,
+        "requests_wait_ms": 128077
+      },
+      "pool_after": [
+        {
+          "pool_min": 1,
+          "pool_max": 8,
+          "pool_size": 8,
+          "pool_available": 8,
+          "requests_waiting": 0
+        }
+      ],
+      "postgres_database_stats_change": {
+        "block_read_ms": 0.309,
+        "block_write_ms": 339.146,
+        "blocks_read": 18,
+        "cache_hits": 1847259
+      },
+      "replay_audits": 48,
+      "replay_mismatches": 0,
+      "errors": []
+    },
+    {
+      "requests": 600,
+      "elapsed_s": 14.86,
+      "requests_per_second": 40.38,
+      "statuses": {
+        "200": 270,
+        "201": 300,
+        "409": 30
+      },
+      "latency": {
+        "p50_ms": 4754.503,
+        "p95_ms": 6532.821,
+        "p99_ms": 6760.19
+      },
+      "lanes": {
+        "fresh_write": {
+          "requests": 300,
+          "passed": 300,
+          "latency": {
+            "p50_ms": 5016.117,
+            "p95_ms": 6588.892,
+            "p99_ms": 6880.039
+          }
+        },
+        "equivalent_retry": {
+          "requests": 270,
+          "passed": 270,
+          "latency": {
+            "p50_ms": 5011.003,
+            "p95_ms": 5969.751,
+            "p99_ms": 6585.841
+          }
+        },
+        "conflict": {
+          "requests": 30,
+          "passed": 30,
+          "latency": {
+            "p50_ms": 3644.717,
+            "p95_ms": 4429.048,
+            "p99_ms": 4598.003
+          }
+        }
+      },
+      "invalid_responses": 0,
+      "api_processes": 1,
+      "pool_max_connections_per_process": 8,
+      "process_cpu_equivalent": {
+        "api": 1.048,
+        "postgres": 0.383,
+        "benchmark_client": 1.481
+      },
+      "pool_counter_change": {
+        "connections_num": 0,
+        "connections_ms": 0,
+        "requests_num": 600,
+        "usage_ms": 76282,
+        "requests_queued": 484,
+        "requests_wait_ms": 161272
+      },
+      "pool_after": [
+        {
+          "pool_min": 1,
+          "pool_max": 8,
+          "pool_size": 8,
+          "pool_available": 8,
+          "requests_waiting": 0
+        }
+      ],
+      "postgres_database_stats_change": {
+        "block_read_ms": 0.301,
+        "block_write_ms": 282.259,
+        "blocks_read": 2,
+        "cache_hits": 1878176
+      },
+      "replay_audits": 48,
+      "replay_mismatches": 0,
+      "errors": []
+    },
+    {
+      "requests": 600,
+      "elapsed_s": 9.518,
+      "requests_per_second": 63.04,
+      "statuses": {
+        "200": 270,
+        "201": 300,
+        "409": 30
+      },
+      "latency": {
+        "p50_ms": 2651.844,
+        "p95_ms": 4220.454,
+        "p99_ms": 4511.056
+      },
+      "lanes": {
+        "fresh_write": {
+          "requests": 300,
+          "passed": 300,
+          "latency": {
+            "p50_ms": 2719.335,
+            "p95_ms": 4322.711,
+            "p99_ms": 4534.577
+          }
+        },
+        "equivalent_retry": {
+          "requests": 270,
+          "passed": 270,
+          "latency": {
+            "p50_ms": 2651.844,
+            "p95_ms": 4143.868,
+            "p99_ms": 4340.235
+          }
+        },
+        "conflict": {
+          "requests": 30,
+          "passed": 30,
+          "latency": {
+            "p50_ms": 2072.27,
+            "p95_ms": 3416.176,
+            "p99_ms": 3533.176
+          }
+        }
+      },
+      "invalid_responses": 0,
+      "api_processes": 2,
+      "pool_max_connections_per_process": 2,
+      "process_cpu_equivalent": {
+        "api": 1.738,
+        "postgres": 0.509,
+        "benchmark_client": 2.321
+      },
+      "pool_counter_change": {
+        "connections_num": 0,
+        "connections_ms": 0,
+        "requests_num": 600,
+        "usage_ms": 30562,
+        "requests_queued": 587,
+        "requests_wait_ms": 454126
+      },
+      "pool_after": [
+        {
+          "pool_min": 1,
+          "pool_max": 2,
+          "pool_size": 2,
+          "pool_available": 2,
+          "requests_waiting": 0
+        },
+        {
+          "pool_min": 1,
+          "pool_max": 2,
+          "pool_size": 2,
+          "pool_available": 2,
+          "requests_waiting": 0
+        }
+      ],
+      "postgres_database_stats_change": {
+        "block_read_ms": 0.034,
+        "block_write_ms": 261.718,
+        "blocks_read": 2,
+        "cache_hits": 1690059
+      },
+      "replay_audits": 48,
+      "replay_mismatches": 0,
+      "errors": []
+    },
+    {
+      "requests": 600,
+      "elapsed_s": 21.583,
+      "requests_per_second": 27.8,
+      "statuses": {
+        "200": 270,
+        "201": 300,
+        "409": 30
+      },
+      "latency": {
+        "p50_ms": 6655.243,
+        "p95_ms": 8236.02,
+        "p99_ms": 9061.422
+      },
+      "lanes": {
+        "fresh_write": {
+          "requests": 300,
+          "passed": 300,
+          "latency": {
+            "p50_ms": 6757.141,
+            "p95_ms": 8473.755,
+            "p99_ms": 9020.833
+          }
+        },
+        "equivalent_retry": {
+          "requests": 270,
+          "passed": 270,
+          "latency": {
+            "p50_ms": 6620.533,
+            "p95_ms": 8137.498,
+            "p99_ms": 9092.413
+          }
+        },
+        "conflict": {
+          "requests": 30,
+          "passed": 30,
+          "latency": {
+            "p50_ms": 5000.945,
+            "p95_ms": 6039.194,
+            "p99_ms": 6459.22
+          }
+        }
+      },
+      "invalid_responses": 0,
+      "api_processes": 1,
+      "pool_max_connections_per_process": 4,
+      "process_cpu_equivalent": {
+        "api": 0.955,
+        "postgres": 0.459,
+        "benchmark_client": 1.458
+      },
+      "pool_counter_change": {
+        "connections_num": 0,
+        "connections_ms": 0,
+        "requests_num": 600,
+        "usage_ms": 52117,
+        "requests_queued": 513,
+        "requests_wait_ms": 280381
+      },
+      "pool_after": [
+        {
+          "pool_min": 1,
+          "pool_max": 4,
+          "pool_size": 4,
+          "pool_available": 4,
+          "requests_waiting": 0
+        }
+      ],
+      "postgres_database_stats_change": {
+        "block_read_ms": 0.0,
+        "block_write_ms": 280.282,
+        "blocks_read": 0,
+        "cache_hits": 2580327
+      },
+      "replay_audits": 48,
+      "replay_mismatches": 0,
+      "errors": []
+    }
+  ]
+}

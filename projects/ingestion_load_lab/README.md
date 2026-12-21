@@ -88,6 +88,8 @@ The full-recording workload measured another 7,200 requests using all 600 sample
 
 The 200-client test exposed client timeouts in both baseline trials. The revision eliminated them in both optimized trials and nearly doubled attempted throughput. A 6.75-second p95 at that tier still reflects heavy queuing on the measured host.
 
+A follow-up found API CPU pressure and measurable pool waits. At 200 clients, an eight-connection pool lowered mean queued checkout from 507 ms to 299 ms, while two API processes with four total connections raised median throughput from 33.30 to 54.76 requests/s. The next test is to tune API process count and pool size together on the target VM. [Bottleneck diagnosis](BOTTLENECK.md)
+
 ![Before-and-after throughput and p95 latency at 10, 50, and 200 clients for both 20-reading and 600-reading requests.](benchmark-results.png)
 
 ## Design decisions and tradeoffs
