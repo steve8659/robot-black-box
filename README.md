@@ -1,8 +1,16 @@
 # Robot Black Box
 
-Replay a robot simulation incident and compare missing sensor readings with an overhead view of the rover at the same instant.
+Robot Black Box records what a simulated rover was doing when something went wrong. Open the browser replay to compare the rover's movement with the sensor readings it actually received.
 
-Robot Black Box brings the incident-recording idea from commercial trucking to robot simulation. It captures two matched MuJoCo runs, stores them in PostgreSQL, and replays them in a browser. The explorer works on desktop and phone.
+## Portfolio projects
+
+1. [Simulation Job Queue](projects/simulation_queue/) · **Backend and platform engineering**. Workers can resume a simulation job after another worker stops. The database accepts a result only from the worker with the current reservation.
+2. [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) · **Backend performance**. A load test sends robot recordings to the API in parallel. It measures latency and verifies that retries keep the original recording intact.
+3. [Telemetry Fault Benchmark](projects/telemetry_validation/) · **Robotics simulation validation**. The benchmark injects lost, late, and repeated readings into simulated robot recordings. It tests whether a detector can tell them apart.
+4. [Rover Localization Under Sensor Loss](projects/localization_lab/) · **Robotics state estimation**. A simulated rover loses its position updates while its wheels slip. The experiment measures how well it recovers its position when the updates return.
+5. [Grounded Incident Summaries](projects/incident_summaries/) · **Applied AI engineering**. The replay shows what happened and links to the readings behind each claim. The benchmark checks how well rules and models interpret the same evidence.
+
+The [engineering walkthrough](docs/engineering-walkthrough.md) covers the queue, ingestion, and applied AI design decisions.
 
 ## Run the simulation platform
 
@@ -35,18 +43,6 @@ flowchart TB
 ```
 
 The Terraform deployment configuration targets an existing Ubuntu VM. Release verification submits a synthetic simulation and confirms the cited replay before marking the release current. The queue and verification were exercised locally. [Deployment guide](infra/README.md)
-
-## Portfolio projects
-
-| No. | Track | Project | Skills demonstrated | Verified demo result |
-| ---: | --- | --- | --- | --- |
-| 1 | Computer science · Platform engineering | [Simulation Job Queue](projects/simulation_queue/) | PostgreSQL row locks, distributed leases, fencing, transactional outbox | A replacement worker recovers an expired lease. The stale worker cannot publish a result. |
-| 2 | Computer science · Backend performance | [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) | HTTP load testing, PostgreSQL profiling, bulk writes, p95/p99 latency | Bulk ingestion reduced p95 from 14.40 s to 6.75 s at 200 clients. A separate matched test of process and pool tuning reduced p95 from 6.39 s to 5.08 s. |
-| 3 | Robotics · Simulation validation | [Telemetry Fault Benchmark](projects/telemetry_validation/) | MuJoCo fault injection, telemetry analysis, precision and recall | Across 60 controlled replays, end-of-run reconciliation reduced false loss alerts from 96 to 0. |
-| 4 | Robotics · State estimation | [Rover Localization Under Sensor Loss](projects/localization_lab/) | Kalman filtering, sensor fusion, uncertainty, position error analysis | After simulated position fixes resumed, position RMSE fell from 0.377 m with odometry alone to 0.045 m with fusion across eight runs. |
-| 5 | Applied AI · Grounded incident summaries | [Incident Summaries](projects/incident_summaries/) | Evidence extraction, output validation, abstention, evaluation, model observability | The replay links the readings behind a 15-reading IMU gap. A [cross-signal benchmark](projects/incident_summaries/DIAGNOSTIC_BENCHMARK.md) compares two local models with rules on 32 held-out cases. |
-
-The [engineering walkthrough](docs/engineering-walkthrough.md) covers the lease, outbox, ingestion and applied-AI design decisions.
 
 ## See the incident in 30 seconds
 
