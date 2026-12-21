@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from statistics import mean
 from time import perf_counter
-from typing import Literal
+from typing import Literal, Protocol
 from urllib.parse import urlsplit
 
 from projects.telemetry_validation.benchmark import DROPOUT, LATE, Packet
@@ -51,7 +51,20 @@ TIME_RANGE = re.compile(
     re.IGNORECASE,
 )
 UNAVAILABLE = re.compile(
-    r"\b(?:why|cause[ds]?|because|predict|battery|temperature|humidity|motor current|camera|gps|lidar|voltage)\b",
+    r"\b(?:why|cause[ds]?|because|battery|temperature|humidity|motor current|camera|gps|lidar|voltage)\b",
+    re.IGNORECASE,
+)
+FORECAST_SUBJECT = r"(?:it|the (?:rover|robot|wheels?|sensors?|imu|encoders?))"
+FORECAST_MODAL = r"(?:will|would|might|won['’]t)"
+FORECAST_ACTION = r"(?:move|travel|drive|turn|stop|go|be|end up|report|lose|drop|accelerate|decelerate)"
+FORECAST_LANGUAGE = re.compile(
+    r"\b(?:predict(?:s|ed|ing|ions?)?|forecast(?:s|ed|ing)?|future)\b"
+    rf"|\b(?:{FORECAST_MODAL}\s+{FORECAST_SUBJECT}|{FORECAST_SUBJECT}\s+{FORECAST_MODAL})"
+    rf"\s+(?:not\s+)?{FORECAST_ACTION}\b"
+    rf"|\b(?:(?:is|are)\s+{FORECAST_SUBJECT}|{FORECAST_SUBJECT}\s+(?:is|are))\s+going to\s+{FORECAST_ACTION}\b"
+    r"|\b(?:after|outside|beyond)\s+(?:the\s+)?(?:end of (?:the\s+)?(?:recording|run|capture|log)"
+    r"|last (?:reading|packet|sample)|(?:recording|run|capture|log)\s+(?:ends?|ended|stops?|stopped|finishes?|finished))\b"
+    r"|\b(?:in|over|during)\s+the next (?:\d+(?:\.\d+)?\s+|few\s+)?(?:seconds?|minutes?|hours?|run)\b",
     re.IGNORECASE,
 )
 BOUNDARY_LANGUAGE = re.compile(r"\b(?:bracket\w*|boundar(?:y|ies)|bounds?)\b", re.IGNORECASE)
@@ -103,6 +116,10 @@ class ModelAttempt:
     latency_ms: float
 
 
+class QuestionRouter(Protocol):
+    def route(self, question: str) -> ModelAttempt: ...
+
+
 def query_schema() -> dict:
     return {
         "type": "object",
@@ -149,6 +166,23 @@ def query_request(model: str, question: str) -> dict:
     }
 
 
+def decode_model_response(status: int, raw: str) -> tuple[Query | None, str | None]:
+    """Interpret one complete HTTP response from the question router."""
+    if status != 200:
+        return None, "http_error"
+    try:
+        choice = json.loads(raw)["choices"][0]
+        if choice.get("finish_reason") not in {"stop", None}:
+            return None, "incomplete_model_response"
+        payload = json.loads(choice["message"]["content"])
+    except (TypeError, KeyError, IndexError, ValueError, AttributeError):
+        return None, "invalid_model_response"
+    try:
+        return decode_query(payload), None
+    except ValueError as error:
+        return None, str(error)
+
+
 class LocalModelRouter:
     def __init__(self, endpoint: str, model: str, *, timeout: float = 90):
         origin = urlsplit(endpoint)
@@ -179,18 +213,7 @@ class LocalModelRouter:
                 error = "model_response_too_large"
             else:
                 raw = body.decode("utf-8")
-                if status != 200:
-                    error = "http_error"
-                else:
-                    choice = json.loads(raw)["choices"][0]
-                    if choice.get("finish_reason") not in {"stop", None}:
-                        error = "incomplete_model_response"
-                    else:
-                        payload = json.loads(choice["message"]["content"])
-                        try:
-                            selected = decode_query(payload)
-                        except ValueError as exception:
-                            error = str(exception)
+                selected, error = decode_model_response(status, raw)
         except TimeoutError:
             error = "timeout"
         except (HTTPException, OSError):
@@ -426,12 +449,16 @@ def render_answer(facts: tuple[Fact, ...]) -> str:
     return " ".join(lines)
 
 
-def answer_question(index: RecordingEvidence, question: str, router: LocalModelRouter | None = None
+def answer_question(index: RecordingEvidence, question: str, router: QuestionRouter | None = None
                     ) -> tuple[Answer, ModelAttempt | None]:
     run_id = index.recording.run_id
     attempt = None
     if not question.strip() or len(question) > MAX_QUESTION_CHARS:
         raise ValueError(f"question must contain between 1 and {MAX_QUESTION_CHARS} characters")
+    if FORECAST_LANGUAGE.search(question):
+        return Answer("abstained", run_id, None, None, (),
+                      "I can answer from the recorded observations. Forecasts and times beyond the recording "
+                      "are outside its scope.", "scope_check"), None
     try:
         window = parse_window(question, index.recording.duration_ns)
     except ValueError as error:

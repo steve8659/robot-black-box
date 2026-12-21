@@ -1,6 +1,12 @@
 # Rover Localization Under Sensor Loss
 
-A simulated rover loses its position updates while its wheels slip. The experiment measures how well two methods track its position before, during, and after that outage.
+A MuJoCo experiment compares wheel odometry with Kalman sensor fusion during a rover position-fix outage and recovery.
+
+Across **eight simulated runs**, post-outage position RMSE fell from **0.377 m to 0.045 m** when the filter incorporated returning position fixes.
+
+![Position error rises during the simulated outage. After fixes resume, the fused estimate has a lower error than wheel odometry alone.](../../docs/demos/04_Rover_Localization.gif)
+
+[Watch the full rover localization experiment](../../docs/demos/04_Rover_Localization_Demo.mp4)
 
 ## Skills demonstrated
 
@@ -11,7 +17,7 @@ A simulated rover loses its position updates while its wheels slip. The experime
 | Experiment design | Ground truth stays separate from the estimators. Planar RMSE is pooled across eight runs and shown before, during, and after the outage. |
 | Estimator validation | Tests cover deterministic sensor generation, the outage boundary, covariance propagation, and recovery on real MuJoCo-generated poses. |
 
-## Run the demo
+## Quickstart
 
 From the repository root with Python 3.12 or later:
 
@@ -23,7 +29,19 @@ python -m pytest projects/localization_lab/test_localize.py
 
 Use `--seeds 42 43` to choose runs or `--json` to save machine-readable results. Running the rover simulation on CPU requires no graphics window.
 
-## Measured results
+## Architecture
+
+```mermaid
+flowchart TB
+    A[MuJoCo ground truth] --> B[Noisy odometry and intermittent fixes]
+    B -->|Odometry| C[Odometry baseline]
+    B -->|Odometry and fixes| D[Kalman estimator]
+    A --> E[Score by outage phase]
+    C --> E
+    D --> E
+```
+
+## Results
 
 The position sensor stops reporting from **4.0 to 7.5 seconds**. Both estimators receive the same noisy wheel measurements.
 
@@ -40,8 +58,15 @@ The filter's modeled standard deviation per axis grows from **0.040 m** to **0.0
 
 ![In seed 42, position error rises during the outage and the fused estimate corrects toward the rover's true position after the sensor resumes.](localization-results.png)
 
-### Design choices
+## Design decisions
 
 - Both estimators start at the known origin. The observation simulator derives an idealized displacement from adjacent MuJoCo poses, adds 6 mm of Gaussian noise per axis, and applies a 2% scale error during ordinary travel or 20% during the slip window. It adds 4 cm of Gaussian noise to world-frame position fixes scheduled at 2 Hz.
 - The Kalman model uses a position state with independent axes, a constant per-step process variance, and an isotropic measurement variance. During the outage it uses the same prediction as the baseline. Its covariance models assumed random error. The unmodeled slip bias makes that covariance an indicator of relative confidence.
-- The experiment reuses one route with different initial yaw and sensor noise. It evaluates simulated position recovery under controlled assumptions. Hardware testing would require calibrated encoders or visual odometry, variable routes, and measured position references.
+
+## Limitations
+
+The simulation varies initial yaw and sensor noise on one route. Its idealized sensors and simulator ground truth limit how far the measured errors generalize to physical robots.
+
+## What I'd do next
+
+Test more routes and slip conditions, then compare the filter with a physical rover using calibrated motion inputs and an independent position reference.

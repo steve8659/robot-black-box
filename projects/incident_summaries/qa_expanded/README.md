@@ -32,11 +32,26 @@ In `qa-14`, the operator asks, “Did the rover change where it was while the le
 
 In `qa-24`, the operator asks how far the rover will move after the recording stops. Both paths return the correctly computed historical net displacement, 1.579127 m, from pose readings `R181` and `R270`. The citations support a past measurement while the question requires a forecast, so both answers fail the independent intent check and should have abstained.
 
-## Reproduce the evaluation
+## Evaluation history and forecast regression
 
-Run from the repository root with Python 3.12 or later. The scored run reads the locked recordings from disk. Generate additional corpora under a separate lock when extending the benchmark.
+| Router version | Corpus use | Rules only | Model-assisted | Model request p95 | Evidence |
+| --- | --- | ---: | ---: | ---: | --- |
+| Original scope policy | Initial holdout | 19/30 | 28/30 | 76.0 s on the CPU host | [Original report](results-qwen25-7b.json) |
+| Forecast abstention | Replay of the inspected cases | 20/30 | 29/30 | No new calls | [Regression report](forecast-regression.json) |
+
+Only `qa-24` changed. Both paths now abstain before either router runs. The replay used archived model replies for the other model-routed questions and made zero new model calls. `qa-31` still needs a supported paraphrase for a position-stream gap. The next accuracy estimate needs a fresh unseen corpus.
 
 ```sh
+python -m projects.incident_summaries.replay_operator_qa --output /tmp/qa-forecast-replay.json
+```
+
+## Reproduce the original evaluation
+
+Run at the [pre-fix revision](https://github.com/steve8659/robot-black-box/tree/e9ab1f1882bc6874e48d11593a3923b03bbbc7ed) with Python 3.12 or later. The original scorer verifies the source and recordings against its lock. Generate additional corpora under a separate lock when extending the benchmark.
+
+```sh
+git worktree add --detach ../robot-black-box-original-qa e9ab1f1882bc6874e48d11593a3923b03bbbc7ed
+cd ../robot-black-box-original-qa
 python -m pip install '.[test]'
 python -m pytest -q projects/incident_summaries/test_operator_qa_expanded.py
 python -m projects.incident_summaries.evaluate_operator_qa_expanded run \

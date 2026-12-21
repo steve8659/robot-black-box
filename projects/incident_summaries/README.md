@@ -1,10 +1,20 @@
-# Robot Black Box incident summaries
+# Grounded Incident Summaries
 
-Ask what happened in a robot recording using everyday language. Robot Black Box answers with measurements you can check against the cited readings.
+A telemetry assistant answers questions about simulated rover recordings with measurements tied to source reading IDs.
 
-## Ask a question about the recording
+In the original held-out evaluation, model-assisted routing scored **28/30** across five recordings, compared with **19/30** for rules alone. [Benchmark and raw traces](qa_expanded/README.md)
 
-The optional local model interprets the operator's question. Code calculates and validates the answer against the recording, including the readings that support it. Try a question that combines the IMU gap and rover movement. [Operator walkthrough](OPERATOR_QA.md)
+![An operator asks whether the rover moved during an IMU gap. The verified answer cites two IMU readings and two pose readings.](../../docs/demos/05_Cited_Operator_QA.gif)
+
+[Watch the full cited answer demo](../../docs/demos/05_Cited_Operator_QA_Demo.mp4) · [System card](SYSTEM_CARD.md)
+
+## Quickstart
+
+Generate the sample recordings and run this question from the repository root. The optional local model interprets questions, and code calculates and validates answers against the recording. [Setup and operator walkthrough](OPERATOR_QA.md)
+
+```sh
+python -m projects.incident_summaries.operator_qa recordings/run-002.json 'Did the rover move during the IMU dropout?'
+```
 
 ## See it in the replay
 
@@ -26,6 +36,20 @@ Open the [local replay](http://127.0.0.1:8000/) and select `run-002`. The summar
 | Schema validation and citation checks | Each claim must match a derived finding and its source reading IDs exactly. Missing, altered, or repeated claims fail validation. |
 | Evaluation and observability | `evaluate.py` compares raw model outputs with a rule baseline. The worker exposes model latency, token totals, priced-request coverage, and validation failures. |
 | Durable AI workflows | `summary_queue.py` uses PostgreSQL leases, retry backoff, idempotent submission, and stale-worker fencing. |
+
+## Architecture
+
+```mermaid
+flowchart TB
+    A[Question and saved recording] --> B[Check question scope]
+    B -->|Supported| C[Route to a telemetry operation]
+    B -->|Unsupported| D[Abstain]
+    C --> E[Compute facts and verify reading IDs]
+    E -->|Verified| F[Cited answer]
+    E -->|Insufficient evidence| D
+```
+
+The incident summary worker runs separately from operator Q&A.
 
 ```mermaid
 flowchart TB
@@ -76,9 +100,17 @@ python -m projects.incident_summaries.evaluate --mode local \
 
 For a running worker, set `RBB_MODEL_ENDPOINT` and `RBB_MODEL_NAME` to the private service the worker can reach. Set `RBB_MODEL_TIMEOUT` for its response budget. Set `RBB_MODEL_INPUT_USD_PER_MILLION` and `RBB_MODEL_OUTPUT_USD_PER_MILLION` when you have the pricing for that service.
 
-### Measured results
+## Results
 
-Six cases from seed 42 covered a healthy capture, four labeled incidents, and one sparse capture. The table records each candidate before fallback. The [raw evaluation JSON](results-local-qwen.json) contains per-case acceptance and method totals.
+| Original benchmark | Rules only | Model-assisted |
+| --- | ---: | ---: |
+| Held-out operator questions with exact cited answers or correct abstentions | 19/30 | 28/30 |
+
+[Q&A evaluation report](qa_expanded/README.md)
+
+### Incident summary evaluation
+
+The separate incident summary experiment used six cases from seed 42, covering a healthy capture, four labeled incidents, and one sparse capture. The table records each candidate before fallback. The [raw evaluation JSON](results-local-qwen.json) contains per-case acceptance and method totals.
 
 | Method | Exact fault types and status | Citation precision | Unsupported claims | Correct abstention decisions | Accepted | p95 | Estimated token cost per incident |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -92,10 +124,19 @@ In a separate production-path smoke test, the validator accepted Qwen's 15-readi
 
 The rules are the default. The tested model increased latency and accepted fewer cases than the rules. A next measurement could have the model return ordered finding IDs, then let code attach the already-verified values and citations. That would test whether smaller responses avoid decode timeouts without changing the evidence contract.
 
-## Design decisions and tradeoffs
+## Design decisions
 
+- Operator Q&A routes to a bounded telemetry operation. Code computes the values and validates the requested scope and reading IDs before presenting an answer.
 - The prompt contains recognized channel names, reading IDs, integer sequences and timestamps. User-supplied scenario names, metric names, and arbitrary text are excluded. The model receives no tools or permissions.
 - An IMU gap is supported by actual readings on both sides. The summary does not infer capture timestamps for readings that never arrived or diagnose a physical root cause.
 - The model can select ordering and emphasis. Numeric claims must match a deterministic finding, and the prose renderer expresses only those validated facts. When coverage is too sparse for a conclusion, the production worker abstains without a model call.
 - The ingestion API stores a canonical recording with unique channel and sequence pairs. Duplicate-arrival evaluation uses the raw replay stream before ingestion deduplicates it. An API-backed summary can assess evidence retained in the stored recording.
 - For local monitoring, `robot_black_box_summary_model_duration_seconds` exposes latency buckets. The validation-failure rate is the rate of `robot_black_box_summary_validation_failures_total` divided by the rate of `robot_black_box_summary_model_requests_total`. Estimated cost is paired with `robot_black_box_summary_priced_requests_total` so an unpriced run is visible. The Compose configuration scrapes one summary-worker target.
+
+## Limitations
+
+The original Qwen2.5-7B-Instruct Q4_K_M Q&A benchmark measured **76.0 seconds p95** for model requests on the CPU host. A cited historical measurement can still answer the wrong question. The benchmark covers simulated recordings and a limited set of telemetry operations.
+
+## What I'd do next
+
+Benchmark a smaller local model, the same checkpoint on a GPU, and a hosted model on a fresh held-out question set. Keep the routing schema and citation checks fixed, and report answer accuracy, abstention, p95, and measured cost per question.

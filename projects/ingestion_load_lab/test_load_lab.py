@@ -33,7 +33,7 @@ def recordings():
     return [prepare_recording(template, name) for name in ("sample-one", "sample-two")]
 
 
-def test_prepared_deliveries_preserve_retry_identity_and_vary_conflict(recordings):
+def test_retry_reorders_samples_and_conflict_changes_a_sample_for_same_run(recordings):
     fixture = recordings[0]
     original = json.loads(fixture.payload)
     reordered = json.loads(fixture.reordered_payload)

@@ -1,5 +1,8 @@
 # Robot Black Box
 
+[![Robot Black Box CI](https://github.com/steve8659/robot-black-box/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/steve8659/robot-black-box/actions/workflows/ci.yml)
+![Python 3.12 or later](https://img.shields.io/badge/Python-3.12%2B-blue)
+
 Robot Black Box records what a simulated rover was doing when something went wrong. Open the browser replay to compare the rover's movement with the sensor readings it actually received.
 
 ## Portfolio projects
@@ -10,7 +13,7 @@ Robot Black Box records what a simulated rover was doing when something went wro
 4. [Rover Localization Under Sensor Loss](projects/localization_lab/) · **Robotics state estimation**. A simulated rover loses its position updates while its wheels slip. The experiment measures how well it recovers its position when the updates return.
 5. [Grounded Incident Summaries](projects/incident_summaries/) · **Applied AI engineering**. Ask what happened in a robot recording using everyday language. Answers link to the readings behind each claim so you can check them.
 
-The [captioned video demos](docs/demos/) show each project in about two minutes. The [engineering walkthrough](docs/engineering-walkthrough.md) covers the queue, ingestion, and applied AI design decisions.
+The [captioned video demos](docs/demos/) show each project in about two minutes. The [engineering walkthrough](docs/engineering-walkthrough.md) covers the queue, ingestion, and applied AI design decisions. Read the [queue claim decision](docs/adr/0001-skip-locked.md), the [outbox decision](docs/adr/0002-transactional-outbox.md), or the [lost-response postmortem](docs/postmortems/lost-response.md) for details about failure recovery.
 
 ## Run the simulation platform
 

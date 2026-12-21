@@ -120,7 +120,7 @@ def test_failed_copy_rolls_back_the_run_and_all_samples(client, database_url, re
     assert client.post("/api/runs", json=recording).status_code == 201
 
 
-def test_same_id_with_other_telemetry_returns_conflict(client, recording):
+def test_reusing_run_id_with_changed_telemetry_returns_409(client, recording):
     assert client.post("/api/runs", json=recording).status_code == 201
     changed = deepcopy(recording)
     changed["samples"][0]["values"]["linear_x"] = 0.8

@@ -1,6 +1,12 @@
 # Telemetry Ingestion Load Lab
 
-This lab measures how quickly the API saves robot recordings when many clients send data at once. It checks that retrying an upload preserves the original recording and that conflicting uploads are rejected.
+This load lab tests how a FastAPI and PostgreSQL ingestion service handles concurrent robot telemetry uploads, identical retries, and conflicting writes.
+
+In matched local trials at **200 clients**, tuning reduced median HTTP p95 from **6.390 s to 5.079 s**, with all 288 sampled replays matching their fixtures.
+
+![Matched local load trials compare latency and throughput for three API worker and pool configurations, followed by storage audit totals.](../../docs/demos/02_Telemetry_Ingestion_Load.gif)
+
+[Watch the full ingestion benchmark](../../docs/demos/02_Telemetry_Ingestion_Load_Demo.mp4)
 
 ## Skills demonstrated
 
@@ -9,7 +15,7 @@ This lab measures how quickly the API saves robot recordings when many clients s
 - **Data integrity verification** — Inspect the persisted run listing and compare the full replay against the original fixture, including timestamps and values.
 - **Performance measurement** — Sweep 10, 50, and 200 loopback clients. Report throughput and p50, p95, and p99 latency overall and by operation.
 
-## Run the benchmark
+## Quickstart
 
 From the repository root with Python 3.12+, Docker Compose, and the simulator dependency installed, start a dedicated database and API.
 
@@ -25,6 +31,8 @@ python -m projects.ingestion_load_lab.benchmark --label local --output short.jso
 ```
 
 Use `--samples 600 --writes 600 --warmup 100` for the separate full-recording sweep. Use `--concurrency 2 --writes 20 --trials 1 --warmup 2` for a quick CI-sized run. The client only connects to `127.0.0.1` and uses one persistent HTTP connection per active worker.
+
+## Architecture
 
 ```mermaid
 sequenceDiagram
@@ -64,7 +72,7 @@ Clean up the dedicated stack when finished.
 docker compose -p rbb-load-lab down -v
 ```
 
-## Measured before and after
+## Results
 
 The original storage path sent one SQL insert per sample via `executemany`. A separate baseline profile of 75 direct 600-sample writes spent 2.48 of 3.09 seconds in that call. The revised path streams new samples through PostgreSQL `COPY` inside the same transaction as the run record. Existing run IDs can return or reject an equivalent or conflicting payload after a read. A guarded insert still resolves races on IDs that are new to multiple clients.
 
@@ -94,12 +102,19 @@ Enable the tuned profile with `APP_WORKERS=2 APP_DB_POOL_SIZE=3 docker compose -
 
 ![Before-and-after throughput and p95 latency at 10, 50, and 200 clients for both 20-reading and 600-reading requests.](benchmark-results.png)
 
-## Design decisions and tradeoffs
+## Design decisions
 
 - **Stable workload.** A seeded MuJoCo trace supplies the fixture. Half of measured requests create unique run IDs, 45% send equivalent deliveries (with sample order changed on alternate retries), and 5% send an altered value. IDs for retry and conflict traffic are seeded before timing, so write order cannot change the expected response.
 - **Separate correctness checks.** Every measured write is checked against its expected status and response body. After each trial, the harness reads all 32 seeded runs and a deterministic sample of up to 16 new runs and compares every sample against the original fixture. An unexpected response or replay mismatch makes the benchmark exit nonzero.
 - **Timing boundary.** The client reports nearest-rank p50, p95, and p99 HTTP latency, including the response body, and attempted requests per second for the measured phase. Record preparation, seeding, warmup, and replay reads are outside that phase. The measured duration spans all worker requests and their response validation. A 15-second client socket timeout is counted as an unsuccessful response and contributes its elapsed time to latency. Determining whether a timed-out write committed requires a follow-up read after the server has finished handling it.
-- **Interpretation.** This is a closed-loop workload on one host. Workers issue a new request only after the preceding response completes. Client scheduling, API processing, and database work share machine resources. Capacity estimates for a production network require measurements on that deployment. Each full-recording trial contains 600 writes and 30 conflict probes, so its p99 is sensitive to outliers.
+
+## Limitations
+
+The client, API, and database share one host. Clients issue a new request after the preceding response completes, and p99 is sensitive to outliers in a 600-request trial. Capacity for a production network requires measurements on that deployment.
+
+## What I'd do next
+
+Try bounded admission with a fixed database connection budget and measure p95, throughput, and rejected requests under sustained load.
 
 ## Reproduce the before-and-after comparison
 
