@@ -98,6 +98,38 @@ def test_missing_evidence_causal_questions_and_unknown_routes_abstain(capture):
     assert straightforward.status == "answered" and straightforward.source == "rules_fallback"
 
 
+@pytest.mark.parametrize("question", [
+    "How far will the rover move after the recording stops?",
+    "Where will it be?",
+    "Tell me how far the rover will move.",
+    "How far is the rover going to travel?",
+    "What is your prediction for net displacement?",
+    "How far did it move beyond the last sample?",
+    "What's the net displacement in the next 5 seconds?",
+])
+def test_forecasts_and_unrecorded_windows_abstain_before_routing(capture, question):
+    router = FixedRouter(Query("move", "pose"))
+    fallback, _ = answer_question(capture, question)
+    assisted, attempt = answer_question(capture, question, router)
+    assert fallback == assisted
+    assert assisted.status == "abstained" and assisted.source == "scope_check"
+    assert "Forecasts" in assisted.text
+    assert answer_payload(assisted, capture)["readings"] == {}
+    assert router.calls == 0 and attempt is None
+
+
+@pytest.mark.parametrize("question", [
+    "How far did the rover move after the initial turn, from 0.8 to 1.2 seconds?",
+    "Will you tell me how far the rover moved from 0.8 to 1.2 seconds?",
+])
+def test_historical_motion_questions_still_return_cited_facts(capture, question):
+    answer, _ = answer_question(capture, question)
+    assert answer.status == "answered"
+    assert answer.window == Window(800_000_000, 1_200_000_000)
+    assert dict(answer.facts[0].values)["net_displacement_m"] == 0.4
+    assert len(answer_payload(answer, capture)["readings"]) == 2
+
+
 def test_a_delivery_route_cannot_answer_an_incident_boundary_question(capture):
     router = FixedRouter(Query("late", "imu"))
     boundary, _ = answer_question(capture, "Report the last time that bounds the inertial gap.", router)

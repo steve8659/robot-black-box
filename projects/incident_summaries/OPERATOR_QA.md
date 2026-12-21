@@ -36,6 +36,7 @@ The trace is optional and writes to a new local file. It contains the question, 
 | How far did it move from 5 to 7 seconds? | Net displacement between the first and last usable pose readings in the interval. |
 | Were there any late readings? | Sample and arrival times checked against the 50 ms delivery threshold. |
 | Why did the IMU stop reporting? | The request needs evidence of cause, so the tool abstains. |
+| How far will the rover move after the recording stops? | The forecast falls outside the recorded window, so the tool abstains before routing. |
 
 ## Evidence contract
 
