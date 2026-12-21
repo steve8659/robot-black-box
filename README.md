@@ -4,12 +4,42 @@ Replay a robot simulation incident and compare missing sensor readings with an o
 
 Robot Black Box brings the incident-recording idea from commercial trucking to robot simulation. It captures two matched MuJoCo runs, stores them in PostgreSQL, and replays them in a browser. The explorer works on desktop and phone.
 
+## Run the simulation platform
+
+Start PostgreSQL, the telemetry API, two independent simulation workers, and Prometheus from the repository root.
+
+```sh
+docker compose -f compose.yml -f compose.platform.yml up --build --wait --scale worker=2
+```
+
+Run a simulation through the queue, then open the [replay](http://127.0.0.1:8000/) and choose `portfolio-rover` once it appears.
+
+```sh
+docker compose -f compose.yml -f compose.platform.yml exec worker python -m projects.simulation_queue.postgres_queue submit portfolio-rover --seed 42 --drop-imu
+```
+
+Workers share a PostgreSQL queue. If one stops after claiming work, another can reclaim it after the lease expires. PostgreSQL accepts one result for a job. The accepted recording goes into a durable delivery queue and is sent to the telemetry API. The API accepts equivalent retries and rejects changed recordings that reuse the same ID.
+
+```mermaid
+flowchart TB
+    A[Submit simulation] --> B[PostgreSQL job queue]
+    B --> C[MuJoCo workers]
+    C --> D[Accepted result and delivery record]
+    D --> E[Telemetry API]
+    E --> F[Replay]
+    H[Prometheus] -->|Scrape| G[Queue metrics exporter]
+    G -->|Read| B
+    H -->|Scrape| E
+```
+
+The public deployment setup uses Terraform to deploy this stack to an existing Ubuntu VM. The reverse proxy exposes the replay over HTTPS, and workers send telemetry over the private container network. [Deployment guide](infra/README.md)
+
 ## Computer science and robotics projects
 
 | Track | Project | Skills demonstrated | Verified demo result |
 | --- | --- | --- | --- |
-| Computer science · Platform engineering | [Simulation Job Queue](projects/simulation_queue/) | SQLite transactions, concurrent workers, idempotent requests, recovery | A replacement worker recovered an expired lease and saved 585 readings. The stale worker’s write was rejected. |
-| Computer science · Backend performance | [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) | FastAPI, PostgreSQL, concurrency, data consistency, p50/p95 latency | Verified all 2,400 stored samples after 16 deliveries across 4 workers, plus 4 conflicting writes. |
+| Computer science · Platform engineering | [Simulation Job Queue](projects/simulation_queue/) | PostgreSQL row locks, distributed leases, fencing, transactional outbox | A replacement worker recovers an expired lease. The stale worker cannot publish a result. |
+| Computer science · Backend performance | [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) | HTTP load testing, PostgreSQL profiling, bulk writes, p95/p99 latency | 31,200 measured requests. With 600-reading payloads and 200 clients, p95 went from 14.40 s to 6.75 s and timeouts went from 60 to 0 across 1,200 requests per version. |
 | Robotics · Simulation validation | [Telemetry Fault Benchmark](projects/telemetry_validation/) | MuJoCo fault injection, telemetry analysis, precision and recall | Across 60 controlled replays, end-of-run reconciliation reduced false loss alerts from 96 to 0. |
 | Robotics · State estimation | [Rover Localization Under Sensor Loss](projects/localization_lab/) | Kalman filtering, sensor fusion, uncertainty, position error analysis | After simulated position fixes resumed, position RMSE fell from 0.377 m with odometry alone to 0.045 m with fusion across 8 runs. |
 
@@ -117,3 +147,17 @@ Set `TEST_DATABASE_URL` to a PostgreSQL test database to include the API integra
 The roadmap includes physical sensor simulation, a C++ analyzer, and comparison against recordings from a real robot.
 
 The vision replay was inspired by the computer-vision segment in [Jackk.flick’s reel](https://www.facebook.com/reel/1481121640188785/).
+
+## Monitor the platform
+
+Open [Prometheus](http://127.0.0.1:9090/) on the host running Compose. The API emits structured JSON events for ingest and server errors. Workers log the job ID and attempt so recovery and delivery can be traced separately.
+
+| Signal | PromQL |
+| --- | --- |
+| Waiting jobs | `robot_black_box_queue_jobs{state="queued"}` |
+| Simulation retries over five minutes | `increase(robot_black_box_queue_simulation_retries_total[5m])` |
+| Delivery attempts that stopped retrying | `robot_black_box_queue_deliveries{state="dead"}` |
+| Ingest p95 latency in seconds | `histogram_quantile(0.95, sum by (le) (rate(robot_black_box_http_request_duration_seconds_bucket{method="POST",route="/api/runs"}[5m])))` |
+| Scrape health for the API and queue | `up{job=~"robot-black-box-.*"}` |
+
+The demo stack uses a single PostgreSQL instance as the source of truth and a single API process per container. Workers can connect from separate hosts over a private network. PostgreSQL backups and failover are separate operational decisions. The dashboard reports database-backed queue counts and API latencies by route template, with no per-recording labels.
