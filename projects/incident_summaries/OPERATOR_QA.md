@@ -47,6 +47,8 @@ The explorer and summary worker are unaffected. This tool runs on an explicitly 
 
 ## Compare with the fallback
 
+The [expanded evaluation](qa_expanded/README.md) covers 36 questions across six simulated recordings, with a separate 30-question holdout. The six-question demo below provides a small, reproducible example.
+
 The six-question evaluation runs both paths on a seed-42 MuJoCo capture with the same IMU dropout. It checks the chosen operation, evidence-bearing facts, exact time scope where requested, and one causal abstention. Counts and displacement are checked independently of the model response.
 
 ```sh
@@ -56,7 +58,7 @@ python -m projects.incident_summaries.evaluate_operator_qa \
 python -m pytest -q projects/incident_summaries/test_operator_qa.py
 ```
 
-The optional progress file records the manifest and each completed case immediately. The evaluation measures a small set of questions on one recording. It provides a checkable demo and a comparison with the implemented fallback. Broader language and telemetry coverage needs a larger corpus.
+The optional progress file records the manifest and each completed case immediately. This run provides a checkable demo and a comparison with the implemented fallback.
 
 ## Measured result
 
