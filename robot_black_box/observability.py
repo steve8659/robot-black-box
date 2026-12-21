@@ -2,11 +2,12 @@
 
 import json
 import logging
+import os
 from time import perf_counter
 
 from fastapi import FastAPI, Request
 from fastapi.responses import Response
-from prometheus_client import CONTENT_TYPE_LATEST, CollectorRegistry, Counter, Histogram, generate_latest
+from prometheus_client import CONTENT_TYPE_LATEST, CollectorRegistry, Counter, Histogram, generate_latest, multiprocess
 
 STANDARD_METHODS = {"GET", "POST", "HEAD", "PUT", "PATCH", "DELETE", "OPTIONS"}
 
@@ -25,7 +26,11 @@ def install_http_metrics(app: FastAPI) -> None:
 
     @app.get("/internal/metrics", include_in_schema=False)
     def metrics() -> Response:
-        return Response(generate_latest(registry), headers={"Content-Type": CONTENT_TYPE_LATEST})
+        scrape_registry = registry
+        if os.environ.get("PROMETHEUS_MULTIPROC_DIR"):
+            scrape_registry = CollectorRegistry()
+            multiprocess.MultiProcessCollector(scrape_registry)
+        return Response(generate_latest(scrape_registry), headers={"Content-Type": CONTENT_TYPE_LATEST})
 
     @app.middleware("http")
     async def record_api_metrics(request: Request, call_next):

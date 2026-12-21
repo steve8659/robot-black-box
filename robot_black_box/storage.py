@@ -53,11 +53,11 @@ def _replayed_summary(row: dict, digest: str, run_id: str) -> tuple[RunSummary, 
 
 
 class TelemetryStore:
-    def __init__(self, database_url: str):
+    def __init__(self, database_url: str, *, pool_size: int = 4):
         self.pool = ConnectionPool(
             database_url,
             min_size=1,
-            max_size=4,
+            max_size=pool_size,
             timeout=5,
             kwargs={"row_factory": dict_row},
             open=False,

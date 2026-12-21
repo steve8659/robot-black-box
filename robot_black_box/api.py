@@ -38,7 +38,10 @@ def create_app(
         configured_url = database_url or os.environ.get("DATABASE_URL")
         if not configured_url:
             raise RuntimeError("DATABASE_URL must be set to a PostgreSQL connection string")
-        store = TelemetryStore(configured_url)
+        pool_size = int(os.environ.get("APP_DB_POOL_SIZE", "4"))
+        if pool_size < 1:
+            raise RuntimeError("APP_DB_POOL_SIZE must be a positive integer")
+        store = TelemetryStore(configured_url, pool_size=pool_size)
         try:
             store.initialize()
             configured_demo_dir = demo_recordings_dir
