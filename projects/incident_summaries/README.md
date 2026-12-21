@@ -2,9 +2,7 @@
 
 A telemetry assistant answers questions about simulated rover recordings with measurements tied to source reading IDs.
 
-In the original held-out evaluation, model-assisted routing scored **28/30** across five recordings, compared with **19/30** for rules alone. [Benchmark and raw traces](qa_expanded/README.md)
-
-On a separate 30-question holdout, the model-assisted path scored **25/30** and rules alone scored **12/30**. Both paths correctly declined all six unanswerable questions, including three new forecasts. [Fresh results and recovered raw traces](qa_fresh/README.md)
+On 30 fresh held-out questions across five rover recordings, model-assisted Q&A scored **25/30**, compared with **12/30** for rules alone. Both paths correctly declined all six unanswerable questions, including three forecasts. [Fresh benchmark and raw traces](qa_fresh/README.md)
 
 ![An operator asks whether the rover moved during an IMU gap. The verified answer cites two IMU readings and two pose readings.](../../docs/demos/05_Cited_Operator_QA.gif)
 
@@ -104,11 +102,13 @@ For a running worker, set `RBB_MODEL_ENDPOINT` and `RBB_MODEL_NAME` to the priva
 
 ## Results
 
-| Original benchmark | Rules only | Model-assisted |
+| Operator Q&A evaluation | Rules only | Model-assisted |
 | --- | ---: | ---: |
-| Held-out operator questions with exact cited answers or correct abstentions | 19/30 | 28/30 |
+| [Fresh holdout](qa_fresh/README.md) | 12/30 | 25/30 |
+| [Original holdout](qa_expanded/README.md) | 19/30 | 28/30 |
+| [Forecast regression on the original questions](qa_expanded/README.md#evaluation-history-and-forecast-regression) | 20/30 | 29/30 |
 
-[Q&A evaluation report](qa_expanded/README.md)
+Each score counts exact cited answers and correct abstentions. The two holdouts use different recordings and questions.
 
 ### Incident summary evaluation
 
