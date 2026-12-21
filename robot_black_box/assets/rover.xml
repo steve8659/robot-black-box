@@ -1,0 +1,40 @@
+<mujoco model="robot_black_box_rover">
+  <compiler angle="radian"/>
+  <option timestep="0.01" integrator="implicitfast"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="5 5 0.1" friction="1 0.005 0.0001"/>
+    <body name="chassis" pos="0 0 0.091">
+      <freejoint name="base"/>
+      <geom type="box" size="0.19 0.11 0.04" pos="0 0 0.035" mass="2.5"/>
+      <site name="imu_mount" pos="0 0 0.075" size="0.008"/>
+      <body name="left_wheel" pos="0 0.15 0">
+        <joint name="left_axle" type="hinge" axis="0 1 0" damping="0.02"/>
+        <geom type="cylinder" size="0.09 0.021" euler="1.5707963267948966 0 0"
+              mass="0.23" friction="1.2 0.005 0.0001"/>
+      </body>
+      <body name="right_wheel" pos="0 -0.15 0">
+        <joint name="right_axle" type="hinge" axis="0 1 0" damping="0.02"/>
+        <geom type="cylinder" size="0.09 0.021" euler="1.5707963267948966 0 0"
+              mass="0.23" friction="1.2 0.005 0.0001"/>
+      </body>
+      <body name="front_caster" pos="0.155 0 -0.058">
+        <joint type="ball" damping="0.0002"/>
+        <geom type="sphere" size="0.032" mass="0.025" friction="0.4 0.001 0.0001"/>
+      </body>
+      <body name="rear_caster" pos="-0.155 0 -0.058">
+        <joint type="ball" damping="0.0002"/>
+        <geom type="sphere" size="0.032" mass="0.025" friction="0.4 0.001 0.0001"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="left_motor" joint="left_axle" kv="1.5" forcerange="-2 2"/>
+    <velocity name="right_motor" joint="right_axle" kv="1.5" forcerange="-2 2"/>
+  </actuator>
+  <sensor>
+    <gyro name="angular_velocity" site="imu_mount"/>
+    <accelerometer name="linear_acceleration" site="imu_mount"/>
+    <jointvel name="left_encoder" joint="left_axle"/>
+    <jointvel name="right_encoder" joint="right_axle"/>
+  </sensor>
+</mujoco>
