@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from projects.incident_summaries.inference import generate_summary
+from projects.telemetry_validation.benchmark import Packet
 from robot_black_box.simulator import generate
 
 
@@ -13,6 +15,11 @@ def build(output: Path, recording_dir: Path) -> None:
     web = Path(__file__).resolve().parents[1] / "web"
     paths = generate(recording_dir)
     recordings = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+    for recording in recordings:
+        packets = tuple(Packet(
+            sample["channel"], sample["sequence"], sample["sample_time_ns"], sample["arrival_time_ns"],
+        ) for sample in recording["samples"])
+        recording["incident_summary"] = generate_summary(packets).as_dict()
     data = json.dumps(recordings, separators=(",", ":"), allow_nan=False)
     data = data.replace("<", r"\u003c")
     template = (web / "index.html").read_text(encoding="utf-8")
