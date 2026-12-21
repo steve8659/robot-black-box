@@ -1,0 +1,20 @@
+FROM python:3.12-slim-bookworm AS source
+WORKDIR /app
+COPY pyproject.toml ./
+COPY robot_black_box/ robot_black_box/
+
+FROM source AS simulator
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir '.[simulation]'
+RUN python -m robot_black_box.simulator --output-dir /generated
+
+FROM source AS app
+RUN pip install --no-cache-dir .
+COPY web/ web/
+COPY --from=simulator /generated/run-001.json /generated/run-002.json /demo-recordings/
+ENV DEMO_RECORDINGS_DIR=/demo-recordings
+USER 10001:10001
+EXPOSE 8000
+CMD ["uvicorn", "robot_black_box.api:app", "--host", "0.0.0.0", "--port", "8000"]

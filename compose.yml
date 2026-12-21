@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: robot_black_box
+      POSTGRES_USER: black_box
+      POSTGRES_PASSWORD: black_box_local
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U black_box -d robot_black_box"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - telemetry:/var/lib/postgresql/data
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://black_box:black_box_local@db:5432/robot_black_box
+      ENABLE_INGEST: "${ENABLE_INGEST:-true}"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  telemetry:
