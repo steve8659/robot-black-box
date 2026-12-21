@@ -36,11 +36,16 @@ jobs:
           node-version: "22"
       - run: sudo apt-get update && sudo apt-get install -y libgl1
       - run: python -m pip install '.[simulation,ros,test]'
-      - name: Run Python tests with PostgreSQL
-        run: python -m pytest
+      - name: Run Python and portfolio tests
+        run: python -m pytest tests projects
         env:
-          TEST_DATABASE_URL: postgresql://black_box:black_box_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/black_box_test
+          TEST_DATABASE_URL: postgresql://black_box:black_box_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/black_box_test
       - run: node --test tests/vision.test.mjs
+      - name: Run the queue and simulation demos
+        run: |
+          python -m projects.simulation_queue.worker_queue demo
+          python -m projects.telemetry_validation.benchmark
+          python -m projects.localization_lab.localize
       - name: Build the offline explorer
         run: python -m scripts.build_offline_demo dist/Robot_Black_Box_Demo.html
       - uses: actions/upload-artifact@v4
@@ -65,6 +70,8 @@ jobs:
           curl --fail --silent http://127.0.0.1:8000/api/runs/run-002
           curl --fail --silent http://127.0.0.1:8000/ > /dev/null
           curl --fail --silent http://127.0.0.1:8000/vision.js > /dev/null
+      - name: Verify concurrent writes against the running API
+        run: python -m projects.ingestion_load_lab.load_lab
       - name: Print Compose logs on failure
         if: failure()
         run: docker compose logs --no-color
