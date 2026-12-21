@@ -1,5 +1,6 @@
 """Request one compact, structured assessment of observed telemetry evidence."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException, HTTPSConnection
 from ipaddress import ip_address
@@ -140,7 +141,8 @@ class DiagnosticClient:
         self.timeout = timeout
         self.max_tokens = max_tokens
 
-    def complete(self, assessments: tuple[str, ...], observed: dict) -> DiagnosticCompletion:
+    def complete(self, assessments: tuple[str, ...], observed: dict, *,
+                 capture_response: Callable[[int, bytes], None] | None = None) -> DiagnosticCompletion:
         started = perf_counter()
         request = openai_request(self.model, assessments, observed, self.max_tokens)
         payload = json.dumps(request, separators=(",", ":"), allow_nan=False).encode()
@@ -155,8 +157,12 @@ class DiagnosticClient:
             response = connection.getresponse()
             if response.status != 200:
                 error = "http_error"
+                if capture_response is not None:
+                    capture_response(response.status, response.read(MAX_RESPONSE_BYTES + 1))
             else:
                 body = response.read(MAX_RESPONSE_BYTES + 1)
+                if capture_response is not None:
+                    capture_response(response.status, body)
                 if len(body) > MAX_RESPONSE_BYTES:
                     raise ValueError("response exceeded size limit")
                 envelope = json.loads(body)

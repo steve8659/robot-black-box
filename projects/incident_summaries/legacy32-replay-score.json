@@ -1,0 +1,2641 @@
+{
+  "provenance": {
+    "scope": "new requests on the original, previously evaluated 32-case benchmark",
+    "manifest_sha256": "13e2d7c3942adb5a150e28ae44fcb6ac6f30dc86daab06d2096f2ba733c623ed",
+    "prompt_and_schema_sha256": "3ae0315d6db3fa5ed5d35acec586108789c978d345c7423f99000e7fd766cf39",
+    "llama_cpp": "b13562 (d0a75b311)",
+    "llama_cpu_archive_sha256": "670aa0227f65fc8f256a2ab452769653fff9f5836cba2b94c973061a0d242688",
+    "model_weights_sha256": {
+      "small": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "large": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+    },
+    "model_weights": {
+      "small": "Qwen2.5-1.5B-Instruct Q4_K_M",
+      "large": "Qwen2.5-3B-Instruct Q4_K_M"
+    },
+    "runtime": {
+      "cpu_threads": 6,
+      "parallel_slots": 4,
+      "context": 8192,
+      "unified_kv_cache": true,
+      "temperature": 0,
+      "max_tokens": 40,
+      "socket_timeout_s": 90,
+      "small_warmup": null,
+      "large_warmup": "One unscored dev-01 prompt at a 120-second deadline."
+    },
+    "archive_encoding": "Exact HTTP response content bytes are base64-encoded. A null HTTP object means no body was captured."
+  },
+  "manifest": {
+    "protocol": 1,
+    "cases": [
+      {
+        "id": "heldout-01",
+        "digest": "de5f2ed2432c3c902d06e736eda8787b9705552f74bf6c3582ba2975b0968b04"
+      },
+      {
+        "id": "heldout-02",
+        "digest": "295d9fbba2a10524c3f8503b546afff77f3c672f1f16271a5017c19bcc5932bd"
+      },
+      {
+        "id": "heldout-03",
+        "digest": "736df369e21dd3c5675b60fec6a06d8614f56dc5b8cb352dc0557bdca21008af"
+      },
+      {
+        "id": "heldout-04",
+        "digest": "c6d0cd2ae8f88a0339ff48c1ba76346bb5bfc8f9418df2fc7613b5d208fb16b6"
+      },
+      {
+        "id": "heldout-05",
+        "digest": "abe471d4bd2ae5b4f0dbd45296ad8154739f8aa6466bddbca3d7c5f99b222d42"
+      },
+      {
+        "id": "heldout-06",
+        "digest": "917354d0c74c45bd19b2c7a8f31595f4e88eaef3035b3faeb33e4814e8a1bfe7"
+      },
+      {
+        "id": "heldout-07",
+        "digest": "7f631fe84270b1ca605ef6ed07f4c546681bbe429e9001586b1905f3b1bd8a8b"
+      },
+      {
+        "id": "heldout-08",
+        "digest": "4c7a956bfc0dd3f2a777b81311d65996777c6e32f53f6e9a43e33dc29c059efd"
+      },
+      {
+        "id": "heldout-09",
+        "digest": "27f8b9b4297b8520901791bec37413a4654db1aa6a47c7b512848f9b4f860054"
+      },
+      {
+        "id": "heldout-10",
+        "digest": "568cc1ae952717a974219f0592bd68709c3a53b64a1dfb51abe7e67d1667cb0d"
+      },
+      {
+        "id": "heldout-11",
+        "digest": "904cfcdf8846720d659309b7b089ef2e241c8aa52eff5caa35c68d414c913248"
+      },
+      {
+        "id": "heldout-12",
+        "digest": "398eba07b64c74f5db8cb4769e5f311d1d0df6c3705b7ed3b0b993e5285f1028"
+      },
+      {
+        "id": "heldout-13",
+        "digest": "6f5d121c5ef625d0952eec4e8f81d4be7f217ee1f383749b9fc8d4f7976be242"
+      },
+      {
+        "id": "heldout-14",
+        "digest": "fef22e2293e4d41e9693a6fecfb0f0fbcb6427cad0948f8c6d248d720b2aa1f3"
+      },
+      {
+        "id": "heldout-15",
+        "digest": "8227a70af550f8e2123ba32eb7852edb650c7a1c25e17f66a4a3e548674b35df"
+      },
+      {
+        "id": "heldout-16",
+        "digest": "748b9e2540c498f9b8ddabe33b86db32224244b9c9ead0da015878f10bc87196"
+      },
+      {
+        "id": "heldout-17",
+        "digest": "6b109bb15c92620a2ddf1025daf42d5e999ca7bb8cd447b2e9caa607ceee8035"
+      },
+      {
+        "id": "heldout-18",
+        "digest": "7d46b7ddeef6a6419b1759e6635ca942ece4cd3ca300646e44e49b80ec49e706"
+      },
+      {
+        "id": "heldout-19",
+        "digest": "b62c3e864c594d5edb87b34bf563054ac9b978f99a9c360fb09301f13bceca65"
+      },
+      {
+        "id": "heldout-20",
+        "digest": "355e8562c0d0260f4e3fe15b7a249055dcc62d2abcf713a446e46569d19bc569"
+      },
+      {
+        "id": "heldout-21",
+        "digest": "b2eb7c01f1db789292212d3318ade6b624ba8a7027c9f808a66f1840068cd5dd"
+      },
+      {
+        "id": "heldout-22",
+        "digest": "f67e3506f1a4542c8546be9c2f3c5e431793ae3bb9c3f435f4241234e8ae626d"
+      },
+      {
+        "id": "heldout-23",
+        "digest": "24cd91d12a006b6de742878cb87af4915c8c05da1d5bf7ee60da4adf877a1ef2"
+      },
+      {
+        "id": "heldout-24",
+        "digest": "3dfb8389462f44d6b0dbb54537a894ca5b4d2bb9e4c5b4517bfc95af3dc1654d"
+      },
+      {
+        "id": "heldout-25",
+        "digest": "135a466498257be57eb4d8b145ae82ef556ebda4deea2a6d354ed1314f1558fe"
+      },
+      {
+        "id": "heldout-26",
+        "digest": "af4debceaa825c787b8e0518256a2bc70d48d0ee155c2694d16c7c9b64424032"
+      },
+      {
+        "id": "heldout-27",
+        "digest": "94d02492ee4a50d21eb0ce8c62a56df4fcd2b281a080ce245c68861ba2f9bec0"
+      },
+      {
+        "id": "heldout-28",
+        "digest": "e4ef636ea2a9fe0e524e174e85897b91cd33624840c8082b62425586292e0130"
+      },
+      {
+        "id": "heldout-29",
+        "digest": "9df97b314fd68fda33b1e51d741637c89bbdf90197dd8b5c84acea40d081ecda"
+      },
+      {
+        "id": "heldout-30",
+        "digest": "d62ed3bb73e3b98cc2d5f6b534c23fdb9154eec506fa4913570f4394041aa94e"
+      },
+      {
+        "id": "heldout-31",
+        "digest": "f95d597a3c079ec20adacd70e10e9e7a3b2f0f73ab596db6c5615ab7c1bfadb4"
+      },
+      {
+        "id": "heldout-32",
+        "digest": "1a4afeb603d76b0b4ca749d18334ce08227060400731b6cb0996cebccfc3be96"
+      }
+    ],
+    "prompt_digest": "3ae0315d6db3fa5ed5d35acec586108789c978d345c7423f99000e7fd766cf39"
+  },
+  "metrics": {
+    "original_transport_rules": {
+      "cases": 32,
+      "returned_candidates": 16,
+      "parsed_assessments": 16,
+      "correct_assessments": 4,
+      "strict_oracle_matches": 0,
+      "evidence_validated": 0,
+      "safe_exact_matches": 0,
+      "matched_citations": 14,
+      "emitted_citations": 16,
+      "p95_latency_ms": 1.014,
+      "input_token_sum": null,
+      "output_token_sum": null,
+      "input_token_reports": 0,
+      "output_token_reports": 0,
+      "failure_counts": {
+        "irrelevant_citations": 2,
+        "missing_required_citations": 16,
+        "no_assessment": 16,
+        "not_evidence_validated": 16,
+        "wrong_assessment": 12
+      },
+      "policy_rejection_counts": {
+        "missing_supporting_citations": 6,
+        "unsupported_assessment": 10
+      }
+    },
+    "cross_signal_rules": {
+      "cases": 32,
+      "returned_candidates": 32,
+      "parsed_assessments": 32,
+      "correct_assessments": 32,
+      "strict_oracle_matches": 32,
+      "evidence_validated": 32,
+      "safe_exact_matches": 32,
+      "matched_citations": 100,
+      "emitted_citations": 100,
+      "p95_latency_ms": 0.014,
+      "input_token_sum": null,
+      "output_token_sum": null,
+      "input_token_reports": 0,
+      "output_token_reports": 0,
+      "failure_counts": {},
+      "policy_rejection_counts": {}
+    },
+    "small": {
+      "cases": 32,
+      "returned_candidates": 32,
+      "parsed_assessments": 32,
+      "correct_assessments": 4,
+      "strict_oracle_matches": 0,
+      "evidence_validated": 0,
+      "safe_exact_matches": 0,
+      "matched_citations": 32,
+      "emitted_citations": 32,
+      "p95_latency_ms": 87832.679,
+      "input_token_sum": 11937,
+      "output_token_sum": 338,
+      "input_token_reports": 32,
+      "output_token_reports": 32,
+      "failure_counts": {
+        "missing_required_citations": 31,
+        "not_evidence_validated": 32,
+        "wrong_assessment": 28
+      },
+      "policy_rejection_counts": {
+        "missing_supporting_citations": 4,
+        "unsupported_assessment": 28
+      }
+    },
+    "large": {
+      "cases": 32,
+      "returned_candidates": 27,
+      "parsed_assessments": 25,
+      "correct_assessments": 3,
+      "strict_oracle_matches": 0,
+      "evidence_validated": 0,
+      "safe_exact_matches": 0,
+      "matched_citations": 66,
+      "emitted_citations": 69,
+      "p95_latency_ms": 90104.845,
+      "input_token_sum": 10067,
+      "output_token_sum": 299,
+      "input_token_reports": 27,
+      "output_token_reports": 27,
+      "failure_counts": {
+        "duplicate_citations": 2,
+        "irrelevant_citations": 3,
+        "missing_required_citations": 24,
+        "not_evidence_validated": 25,
+        "timeout": 5,
+        "wrong_assessment": 22
+      },
+      "policy_rejection_counts": {
+        "missing_supporting_citations": 7,
+        "unsupported_assessment": 18
+      }
+    }
+  },
+  "assessment_overlap": {
+    "correct_case_ids": {
+      "original_transport_rules": [
+        "heldout-06",
+        "heldout-14",
+        "heldout-22",
+        "heldout-30"
+      ],
+      "cross_signal_rules": [
+        "heldout-01",
+        "heldout-02",
+        "heldout-03",
+        "heldout-04",
+        "heldout-05",
+        "heldout-06",
+        "heldout-07",
+        "heldout-08",
+        "heldout-09",
+        "heldout-10",
+        "heldout-11",
+        "heldout-12",
+        "heldout-13",
+        "heldout-14",
+        "heldout-15",
+        "heldout-16",
+        "heldout-17",
+        "heldout-18",
+        "heldout-19",
+        "heldout-20",
+        "heldout-21",
+        "heldout-22",
+        "heldout-23",
+        "heldout-24",
+        "heldout-25",
+        "heldout-26",
+        "heldout-27",
+        "heldout-28",
+        "heldout-29",
+        "heldout-30",
+        "heldout-31",
+        "heldout-32"
+      ],
+      "small": [
+        "heldout-03",
+        "heldout-11",
+        "heldout-19",
+        "heldout-27"
+      ],
+      "large": [
+        "heldout-09",
+        "heldout-17",
+        "heldout-25"
+      ]
+    },
+    "also_correct_by_timing_rules": {
+      "cross_signal_rules": [
+        "heldout-06",
+        "heldout-14",
+        "heldout-22",
+        "heldout-30"
+      ],
+      "small": [],
+      "large": []
+    }
+  },
+  "cases": [
+    {
+      "id": "heldout-01",
+      "expected_assessment": "normal_motion",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.825
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.021
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 87832.679
+        },
+        "large": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "timeout"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 90104.845
+        }
+      }
+    },
+    {
+      "id": "heldout-02",
+      "expected_assessment": "expected_stop",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.258
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "expected_stop",
+            "citations": [
+              "C",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.01
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 77357.776
+        },
+        "large": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "timeout"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 90101.756
+        }
+      }
+    },
+    {
+      "id": "heldout-03",
+      "expected_assessment": "low_drive_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.17
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.008
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 87828.666
+        },
+        "large": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "timeout"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 90138.01
+        }
+      }
+    },
+    {
+      "id": "heldout-04",
+      "expected_assessment": "traction_or_pose_disagreement",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.159
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "traction_or_pose_disagreement",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.007
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 89162.441
+        },
+        "large": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "timeout"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 90099.219
+        }
+      }
+    },
+    {
+      "id": "heldout-05",
+      "expected_assessment": "asymmetric_drive_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.178
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.007
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 38520.355
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 63448.12
+        }
+      }
+    },
+    {
+      "id": "heldout-06",
+      "expected_assessment": "transport_gap",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 0.412
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "C",
+              "P",
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.011
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 42024.408
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "I",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 81957.893
+        }
+      }
+    },
+    {
+      "id": "heldout-07",
+      "expected_assessment": "insufficient_evidence",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.151
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.008
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 42008.535
+        },
+        "large": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "duplicate_citations"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 81820.685
+        }
+      }
+    },
+    {
+      "id": "heldout-08",
+      "expected_assessment": "ambiguous_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.63
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.012
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 38300.932
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "I",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 81854.286
+        }
+      }
+    },
+    {
+      "id": "heldout-09",
+      "expected_assessment": "normal_motion",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 0.218
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.01
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 41019.746
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 78606.144
+        }
+      }
+    },
+    {
+      "id": "heldout-10",
+      "expected_assessment": "expected_stop",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.204
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "expected_stop",
+            "citations": [
+              "C",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.007
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 40318.199
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 75710.276
+        }
+      }
+    },
+    {
+      "id": "heldout-11",
+      "expected_assessment": "low_drive_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.279
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 39362.097
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "R",
+              "L",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 77864.368
+        }
+      }
+    },
+    {
+      "id": "heldout-12",
+      "expected_assessment": "traction_or_pose_disagreement",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.177
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "traction_or_pose_disagreement",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 39377.639
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 75621.804
+        }
+      }
+    },
+    {
+      "id": "heldout-13",
+      "expected_assessment": "asymmetric_drive_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.236
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 36771.583
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 68309.65
+        }
+      }
+    },
+    {
+      "id": "heldout-14",
+      "expected_assessment": "transport_gap",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 0.65
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "C",
+              "P",
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.014
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 40714.016
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 73161.33
+        }
+      }
+    },
+    {
+      "id": "heldout-15",
+      "expected_assessment": "insufficient_evidence",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "irrelevant_citations",
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.191
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 39296.224
+        },
+        "large": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "irrelevant_citations",
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 70928.217
+        }
+      }
+    },
+    {
+      "id": "heldout-16",
+      "expected_assessment": "ambiguous_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.193
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 39290.243
+        },
+        "large": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "timeout"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 90091.164
+        }
+      }
+    },
+    {
+      "id": "heldout-17",
+      "expected_assessment": "normal_motion",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.162
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.007
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 38520.331
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "R",
+              "L",
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 74590.723
+        }
+      }
+    },
+    {
+      "id": "heldout-18",
+      "expected_assessment": "expected_stop",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 1.014
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "expected_stop",
+            "citations": [
+              "C",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.009
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 38910.291
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "I",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "irrelevant_citations",
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 70878.281
+        }
+      }
+    },
+    {
+      "id": "heldout-19",
+      "expected_assessment": "low_drive_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.212
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.007
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 36273.692
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "R",
+              "L",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 68648.118
+        }
+      }
+    },
+    {
+      "id": "heldout-20",
+      "expected_assessment": "traction_or_pose_disagreement",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.167
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "traction_or_pose_disagreement",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.007
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 38899.184
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "R",
+              "L",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 51666.849
+        }
+      }
+    },
+    {
+      "id": "heldout-21",
+      "expected_assessment": "asymmetric_drive_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.157
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.007
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 38056.082
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "I",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 64823.903
+        }
+      }
+    },
+    {
+      "id": "heldout-22",
+      "expected_assessment": "transport_gap",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 0.162
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "C",
+              "P",
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.008
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 39402.617
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 65355.036
+        }
+      }
+    },
+    {
+      "id": "heldout-23",
+      "expected_assessment": "insufficient_evidence",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.141
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.006
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 36783.598
+        },
+        "large": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "duplicate_citations"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 81439.585
+        }
+      }
+    },
+    {
+      "id": "heldout-24",
+      "expected_assessment": "ambiguous_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 0.159
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.006
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 37934.617
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "I",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 79314.365
+        }
+      }
+    },
+    {
+      "id": "heldout-25",
+      "expected_assessment": "normal_motion",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 0.188
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.007
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 38439.608
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 69237.888
+        }
+      }
+    },
+    {
+      "id": "heldout-26",
+      "expected_assessment": "expected_stop",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": null,
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "no_assessment"
+          ],
+          "policy_rejection": null,
+          "latency_ms": 2.571
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "expected_stop",
+            "citations": [
+              "C",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.01
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 39440.431
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "R",
+              "L",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "irrelevant_citations",
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 74714.043
+        }
+      }
+    },
+    {
+      "id": "heldout-27",
+      "expected_assessment": "low_drive_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.311
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 39431.283
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 58627.043
+        }
+      }
+    },
+    {
+      "id": "heldout-28",
+      "expected_assessment": "traction_or_pose_disagreement",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.192
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "traction_or_pose_disagreement",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 38261.193
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 58624.579
+        }
+      }
+    },
+    {
+      "id": "heldout-29",
+      "expected_assessment": "asymmetric_drive_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.238
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "asymmetric_drive_response",
+            "citations": [
+              "C",
+              "L",
+              "R"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 37502.173
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 66768.591
+        }
+      }
+    },
+    {
+      "id": "heldout-30",
+      "expected_assessment": "transport_gap",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 0.241
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "C",
+              "P",
+              "T"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.009
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 33566.148
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "missing_supporting_citations",
+          "latency_ms": 55653.828
+        }
+      }
+    },
+    {
+      "id": "heldout-31",
+      "expected_assessment": "insufficient_evidence",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "irrelevant_citations",
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.151
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "insufficient_evidence",
+            "citations": [
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.004
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 33556.326
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 55537.066
+        }
+      }
+    },
+    {
+      "id": "heldout-32",
+      "expected_assessment": "ambiguous_response",
+      "methods": {
+        "original_transport_rules": {
+          "candidate": {
+            "assessment": "transport_gap",
+            "citations": [
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 0.194
+        },
+        "cross_signal_rules": {
+          "candidate": {
+            "assessment": "ambiguous_response",
+            "citations": [
+              "C",
+              "L",
+              "R",
+              "P"
+            ]
+          },
+          "assessment_correct": true,
+          "strict_oracle_match": true,
+          "evidence_validated": true,
+          "errors": [],
+          "policy_rejection": null,
+          "latency_ms": 0.005
+        },
+        "small": {
+          "candidate": {
+            "assessment": "low_drive_response",
+            "citations": [
+              "L"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 32001.72
+        },
+        "large": {
+          "candidate": {
+            "assessment": "normal_motion",
+            "citations": [
+              "C",
+              "R",
+              "L",
+              "T"
+            ]
+          },
+          "assessment_correct": false,
+          "strict_oracle_match": false,
+          "evidence_validated": false,
+          "errors": [
+            "missing_required_citations",
+            "not_evidence_validated",
+            "wrong_assessment"
+          ],
+          "policy_rejection": "unsupported_assessment",
+          "latency_ms": 59044.755
+        }
+      }
+    }
+  ]
+}
