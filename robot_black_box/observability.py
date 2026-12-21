@@ -8,6 +8,7 @@ from time import perf_counter
 from fastapi import FastAPI, Request
 from fastapi.responses import Response
 from prometheus_client import CONTENT_TYPE_LATEST, CollectorRegistry, Counter, Histogram, generate_latest, multiprocess
+from starlette.middleware.base import RequestResponseEndpoint
 
 STANDARD_METHODS = {"GET", "POST", "HEAD", "PUT", "PATCH", "DELETE", "OPTIONS"}
 
@@ -29,11 +30,11 @@ def install_http_metrics(app: FastAPI) -> None:
         scrape_registry = registry
         if os.environ.get("PROMETHEUS_MULTIPROC_DIR"):
             scrape_registry = CollectorRegistry()
-            multiprocess.MultiProcessCollector(scrape_registry)
+            multiprocess.MultiProcessCollector(scrape_registry)  # type: ignore[no-untyped-call]
         return Response(generate_latest(scrape_registry), headers={"Content-Type": CONTENT_TYPE_LATEST})
 
     @app.middleware("http")
-    async def record_api_metrics(request: Request, call_next):
+    async def record_api_metrics(request: Request, call_next: RequestResponseEndpoint) -> Response:
         if not request.url.path.startswith("/api/"):
             return await call_next(request)
 
