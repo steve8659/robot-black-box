@@ -63,6 +63,24 @@ The p95 is a nearest-rank percentile over detected true losses. It runs from eac
 
 The first scoring pass ended the replay with 162 true losses still waiting for their 5-second timers. It reported 140/302 detections, 24 false alerts, and 5.717 s p95 over its 140 detections. On the same inputs, flushing known unresolved gaps at close declares all 162 pending losses. The flush also declares 24 gaps whose packets are scheduled beyond the receiver cutoff. The new p95 covers all 302 detections, so the change in p95 includes a change in which alerts the percentile counts. [Prior measured report](https://github.com/steve8659/robot-black-box/blob/e9cca25ae9cd24226402ec1dff025c34ec72d9a5/projects/telemetry_validation/grace-window-results.json)
 
+| 5-second policy true losses | Count | Minimum delay | p50 delay | p95 delay | Maximum delay |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Five-second timer expired | 140 | 5.109 s | 5.332 s | 5.717 s | 5.817 s |
+| Pending timer flushed at stream close | 162 | 2.200 s | 2.500 s | 2.900 s | 3.000 s |
+
+Each delay is the alert timestamp minus the simulator capture timestamp. On the same 84 replays, group detected losses using `Detection.flushed_at_close` and take nearest-rank percentiles within each group. The stream-close group was captured late in the replay. Its timers were still open when the common 14-second receiver cutoff forced a decision. [Detector and replay code](grace_window.py)
+
+### Where the 5-second false alerts came from
+
+| Scenario | Timer expired, packet arrived by close | Gap flushed, packet scheduled beyond close | Total |
+| --- | ---: | ---: | ---: |
+| Very late | 12 | 12 | 24 |
+| Mixed | 12 | 12 | 24 |
+| Other five scenarios | 0 | 0 | 0 |
+| Total | 24 | 24 | 48 |
+
+The timer group arrived 0.156–0.999 s after its loss alerts, within observation. The flush group was scheduled 0.260–0.283 s beyond the cutoff. Both groups were injected delays, which makes their loss declarations false alerts under simulator ground truth. [Per-scenario counts](grace-window-results.json)
+
 ### Where the 1-second false alerts came from
 
 | Scenario | Received after the alert and by close | Scheduled to arrive after close | Total |

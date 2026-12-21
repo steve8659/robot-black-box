@@ -15,6 +15,10 @@ The Q&A router can use deterministic rules or a local model to choose a supporte
 - Indirect wording can still be missed. In `qa-31`, the rules and the model-assisted path abstained on an answerable question about missing pose observations. [Per-question report](qa_expanded/results-qwen25-7b.json)
 - A gap requires observed sequence boundaries. Leading and trailing missing packets can be invisible, and a movement answer reports net displacement between observed poses. Continuous movement requires additional evidence. [Evidence contract](OPERATOR_QA.md#evidence-contract)
 
+## Fresh held-out benchmark
+
+On 30 new questions across five simulated recordings, the model-assisted path scored **25/30** and the rules-only path scored **12/30**. Both correctly declined all six questions that could not be answered. The model returned 23 of 25 requests. Client p95 across all 25 attempted requests was 120.108 seconds, including two timeouts. [Fresh benchmark and raw traces](qa_fresh/README.md)
+
 ## Original held-out benchmark
 
 Portfolio evaluation authors wrote and froze 36 questions before running the router. Six questions came from a development recording and 30 came from five different held-out recordings. The recordings share one MuJoCo rover asset and use seeded variants with scripted motion and injected packet faults. Scores check the requested operation, channel, time window, every claimed value, and the required citations or abstention. [Preregistered protocol](qa_expanded/protocol.json) · [Question and oracle source](qa_expanded_cases.py)
