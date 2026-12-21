@@ -1,6 +1,6 @@
 # Simulation Job Queue
 
-A MuJoCo job can be retried after its worker dies. The database accepts at most one completed result for a job, and a transactional outbox keeps that result available for telemetry delivery across worker restarts.
+If a worker stops during a robot simulation, another worker can take over. The database accepts one result at most and saves it for delivery, even if a worker restarts.
 
 **Portfolio area** · Backend engineering, reliability, and simulation infrastructure
 
