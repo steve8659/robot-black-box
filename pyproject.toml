@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-simulation = ["mujoco==3.3.7"]
+simulation = ["mujoco==4.2.0"]
 ros = ["rosbags>=0.11,<0.12", "numpy>=1.26,<3"]
 test = ["pytest>=8,<10", "httpx>=0.27,<1"]
 
