@@ -1,0 +1,87 @@
+name: Dependency and image security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "24 6 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-dependencies:
+    name: Audit Python dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            projects/localization_lab/requirements.txt
+      - name: Install the auditor
+        run: python -m pip install "pip-audit==2.10.1"
+      - name: Audit the resolved project dependency tree
+        run: |
+          python -m venv "$RUNNER_TEMP/rbb-dependencies"
+          dependency_python="$RUNNER_TEMP/rbb-dependencies/bin/python"
+          "$dependency_python" -m pip install ".[simulation,ros,test]" -r projects/localization_lab/requirements.txt
+          "$dependency_python" -m pip freeze --exclude robot-black-box > "$RUNNER_TEMP/rbb-audit.txt"
+          test -s "$RUNNER_TEMP/rbb-audit.txt"
+          python -m pip_audit --disable-pip --no-deps --strict --aliases -r "$RUNNER_TEMP/rbb-audit.txt"
+
+  image:
+    name: Scan ${{ matrix.target }} image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [app, worker]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image and collect all high and critical findings
+        env:
+          IMAGE_TARGET: ${{ matrix.target }}
+          # Trivy 0.77.0 from Aqua Security's public GHCR package.
+          TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+        run: |
+          scan_dir="$RUNNER_TEMP/rbb-scan"
+          mkdir -p "$scan_dir"
+          docker build --pull --target "$IMAGE_TARGET" --tag "robot-black-box:$IMAGE_TARGET" .
+          docker image save --output "$scan_dir/image.tar" "robot-black-box:$IMAGE_TARGET"
+          # Trivy execution errors still fail this step. The separate gate
+          # evaluates findings after the full report has been preserved.
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --cap-drop ALL --security-opt no-new-privileges \
+            --mount "type=bind,source=$scan_dir,target=/scan,readonly" \
+            "$TRIVY_IMAGE" image --cache-dir /tmp/rbb-trivy-cache \
+            --input /scan/image.tar --scanners vuln --severity HIGH,CRITICAL \
+            --exit-code 0 --format json --no-progress > "$scan_dir/trivy.json"
+          jq -e '.SchemaVersion == 2 and (.Results | type == "array" and length > 0)' "$scan_dir/trivy.json" > /dev/null
+      - name: Preserve the full high and critical report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy-${{ matrix.target }}
+          path: ${{ runner.temp }}/rbb-scan/trivy.json
+          if-no-files-found: error
+      - name: Fail for high and critical findings with published fixes
+        run: |
+          report="$RUNNER_TEMP/rbb-scan/trivy.json"
+          jq -r '
+            [.Results[] | .Vulnerabilities[]?] as $findings |
+            [$findings[] | select((.FixedVersion // "") != "")] as $fixable |
+            "### Trivy image report\n- \($findings | length) high or critical findings\n- \($fixable | length) have published fixes and fail this check\n- \(($findings | length) - ($fixable | length)) have no published fix and remain in the report artifact"
+          ' "$report" >> "$GITHUB_STEP_SUMMARY"
+          jq -e '[.Results[] | .Vulnerabilities[]? | select((.FixedVersion // "") != "")] | length == 0' "$report"
