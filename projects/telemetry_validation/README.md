@@ -1,8 +1,8 @@
 # Telemetry Fault Benchmark
 
-**Portfolio topic** Robotics simulation validation and observability
+The benchmark injects missing, late, and repeated readings into simulated rover recordings. It tests whether a detector can tell those faults apart.
 
-A brief break in a sensor's sequence can mean packet loss or an unusually late reading. This benchmark uses Robot Black Box's MuJoCo rover to measure how often those two explanations get confused. It also checks whether duplicate deliveries show up as a separate fault.
+**Portfolio topic** Robotics simulation validation and observability
 
 ## Skills demonstrated
 
