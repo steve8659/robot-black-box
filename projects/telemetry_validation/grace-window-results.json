@@ -36,8 +36,15 @@
         "p50": 1410.997127,
         "p95": 1731.74763
       },
-      "grace_ms": 1000,
-      "loss_timers_open_at_close": 0
+      "close_flush": {
+        "false_alerts": 0,
+        "true_losses": 0
+      },
+      "false_loss_alerts": {
+        "arrival_scheduled_after_close": 24,
+        "received_after_alert_by_close": 48
+      },
+      "grace_ms": 1000
     },
     "grace_200_ms": {
       "by_fault": {
@@ -74,8 +81,15 @@
         "p50": 610.997127,
         "p95": 931.74763
       },
-      "grace_ms": 200,
-      "loss_timers_open_at_close": 0
+      "close_flush": {
+        "false_alerts": 0,
+        "true_losses": 0
+      },
+      "false_loss_alerts": {
+        "arrival_scheduled_after_close": 24,
+        "received_after_alert_by_close": 97
+      },
+      "grace_ms": 200
     },
     "grace_5000_ms": {
       "by_fault": {
@@ -101,19 +115,26 @@
           "true_positives": 232
         },
         "sequence_dropout": {
-          "false_negatives": 162,
-          "false_positives": 24,
-          "precision": 0.8536585365853658,
-          "recall": 0.46357615894039733,
-          "true_positives": 140
+          "false_negatives": 0,
+          "false_positives": 48,
+          "precision": 0.8628571428571429,
+          "recall": 1.0,
+          "true_positives": 302
         }
       },
       "capture_to_alert_ms": {
-        "p50": 5331.547467,
-        "p95": 5717.296915
+        "p50": 2900.0,
+        "p95": 5624.049523
       },
-      "grace_ms": 5000,
-      "loss_timers_open_at_close": 162
+      "close_flush": {
+        "false_alerts": 24,
+        "true_losses": 162
+      },
+      "false_loss_alerts": {
+        "arrival_scheduled_after_close": 24,
+        "received_after_alert_by_close": 24
+      },
+      "grace_ms": 5000
     },
     "grace_50_ms": {
       "by_fault": {
@@ -150,8 +171,15 @@
         "p50": 460.997127,
         "p95": 781.74763
       },
-      "grace_ms": 50,
-      "loss_timers_open_at_close": 0
+      "close_flush": {
+        "false_alerts": 0,
+        "true_losses": 0
+      },
+      "false_loss_alerts": {
+        "arrival_scheduled_after_close": 24,
+        "received_after_alert_by_close": 167
+      },
+      "grace_ms": 50
     },
     "immediate_gap": {
       "by_fault": {
@@ -188,8 +216,15 @@
         "p50": 410.997127,
         "p95": 731.74763
       },
-      "grace_ms": 0,
-      "loss_timers_open_at_close": 0
+      "close_flush": {
+        "false_alerts": 0,
+        "true_losses": 0
+      },
+      "false_loss_alerts": {
+        "arrival_scheduled_after_close": 24,
+        "received_after_alert_by_close": 188
+      },
+      "grace_ms": 0
     },
     "replay_close": {
       "by_fault": {
@@ -226,8 +261,15 @@
         "p50": 2900.0,
         "p95": 13000.0
       },
-      "grace_ms": null,
-      "loss_timers_open_at_close": 0
+      "close_flush": {
+        "false_alerts": 0,
+        "true_losses": 0
+      },
+      "false_loss_alerts": {
+        "arrival_scheduled_after_close": 24,
+        "received_after_alert_by_close": 0
+      },
+      "grace_ms": null
     }
   },
   "expected_fault_counts": {
@@ -277,7 +319,14 @@
             "p50": 1411.136887,
             "p95": 1810.018695
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_200_ms": {
           "by_fault": {
@@ -314,7 +363,14 @@
             "p50": 611.136887,
             "p95": 1010.018695
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_5000_ms": {
           "by_fault": {
@@ -340,18 +396,25 @@
               "true_positives": 0
             },
             "sequence_dropout": {
-              "false_negatives": 82,
+              "false_negatives": 0,
               "false_positives": 0,
               "precision": 1.0,
-              "recall": 0.47096774193548385,
-              "true_positives": 73
+              "recall": 1.0,
+              "true_positives": 155
             }
           },
           "capture_to_alert_ms": {
-            "p50": 5408.971424,
-            "p95": 5731.74763
+            "p50": 2900.0,
+            "p95": 5708.971424
           },
-          "loss_timers_open_at_close": 82
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 82
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_50_ms": {
           "by_fault": {
@@ -388,7 +451,14 @@
             "p50": 461.136887,
             "p95": 860.018695
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "immediate_gap": {
           "by_fault": {
@@ -425,7 +495,14 @@
             "p50": 411.136887,
             "p95": 810.018695
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "replay_close": {
           "by_fault": {
@@ -462,7 +539,14 @@
             "p50": 2900.0,
             "p95": 13200.0
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         }
       },
       "packets_arriving_after_close": 0
@@ -504,7 +588,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_200_ms": {
           "by_fault": {
@@ -541,7 +632,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_5000_ms": {
           "by_fault": {
@@ -578,7 +676,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_50_ms": {
           "by_fault": {
@@ -615,7 +720,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "immediate_gap": {
           "by_fault": {
@@ -652,7 +764,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "replay_close": {
           "by_fault": {
@@ -689,7 +808,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         }
       },
       "packets_arriving_after_close": 0
@@ -731,7 +857,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_200_ms": {
           "by_fault": {
@@ -768,7 +901,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_5000_ms": {
           "by_fault": {
@@ -805,7 +945,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_50_ms": {
           "by_fault": {
@@ -842,7 +989,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "immediate_gap": {
           "by_fault": {
@@ -879,7 +1033,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "replay_close": {
           "by_fault": {
@@ -916,7 +1077,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         }
       },
       "packets_arriving_after_close": 0
@@ -958,7 +1126,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_200_ms": {
           "by_fault": {
@@ -995,7 +1170,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_5000_ms": {
           "by_fault": {
@@ -1032,7 +1214,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_50_ms": {
           "by_fault": {
@@ -1069,7 +1258,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "immediate_gap": {
           "by_fault": {
@@ -1106,7 +1302,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "replay_close": {
           "by_fault": {
@@ -1143,7 +1346,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         }
       },
       "packets_arriving_after_close": 0
@@ -1185,7 +1395,14 @@
             "p50": 1409.632053,
             "p95": 1731.644954
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 24
+          }
         },
         "grace_200_ms": {
           "by_fault": {
@@ -1222,7 +1439,14 @@
             "p50": 609.632053,
             "p95": 931.644954
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 46
+          }
         },
         "grace_5000_ms": {
           "by_fault": {
@@ -1248,18 +1472,25 @@
               "true_positives": 100
             },
             "sequence_dropout": {
-              "false_negatives": 80,
-              "false_positives": 12,
-              "precision": 0.8481012658227848,
-              "recall": 0.4557823129251701,
-              "true_positives": 67
+              "false_negatives": 0,
+              "false_positives": 24,
+              "precision": 0.8596491228070176,
+              "recall": 1.0,
+              "true_positives": 147
             }
           },
           "capture_to_alert_ms": {
-            "p50": 5330.483696,
-            "p95": 5631.666219
+            "p50": 2800.0,
+            "p95": 5621.646091
           },
-          "loss_timers_open_at_close": 80
+          "close_flush": {
+            "false_alerts": 12,
+            "true_losses": 80
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 12
+          }
         },
         "grace_50_ms": {
           "by_fault": {
@@ -1296,7 +1527,14 @@
             "p50": 459.632053,
             "p95": 781.644954
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 80
+          }
         },
         "immediate_gap": {
           "by_fault": {
@@ -1333,7 +1571,14 @@
             "p50": 409.632053,
             "p95": 731.644954
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 93
+          }
         },
         "replay_close": {
           "by_fault": {
@@ -1370,7 +1615,14 @@
             "p50": 2800.0,
             "p95": 13000.0
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 0
+          }
         }
       },
       "packets_arriving_after_close": 12
@@ -1412,7 +1664,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_200_ms": {
           "by_fault": {
@@ -1449,7 +1708,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 15
+          }
         },
         "grace_5000_ms": {
           "by_fault": {
@@ -1486,7 +1752,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         },
         "grace_50_ms": {
           "by_fault": {
@@ -1523,7 +1796,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 51
+          }
         },
         "immediate_gap": {
           "by_fault": {
@@ -1560,7 +1840,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 59
+          }
         },
         "replay_close": {
           "by_fault": {
@@ -1597,7 +1884,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 0,
+            "received_after_alert_by_close": 0
+          }
         }
       },
       "packets_arriving_after_close": 0
@@ -1639,7 +1933,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 24
+          }
         },
         "grace_200_ms": {
           "by_fault": {
@@ -1676,7 +1977,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 36
+          }
         },
         "grace_5000_ms": {
           "by_fault": {
@@ -1703,7 +2011,7 @@
             },
             "sequence_dropout": {
               "false_negatives": 0,
-              "false_positives": 12,
+              "false_positives": 24,
               "precision": 0.0,
               "recall": null,
               "true_positives": 0
@@ -1713,7 +2021,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 12,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 12
+          }
         },
         "grace_50_ms": {
           "by_fault": {
@@ -1750,7 +2065,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 36
+          }
         },
         "immediate_gap": {
           "by_fault": {
@@ -1787,7 +2109,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 36
+          }
         },
         "replay_close": {
           "by_fault": {
@@ -1824,7 +2153,14 @@
             "p50": null,
             "p95": null
           },
-          "loss_timers_open_at_close": 0
+          "close_flush": {
+            "false_alerts": 0,
+            "true_losses": 0
+          },
+          "false_loss_alerts": {
+            "arrival_scheduled_after_close": 12,
+            "received_after_alert_by_close": 0
+          }
         }
       },
       "packets_arriving_after_close": 12

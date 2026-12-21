@@ -34,6 +34,7 @@ class Replay:
     packets: tuple[ReplayPacket, ...]
     close_ns: int
     capture_ns: dict[PacketKey, int]
+    first_arrival_ns: dict[PacketKey, int]
     expected: set[Fault]
     after_close: int
 
@@ -41,7 +42,7 @@ class Replay:
 @dataclass(frozen=True, slots=True)
 class Detection:
     alerts: dict[Fault, int]
-    pending_at_close: set[Fault]
+    flushed_at_close: set[Fault]
 
 
 def stress_replay(recording: dict, scenario: str, seed: int) -> Replay:
@@ -106,6 +107,7 @@ def stress_replay(recording: dict, scenario: str, seed: int) -> Replay:
         for key in keys
     }
     packets = []
+    first_arrivals = {}
     for (channel, sequence), sample in samples.items():
         key = channel, sequence
         if key in dropped:
@@ -114,6 +116,7 @@ def stress_replay(recording: dict, scenario: str, seed: int) -> Replay:
         offset_ms, drift_ms = skew.get(channel, (0, 0))
         source_ns = capture_ns + offset_ms * MS + drift_ms * MS * capture_ns // duration_ns
         arrival = sample["arrival_time_ns"] + rng.randint(0, 25 * MS) + extra_ms.get(key, 0) * MS
+        first_arrivals[key] = arrival
         if arrival - capture_ns > DELIVERY_BUDGET_NS:
             expected.add(Fault(LATE, *key))
         payload = tuple(sorted(sample["values"].items()))
@@ -128,7 +131,7 @@ def stress_replay(recording: dict, scenario: str, seed: int) -> Replay:
         (packet for packet in packets if packet.arrival_time_ns <= close_ns),
         key=lambda packet: (packet.arrival_time_ns, packet.channel, packet.sequence),
     ))
-    return Replay(observed, close_ns, captures, expected, len(packets) - len(observed))
+    return Replay(observed, close_ns, captures, first_arrivals, expected, len(packets) - len(observed))
 
 
 def timed_alerts(packets: tuple[ReplayPacket, ...], close_ns: int, grace_ms: int | None) -> Detection:
@@ -136,6 +139,7 @@ def timed_alerts(packets: tuple[ReplayPacket, ...], close_ns: int, grace_ms: int
 
     Zero grace gives an immediate baseline. None waits for receiver close before
     publishing all alerts. A receipt at exactly the deadline cancels its timer.
+    Receipts at the close boundary are processed before any remaining gaps flush.
     """
     if grace_ms is not None and grace_ms < 0:
         raise ValueError("grace must be nonnegative")
@@ -177,20 +181,33 @@ def timed_alerts(packets: tuple[ReplayPacket, ...], close_ns: int, grace_ms: int
         high_water[channel] = max(previous, sequence)
 
     expire_before(close_ns + 1)
-    return Detection(alerts, {Fault(DROPOUT, *key) for key in pending})
+    flushed = {Fault(DROPOUT, *key) for key in pending}
+    alerts.update(dict.fromkeys(flushed, close_ns))
+    return Detection(alerts, flushed)
 
 
 @dataclass(slots=True)
 class Scores:
     by_fault: dict[str, Counts] = field(default_factory=lambda: {kind: Counts() for kind in FAULT_KINDS})
     loss_delays_ns: list[int] = field(default_factory=list)
-    loss_timers_open: int = 0
+    flushed_true_losses: int = 0
+    flushed_false_alerts: int = 0
+    false_loss_received_by_close: int = 0
+    false_loss_received_after_close: int = 0
 
     def update(self, replay: Replay, detection: Detection) -> None:
         actual = detection.alerts.keys()
         for kind, counts in self.by_fault.items():
             counts.update({alert for alert in actual if alert.kind == kind}, {fault for fault in replay.expected if fault.kind == kind})
-        self.loss_timers_open += len(detection.pending_at_close & replay.expected)
+        self.flushed_true_losses += len(detection.flushed_at_close & replay.expected)
+        self.flushed_false_alerts += len(detection.flushed_at_close - replay.expected)
+        for fault in actual - replay.expected:
+            if fault.kind == DROPOUT:
+                arrival = replay.first_arrival_ns[(fault.channel, fault.sequence)]
+                if arrival <= replay.close_ns:
+                    self.false_loss_received_by_close += 1
+                else:
+                    self.false_loss_received_after_close += 1
         for fault in replay.expected & actual:
             if fault.kind == DROPOUT:
                 self.loss_delays_ns.append(detection.alerts[fault] - replay.capture_ns[(fault.channel, fault.sequence)])
@@ -204,7 +221,11 @@ class Scores:
         return {
             "by_fault": {kind: counts.as_dict() for kind, counts in self.by_fault.items()},
             "capture_to_alert_ms": percentile_ms,
-            "loss_timers_open_at_close": self.loss_timers_open,
+            "close_flush": {"true_losses": self.flushed_true_losses, "false_alerts": self.flushed_false_alerts},
+            "false_loss_alerts": {
+                "received_after_alert_by_close": self.false_loss_received_by_close,
+                "arrival_scheduled_after_close": self.false_loss_received_after_close,
+            },
         }
 
 
