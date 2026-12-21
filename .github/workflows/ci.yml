@@ -10,6 +10,8 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
+    env:
+      COMPOSE_FILE: compose.yml:compose.platform.yml
     services:
       postgres:
         image: postgres:17
@@ -65,13 +67,29 @@ jobs:
             bash scripts/verify_ros_playback.sh bags/run-002'
       - name: Start and smoke-test the Compose stack
         run: |
-          docker compose up --build --wait
+          docker compose up --build --wait --scale worker=2
+          test "$(docker compose ps --status running -q worker | wc -l)" -eq 2
           curl --fail --silent http://127.0.0.1:8000/api/health
           curl --fail --silent http://127.0.0.1:8000/api/runs/run-002
           curl --fail --silent http://127.0.0.1:8000/ > /dev/null
           curl --fail --silent http://127.0.0.1:8000/vision.js > /dev/null
       - name: Verify concurrent writes against the running API
-        run: python -m projects.ingestion_load_lab.load_lab
+        run: |
+          python -m projects.ingestion_load_lab.load_lab
+          python -m projects.ingestion_load_lab.benchmark --writes 20 --trials 1 --concurrency 2 --samples 20 --warmup 2
+      - name: Verify a worker publishes telemetry and exposes metrics
+        run: |
+          docker compose exec -T worker python -m projects.simulation_queue.postgres_queue submit ci-queue-dropout --seed 42 --drop-imu
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/api/runs/ci-queue-dropout -o /tmp/ci-queue-run.json; then
+              break
+            fi
+            sleep 1
+          done
+          python -c 'import json; run = json.load(open("/tmp/ci-queue-run.json")); assert run["sample_count"] == 585'
+          docker compose exec -T worker python -c 'from urllib.request import urlopen; metrics = urlopen("http://queue_metrics:9108/metrics", timeout=5).read(); assert b"robot_black_box_queue_jobs" in metrics'
+          curl --fail --silent http://127.0.0.1:8000/internal/metrics -o /tmp/ci-api-metrics.txt
+          grep -q '^robot_black_box_http_requests_total' /tmp/ci-api-metrics.txt
       - name: Print Compose logs on failure
         if: failure()
         run: docker compose logs --no-color
