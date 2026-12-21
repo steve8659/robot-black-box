@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: robot_black_box
       POSTGRES_USER: black_box
-      POSTGRES_PASSWORD: black_box_local
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-black_box_local}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U black_box -d robot_black_box"]
       interval: 2s
@@ -16,7 +16,7 @@ services:
   app:
     build: .
     environment:
-      DATABASE_URL: postgresql://black_box:black_box_local@db:5432/robot_black_box
+      DATABASE_URL: postgresql://black_box:${POSTGRES_PASSWORD:-black_box_local}@db:5432/robot_black_box
       ENABLE_INGEST: "${ENABLE_INGEST:-true}"
     depends_on:
       db:

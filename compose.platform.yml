@@ -1,0 +1,57 @@
+services:
+  app:
+    environment:
+      ENABLE_METRICS: "true"
+
+  queue_init:
+    image: robot-black-box-worker:local
+    build:
+      context: .
+      target: worker
+    environment: &postgres_environment
+      DATABASE_URL: postgresql://black_box:${POSTGRES_PASSWORD:-black_box_local}@db:5432/robot_black_box
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "-m", "projects.simulation_queue.postgres_queue", "init"]
+
+  worker:
+    image: robot-black-box-worker:local
+    pull_policy: never
+    environment:
+      <<: *postgres_environment
+      QUEUE_INGEST_URL: http://app:8000
+    depends_on:
+      queue_init:
+        condition: service_completed_successfully
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  queue_metrics:
+    image: robot-black-box-worker:local
+    pull_policy: never
+    environment: *postgres_environment
+    command: ["python", "-m", "projects.simulation_queue.queue_metrics"]
+    depends_on:
+      queue_init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=3d
+      - --storage.tsdb.retention.size=128MB
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - monitoring:/prometheus
+    restart: unless-stopped
+
+volumes:
+  monitoring:

@@ -10,6 +10,11 @@ RUN apt-get update \
 RUN pip install --no-cache-dir '.[simulation]'
 RUN python -m robot_black_box.simulator --output-dir /generated
 
+FROM simulator AS worker
+COPY projects/simulation_queue/ projects/simulation_queue/
+USER 10001:10001
+CMD ["python", "-m", "projects.simulation_queue.postgres_queue", "worker"]
+
 FROM source AS app
 RUN pip install --no-cache-dir .
 COPY web/ web/
