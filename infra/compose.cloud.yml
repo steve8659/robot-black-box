@@ -1,0 +1,38 @@
+services:
+  db:
+    restart: unless-stopped
+    ports: !reset []
+  app:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:8000:8000"
+  worker:
+    restart: unless-stopped
+    ports: !reset []
+  queue_metrics:
+    restart: unless-stopped
+    ports: !reset []
+  prometheus:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:9090:9090"
+  gateway:
+    image: caddy:2.10.2-alpine
+    profiles: [public]
+    restart: unless-stopped
+    environment:
+      ROBOT_PUBLIC_DOMAIN: "${ROBOT_PUBLIC_DOMAIN:-localhost}"
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
+      - gateway_certificates:/data
+      - gateway_config:/config
+
+volumes:
+  gateway_certificates:
+  gateway_config:

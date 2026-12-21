@@ -1,0 +1,13 @@
+{$ROBOT_PUBLIC_DOMAIN} {
+	log {
+		format json
+	}
+	route {
+		@write not method GET HEAD
+		respond @write 405
+
+		@explorer path_regexp explorer ^(/|/index[.]html|/styles[.]css|/explorer[.]js|/vision[.]js|/api/runs(/[A-Za-z0-9][A-Za-z0-9_-]{0,63}(/samples)?)?)$
+		reverse_proxy @explorer app:8000
+		respond 404
+	}
+}
