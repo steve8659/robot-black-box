@@ -1,8 +1,10 @@
 import hashlib
 import json
+from typing import cast
 
-from psycopg.rows import dict_row
+from psycopg import Connection
 from psycopg.errors import UndefinedTable
+from psycopg.rows import DictRow, dict_row
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
@@ -46,15 +48,15 @@ def content_hash(recording: Recording) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def _replayed_summary(row: dict, digest: str, run_id: str) -> tuple[RunSummary, bool]:
+def _replayed_summary(row: DictRow, digest: str, run_id: str) -> tuple[RunSummary, bool]:
     if row.pop("content_hash") != digest:
         raise RecordingConflictError(run_id)
     return RunSummary.model_validate(row), False
 
 
 class TelemetryStore:
-    def __init__(self, database_url: str, *, pool_size: int = 4):
-        self.pool = ConnectionPool(
+    def __init__(self, database_url: str, *, pool_size: int = 4) -> None:
+        self.pool: ConnectionPool[Connection[DictRow]] = ConnectionPool(
             database_url,
             min_size=1,
             max_size=pool_size,
@@ -77,7 +79,7 @@ class TelemetryStore:
         with self.pool.connection() as connection:
             connection.execute("SELECT 1").fetchone()
 
-    def get_incident_summary(self, run_id: str) -> dict | None:
+    def get_incident_summary(self, run_id: str) -> dict[str, object] | None:
         try:
             with self.pool.connection() as connection:
                 row = connection.execute(
@@ -87,7 +89,7 @@ class TelemetryStore:
         except UndefinedTable:
             # The metrics/explorer container can start before the optional queue initializes.
             return None
-        return row["result"] if row is not None else None
+        return cast(dict[str, object] | None, row["result"]) if row is not None else None
 
     def upload(self, recording: Recording) -> tuple[RunSummary, bool]:
         digest = content_hash(recording)
@@ -124,6 +126,8 @@ class TelemetryStore:
             if row is None:
                 # Another upload won the insert. READ COMMITTED sees that committed run.
                 existing = connection.execute(LOOKUP_RUN, (recording.run_id,)).fetchone()
+                if existing is None:
+                    raise RuntimeError("A conflicting recording disappeared before it could be replayed")
                 return _replayed_summary(existing, digest, recording.run_id)
 
             if recording.samples:

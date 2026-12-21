@@ -2,7 +2,7 @@ import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, cast
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -17,7 +17,7 @@ WindowBound = Annotated[int | None, Query(ge=0, le=MAX_SAFE_INTEGER)]
 
 
 def get_store(request: Request) -> TelemetryStore:
-    return request.app.state.store
+    return cast(TelemetryStore, request.app.state.store)
 
 
 Store = Annotated[TelemetryStore, Depends(get_store)]
@@ -121,7 +121,7 @@ def create_app(
 
     if os.environ.get("ENABLE_INCIDENT_SUMMARIES", "").lower() in {"1", "true"}:
         @app.get("/api/runs/{run_id}/summary")
-        def get_incident_summary(run_id: RunId, store: Store) -> dict:
+        def get_incident_summary(run_id: RunId, store: Store) -> dict[str, object]:
             summary = store.get_incident_summary(run_id)
             if summary is None:
                 raise HTTPException(status_code=404, detail="Incident summary is not available")
