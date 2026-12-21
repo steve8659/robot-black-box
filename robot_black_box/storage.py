@@ -2,6 +2,7 @@ import hashlib
 import json
 
 from psycopg.rows import dict_row
+from psycopg.errors import UndefinedTable
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
@@ -75,6 +76,18 @@ class TelemetryStore:
     def check_health(self) -> None:
         with self.pool.connection() as connection:
             connection.execute("SELECT 1").fetchone()
+
+    def get_incident_summary(self, run_id: str) -> dict | None:
+        try:
+            with self.pool.connection() as connection:
+                row = connection.execute(
+                    "SELECT result FROM rbb_incident_summary_jobs WHERE run_id = %s AND state = 'completed'",
+                    (run_id,),
+                ).fetchone()
+        except UndefinedTable:
+            # The metrics/explorer container can start before the optional queue initializes.
+            return None
+        return row["result"] if row is not None else None
 
     def upload(self, recording: Recording) -> tuple[RunSummary, bool]:
         digest = content_hash(recording)

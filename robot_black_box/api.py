@@ -116,6 +116,14 @@ def create_app(
             response.status_code = 201 if created else 200
             return summary
 
+    if os.environ.get("ENABLE_INCIDENT_SUMMARIES", "").lower() in {"1", "true"}:
+        @app.get("/api/runs/{run_id}/summary")
+        def get_incident_summary(run_id: RunId, store: Store) -> dict:
+            summary = store.get_incident_summary(run_id)
+            if summary is None:
+                raise HTTPException(status_code=404, detail="Incident summary is not available")
+            return summary
+
     web_root = Path(__file__).resolve().parent.parent / "web"
     if explorer_dir is not None:
         web_root = explorer_dir
