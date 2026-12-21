@@ -141,6 +141,8 @@ Use ROS 2 Jazzy with the [MCAP storage plugin](https://mcap.dev/guides/getting-s
 
 ## Run the tests
 
+GitHub Actions runs Ruff, strict type checks for the core telemetry modules, unit tests, PostgreSQL integration, and end-to-end checks as separate jobs. The [security policy](SECURITY.md) describes dependency audits, CodeQL, and container scanning.
+
 ```sh
 python -m pytest tests projects
 node --test tests/vision.test.mjs
