@@ -13,6 +13,60 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  launcher:
+    name: Launcher (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: runner.os == 'Windows'
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Verify launcher routes
+        working-directory: tools/launcher
+        run: go test ./...
+      - name: Build the Windows GUI launcher
+        if: runner.os == 'Windows'
+        working-directory: tools/launcher
+        run: go build -trimpath -ldflags "-s -w -H windowsgui" -o "../../Start Robot Black Box.exe" .
+      - name: Verify the Windows launcher and editor
+        if: runner.os == 'Windows'
+        run: python tools/launcher/smoke_launcher.py "Start Robot Black Box.exe" --studio
+      - name: Package the Windows launcher
+        if: runner.os == 'Windows'
+        run: python tools/launcher/package_windows.py "Start Robot Black Box.exe" dist/Robot_Black_Box_Windows.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: runner.os == 'Windows'
+        with:
+          path: dist/Robot_Black_Box_Windows.zip
+          if-no-files-found: error
+          archive: false
+      - name: Build the Linux launcher
+        if: runner.os == 'Linux'
+        working-directory: tools/launcher
+        run: go build -trimpath -o "$RUNNER_TEMP/robot-black-box-launcher" .
+      - name: Verify the Docker lab through the launcher
+        if: runner.os == 'Linux'
+        run: python tools/launcher/smoke_launcher.py "$RUNNER_TEMP/robot-black-box-launcher" --lab
+      - name: Print launcher Compose logs on failure
+        if: failure() && runner.os == 'Linux'
+        run: docker compose -p rbb-desktop -f compose.yml -f compose.platform.yml logs --no-color
+      - name: Remove the isolated test containers and volumes
+        if: always() && runner.os == 'Linux'
+        run: docker compose -p rbb-desktop -f compose.yml -f compose.platform.yml down --volumes
+
   lint:
     name: Lint
     runs-on: ubuntu-24.04

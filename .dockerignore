@@ -10,3 +10,6 @@ bags
 build
 dist
 tests
+**/node_modules
+projects/portfolio_demo/out
+Start Robot Black Box.exe
