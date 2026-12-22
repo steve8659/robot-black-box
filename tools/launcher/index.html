@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Robot Black Box Launcher</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Robot Black Box</h1>
+      <p>Replay a rover incident, run a fresh simulation, or open the video project.</p>
+    </header>
+
+    <section class="preview" aria-labelledby="preview-title">
+      <video controls preload="none" playsinline poster="/poster.jpg" src="/demo.mp4"
+             aria-label="30-second Robot Black Box demo with on-screen captions"></video>
+      <div>
+        <h2 id="preview-title">Rover incident replay</h2>
+        <p>See what the rover was doing when its IMU stopped sending readings. The video and saved replay work offline.</p>
+        <a class="button primary" href="/replay?run=run-002" target="_blank" rel="noopener">Open saved replay</a>
+      </div>
+    </section>
+
+    <div class="tools">
+      <section aria-labelledby="lab-title">
+        <h2 id="lab-title">Simulation lab</h2>
+        <p>Run the same IMU dropout through PostgreSQL and two MuJoCo workers, then inspect the cited replay.</p>
+        <div class="actions">
+          <button data-action="start-lab">Start lab</button>
+          <button data-action="run-incident" id="run-incident">Run IMU dropout</button>
+          <a class="button primary" id="live-replay" target="_blank" rel="noopener" hidden>Live replay</a>
+          <button data-action="stop-lab" class="text-button">Stop lab</button>
+        </div>
+        <a class="setup" href="https://docs.docker.com/desktop/setup/install/windows-install/" target="_blank" rel="noopener">One-time Docker Desktop setup</a>
+      </section>
+
+      <section aria-labelledby="editor-title">
+        <h2 id="editor-title">Video editor</h2>
+        <p>Open the Remotion project to preview the 30-second composition and render it again.</p>
+        <div class="actions">
+          <button data-action="start-studio">Start editor</button>
+          <a class="button primary" id="studio" href="http://127.0.0.1:3010/" target="_blank" rel="noopener" hidden>Open Studio</a>
+          <button data-action="stop-studio" id="stop-studio" class="text-button">Close editor</button>
+        </div>
+        <a class="setup" href="https://nodejs.org/en/download" target="_blank" rel="noopener">One-time Node.js LTS setup</a>
+      </section>
+    </div>
+
+    <footer>
+      <p id="status" role="status">Connecting to the launcher…</p>
+      <button data-action="quit" class="text-button">Quit launcher</button>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #111916;
+  color: #f3f5ee;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(960px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 28px; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.5rem); line-height: 1.08; letter-spacing: -.065em; margin-bottom: 12px; }
+h2 { font-size: 1.3rem; margin-bottom: 8px; }
+p { color: #bdc9be; }
+header p { margin-bottom: 28px; }
+
+.preview, .tools section, footer {
+  border: 1px solid #36473c;
+  background: #1a251e;
+  border-radius: 16px;
+}
+.preview { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; overflow: hidden; }
+.preview div { padding: 24px; }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b100d; }
+.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.tools section { padding: 20px 24px; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 16px; margin-top: 16px; }
+footer p { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { color: #ffd0bb; }
+
+button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid #71816e;
+  border-radius: 8px;
+  background: #273a2e;
+  color: #f3f5ee;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+[hidden] { display: none !important; }
+button:hover, .button:hover { background: #35503d; }
+button:focus-visible, a:focus-visible, video:focus-visible { outline: 2px solid #fdd590; outline-offset: 3px; }
+button:disabled { opacity: .48; cursor: default; }
+.primary { background: #efc47a; border-color: #efc47a; color: #1b241c; }
+.primary:hover { background: #fbda9f; }
+.text-button { background: transparent; border-color: transparent; }
+.setup { color: #bce0c0; font-size: .91rem; }
+
+@media (max-width: 680px) {
+  main { width: calc(100% - 24px); padding-top: 24px; }
+  .preview, .tools { grid-template-columns: 1fr; }
+  footer { flex-wrap: wrap; }
+}
