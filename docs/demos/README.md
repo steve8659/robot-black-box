@@ -1,6 +1,8 @@
 # Robot Black Box video demos
 
-Each captioned walkthrough takes about two minutes. Open or download the MP4 to see the experiment and the evidence it produces.
+[Watch the 30-second Robot Black Box demo](Robot_Black_Box_30_Second_Demo.mp4) to follow an IMU dropout from the rover replay to the cited readings. [Editable Remotion source](../../projects/portfolio_demo/)
+
+Each project walkthrough below takes about two minutes.
 
 | Project | What you can see | Video |
 | --- | --- | --- |

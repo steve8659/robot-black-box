@@ -5,6 +5,10 @@
 
 Robot Black Box records what a simulated rover was doing when something went wrong. Open the browser replay to compare the rover's movement with the sensor readings it actually received.
 
+[![Preview of the 30-second demo showing a simulated rover during an IMU dropout](docs/demos/Robot_Black_Box_30_Second_Poster.jpg)](docs/demos/Robot_Black_Box_30_Second_Demo.mp4)
+
+[Watch the 30-second demo](docs/demos/Robot_Black_Box_30_Second_Demo.mp4) · [Editable Remotion source](projects/portfolio_demo/)
+
 ## Portfolio projects
 
 1. [Simulation Job Queue](projects/simulation_queue/) · **Backend and platform engineering**. Workers renew active simulation leases and reconnect after PostgreSQL restarts. The database accepts a result only from the worker with the current reservation.
@@ -47,7 +51,7 @@ flowchart TB
 
 The Terraform deployment configuration targets an existing Ubuntu VM. Release verification submits a synthetic simulation and confirms the cited replay before marking the release current. The queue and verification were exercised locally. [Deployment guide](infra/README.md)
 
-## See the incident in 30 seconds
+## Try the interactive incident replay
 
 1. Download the [offline HTML demo](Robot_Black_Box_Demo.html) using GitHub's **Download raw file** button and open it in a browser. Select `run-002`.
 2. Select **Inspect IMU dropout**. At **4.000 s**, the timeline has no IMU reading and the overhead replay still shows the rover.
