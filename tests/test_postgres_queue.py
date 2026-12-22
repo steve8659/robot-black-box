@@ -1,7 +1,9 @@
 import os
+import sys
 from concurrent.futures import ThreadPoolExecutor
-from threading import Barrier
+from threading import Barrier, Event
 from time import monotonic, sleep
+from types import ModuleType
 from uuid import uuid4
 
 import psycopg
@@ -15,6 +17,7 @@ from projects.simulation_queue.postgres_queue import (
     LeaseLost,
     PostgresSimulationQueue,
     dispatch_one,
+    simulate_one,
 )
 from robot_black_box.api import create_app
 
@@ -209,3 +212,38 @@ def test_outbox_fences_an_expired_publisher_and_records_terminal_conflict(queue,
     assert queue.status("same-key")["delivery_state"] == "dead"
     assert queue.status("same-key")["delivery_error"] == "ingestion returned HTTP 409"
     assert queue.claim_delivery("publisher-c", 30) is None
+
+
+def test_renewal_cannot_resurrect_an_expired_generation(queue, dsn):
+    queue.submit("expired", 42)
+    lease = queue.claim("first", 10)
+    assert lease is not None
+    expire_job(dsn)
+    with pytest.raises(LeaseLost):
+        queue.renew(lease, 10)
+    next_lease = queue.claim("second", 10)
+    assert next_lease is not None and next_lease.generation == lease.generation + 1
+
+
+def test_running_worker_renews_job_past_original_deadline(queue, monkeypatch):
+    queue.submit("slow", 42)
+    started, finish = Event(), Event()
+
+    def slow_simulate(job_id, *, seed, drop_imu):
+        started.set()
+        assert finish.wait(5)
+        return recording(job_id, seed)
+
+    simulator = ModuleType("robot_black_box.simulator")
+    simulator.simulate = slow_simulate
+    monkeypatch.setitem(sys.modules, simulator.__name__, simulator)
+    with ThreadPoolExecutor(max_workers=1) as workers:
+        result = workers.submit(simulate_one, queue, "first", 0.6)
+        try:
+            assert started.wait(5)
+            sleep(0.9)
+            assert queue.claim("second", 5, job_id="slow") is None
+        finally:
+            finish.set()
+        assert result.result(timeout=5)
+    assert queue.status("slow")["state"] == "completed"

@@ -2,7 +2,7 @@
 
 This load lab tests how a FastAPI and PostgreSQL ingestion service handles concurrent robot telemetry uploads, identical retries, and conflicting writes.
 
-The PostgreSQL `COPY` ingestion rewrite lowered median HTTP p95 from **14.23 s to 6.64 s** at 200 concurrent clients in ten trials per version. Across 6,000 requests per version, timeouts fell from **455 to 0**, and responses matching the expected status and body rose from **18.04 to 36.27 per second** at the median. All **960** sampled storage replays matched their fixtures. [Complete ten-trial results](copy-ten-trial-results.json)
+The PostgreSQL `COPY` ingestion rewrite lowered median HTTP p95 from **13.84 s to 5.45 s** at 200 concurrent clients in ten paired trials per version. The first version alternated between pairs. Across 6,000 requests per version, timeouts fell from **149 to 0**, and median contract-valid responses rose from **21.30 to 45.36 per second**. All **960** sampled storage replays matched their fixtures. [Paired results](copy-paired-10-trials.json)
 
 ![Matched local load trials compare latency and throughput for three API worker and pool configurations, followed by storage audit totals.](../../docs/demos/02_Telemetry_Ingestion_Load.gif)
 
@@ -76,17 +76,17 @@ docker compose -p rbb-load-lab down -v
 
 The original storage path sent one SQL insert per sample via `executemany`. A separate baseline profile of 75 direct 600-sample writes spent 2.48 of 3.09 seconds in that call. The revised path streams new samples through PostgreSQL `COPY` inside the same transaction as the run record. Existing run IDs can return or reject an equivalent or conflicting payload after a read. A guarded insert still resolves races on IDs that are new to multiple clients.
 
-The ten-trial comparison uses the published pre-rewrite checkout `09c1ac8` and the revised checkout `63cd951`. Both ran one Uvicorn worker with a four-connection pool against a new database on the same PostgreSQL 16.2 server. The baseline completed first. Each trial used 100 warm-up requests and 600 timed requests carrying 600 telemetry samples each. The comparison measures both bulk insertion and the revised retry path.
+The paired comparison uses the pre-rewrite checkout `09c1ac8` and the revised checkout `a1dff0b`. Both ran one Uvicorn worker with a four-connection pool against separate databases on the same PostgreSQL 16.2 server. A pair uses the same fixture and request order, with before-then-after in odd pairs and after-then-before in even pairs. Each trial used 100 warm-up requests and 600 timed requests carrying 600 telemetry samples each. The comparison measures both bulk insertion and the revised retry path.
 
 | 200-client metric | Before | After |
 | --- | ---: | ---: |
-| Median trial HTTP p95 | 14.23 s | 6.64 s |
-| Median trial attempted requests/s | 19.23 | 36.27 |
-| Median trial contract-valid responses/s | 18.04 | 36.27 |
-| Socket timeouts | 455 / 6,000 | 0 / 6,000 |
+| Median trial HTTP p95 | 13.84 s | 5.45 s |
+| Median trial attempted requests/s | 22.02 | 45.36 |
+| Median trial contract-valid responses/s | 21.30 | 45.36 |
+| Socket timeouts | 149 / 6,000 | 0 / 6,000 |
 | Exact replay spot checks | 480 / 480 | 480 / 480 |
 
-Timed-out requests remain in the latency and attempted-throughput figures. The 6.64-second p95 describes this saturated single-worker workload. [Environment and every trial](copy-ten-trial-results.json)
+Timed-out requests remain in the latency and attempted-throughput figures. The baseline also returned 13 unexpected HTTP 503 responses. The 5.45-second p95 describes this saturated single-worker workload. [Environment and every paired trial](copy-paired-10-trials.json) · [Earlier sequential comparison](copy-ten-trial-results.json)
 
 ### Earlier two-trial workload sweeps
 
@@ -136,14 +136,13 @@ Use the same host, dependency versions, server worker count, and PostgreSQL sett
 
 ```sh
 git worktree add --detach ../rbb-baseline 09c1ac8
-docker compose -f ../rbb-baseline/compose.yml -p rbb-before up --build --wait
-python -m projects.ingestion_load_lab.benchmark --label baseline --output baseline-short.json
-python -m projects.ingestion_load_lab.benchmark --label baseline --samples 600 --writes 600 --warmup 100 --output baseline-full.json
+APP_PORT=8001 docker compose -f ../rbb-baseline/compose.yml -p rbb-before up --build --wait
+APP_PORT=8002 docker compose -p rbb-after up --build --wait
+python -m projects.ingestion_load_lab.benchmark --port 8001 --label before \
+  --compare-port 8002 --compare-label after --concurrency 200 \
+  --samples 600 --writes 600 --warmup 100 --trials 10 --output paired.json
 docker compose -f ../rbb-baseline/compose.yml -p rbb-before down
-docker compose -p rbb-after up --build --wait
-python -m projects.ingestion_load_lab.benchmark --label optimized --output optimized-short.json
-python -m projects.ingestion_load_lab.benchmark --label optimized --samples 600 --writes 600 --warmup 100 --output optimized-full.json
 docker compose -p rbb-after down
 ```
 
-These Compose commands are a convenient reproduction path. The published measurements use one local Uvicorn process at a time and an isolated database for each sweep. For a balanced repeat, alternate which configuration runs first and use a new database for each sweep.
+The Compose commands use a dedicated database per version. The archived run used two local Uvicorn processes and two fresh databases within one PostgreSQL server. The harness targets one version at a time and records each pair as it completes.

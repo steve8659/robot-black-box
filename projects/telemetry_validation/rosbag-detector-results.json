@@ -1,0 +1,503 @@
+{
+  "clock": {
+    "source": "ROS1 header.stamp",
+    "receipt": "rosbag record time"
+  },
+  "delivery_budget_ms": 50.0,
+  "recordings": [
+    {
+      "file": "odom-run047.bag",
+      "source_sha256": "95d68990cc57b613e61f7cf5caa6373b2b3e5966fcd4cff533317c222f13a5e9",
+      "observed_seconds": 91.81778,
+      "topics": {
+        "/ekf_quat/ekf_odom": {
+          "received": 18303,
+          "receipt_before_source_stamp": 0
+        },
+        "/fusion_odometry/lazy_point_odom": {
+          "received": 18303,
+          "receipt_before_source_stamp": 0
+        },
+        "/mavros/imu/data": {
+          "received": 18311,
+          "receipt_before_source_stamp": 0
+        },
+        "/mavros/imu/data_raw": {
+          "received": 18331,
+          "receipt_before_source_stamp": 0
+        }
+      },
+      "detectors": {
+        "immediate_gap": {
+          "grace_ms": 0,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 18303,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "grace_50_ms": {
+          "grace_ms": 50,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 18303,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "grace_200_ms": {
+          "grace_ms": 200,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 18303,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "grace_1000_ms": {
+          "grace_ms": 1000,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 18303,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "grace_5000_ms": {
+          "grace_ms": 5000,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 18303,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "replay_close": {
+          "grace_ms": null,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 8,
+              "late_delivery": 18303,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "odom-run051.bag",
+      "source_sha256": "2da08a16735d2896ac6e07b57c4d4cba2f3a0c2fba8b8083370c4b687fef791f",
+      "observed_seconds": 117.26931,
+      "topics": {
+        "/ekf_quat/ekf_odom": {
+          "received": 23354,
+          "receipt_before_source_stamp": 0
+        },
+        "/fusion_odometry/lazy_point_odom": {
+          "received": 23353,
+          "receipt_before_source_stamp": 0
+        },
+        "/mavros/imu/data": {
+          "received": 23384,
+          "receipt_before_source_stamp": 0
+        },
+        "/mavros/imu/data_raw": {
+          "received": 23419,
+          "receipt_before_source_stamp": 0
+        }
+      },
+      "detectors": {
+        "immediate_gap": {
+          "grace_ms": 0,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 29,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 30,
+              "late_delivery": 23353,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "grace_50_ms": {
+          "grace_ms": 50,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 29,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 30,
+              "late_delivery": 23353,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "grace_200_ms": {
+          "grace_ms": 200,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 29,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 30,
+              "late_delivery": 23353,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "grace_1000_ms": {
+          "grace_ms": 1000,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 29,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 1
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 30,
+              "late_delivery": 23353,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 1
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "grace_5000_ms": {
+          "grace_ms": 5000,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 29,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 1
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 30,
+              "late_delivery": 23353,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 1
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        },
+        "replay_close": {
+          "grace_ms": null,
+          "by_topic": {
+            "/ekf_quat/ekf_odom": {
+              "sequence_dropout": 29,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/fusion_odometry/lazy_point_odom": {
+              "sequence_dropout": 30,
+              "late_delivery": 23353,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            },
+            "/mavros/imu/data_raw": {
+              "sequence_dropout": 0,
+              "late_delivery": 0,
+              "duplicate_packet": 0,
+              "conflicting_duplicate": 0,
+              "sequence_alerts_with_receipt_by_close": 0,
+              "sequence_alerts_flushed_at_close": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

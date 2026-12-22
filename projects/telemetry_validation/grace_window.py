@@ -16,7 +16,7 @@ CONFLICT = "conflicting_duplicate"
 FAULT_KINDS = (DROPOUT, LATE, DUPLICATE, CONFLICT)
 SCENARIOS = ("healthy", "reordering", "clock_skew", "burst_loss", "very_late", "changed_duplicates", "mixed")
 GRACE_MS = (50, 200, 1_000, 5_000)
-Payload = tuple[tuple[str, float], ...]
+Payload = tuple[tuple[str, float], ...] | bytes
 PacketKey = tuple[str, int]
 
 

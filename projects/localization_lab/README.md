@@ -25,6 +25,23 @@ python -m pytest -q projects/localization_lab
 
 The study uses 12 seeds per route and two paired gyro bias conditions. The gyro-bias calibration uses half a second of stationary IMU readings before the drive. The filter trusts fixes according to a fixed assumed measurement variance. The simulator varies actual fix noise by run. These results describe simulated sensor readouts and a constant gyro bias stress, with real hardware and in-motion bias changes still to be characterized.
 
+## Wheel slip during turns
+
+The traction study lowers the contact friction of the faster wheel during turns in MuJoCo. It changes the actual movement and sensor readings. Each traction setting uses the same three routes, 12 starting seeds per route, two gyro biases, sensor noise draws, and position-fix outage. At each setting, both estimators receive the same readings with no friction or slip input.
+
+| Outside-wheel friction during turns | Wheel-only position RMSE | Calibrated fusion position RMSE | Pairs with lower fusion error |
+| --- | ---: | ---: | ---: |
+| Nominal, 1.20 | 0.041 m | 0.057 m | 26 / 72 |
+| Reduced, 0.18 | 0.069 m | 0.044 m | 42 / 72 |
+| Low, 0.08 | 0.100 m | 0.048 m | 46 / 72 |
+| Very low, 0.03 | 0.464 m | 0.125 m | 60 / 72 |
+
+RMSE pools all samples during the position-fix outage. At friction 0.08 the right slalom favored fusion in all 24 pairs, while the left turn still had lower pooled error with wheels alone. Fusion still integrates wheel-derived distance, so errors remain when the wheels spin faster than the rover moves. The coefficients define simulator contact conditions. [All 288 paired scenarios](wheel-slip-results.json)
+
+```sh
+python -m projects.localization_lab.sensor_fusion --traction-study --output /tmp/wheel-slip-results.json
+```
+
 | 1°/s gyro bias | Position RMSE during outage | Heading RMSE during outage | Position RMSE after outage |
 | --- | ---: | ---: | ---: |
 | Wheel encoders only | 0.041 m | 2.33° | 0.062 m |

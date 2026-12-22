@@ -193,6 +193,8 @@ def main() -> int:
     started_at = datetime.now(UTC).isoformat(timespec="seconds")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--compare-port", type=int, help="alternate trials with a second loopback API")
+    parser.add_argument("--compare-label", help="label for the second API in paired trials")
     parser.add_argument("--concurrency", type=int, nargs="+", default=[10, 50, 200])
     parser.add_argument("--writes", type=int, default=2_000, help="measured requests per trial")
     parser.add_argument("--trials", type=int, default=2)
@@ -204,6 +206,13 @@ def main() -> int:
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
+    if args.compare_port is None and args.compare_label is not None:
+        parser.error("--compare-label requires --compare-port")
+    if args.compare_port is not None and (
+        not 1 <= args.compare_port <= 65535 or args.compare_port == args.port
+        or not args.compare_label or args.compare_label == args.label
+    ):
+        parser.error("comparison requires a distinct port and label")
     if not (20 <= args.writes <= 10_000 and 1 <= len(args.concurrency) <= 8):
         parser.error("use 20–10,000 writes and up to 8 concurrency levels")
     if any(not 1 <= level <= min(200, args.writes) for level in args.concurrency):
@@ -213,14 +222,17 @@ def main() -> int:
     if not 0 <= args.seed < 2**53:
         parser.error("seed must be a nonnegative integer below 2**53")
 
-    api = LocalApi(args.port)
-    schema = api.request("GET", "/openapi.json")
-    if schema.status != 200 or not isinstance(schema.body, dict):
-        parser.error(f"expected Robot Black Box on loopback port {args.port} ({schema.status})")
-    if schema.body.get("info", {}).get("title") != "Robot Black Box" or "post" not in schema.body.get(
-        "paths", {}
-    ).get("/api/runs", {}):
-        parser.error("expected a local Robot Black Box API with ingestion enabled")
+    targets = [(args.label, LocalApi(args.port))]
+    if args.compare_port is not None:
+        targets.append((args.compare_label, LocalApi(args.compare_port)))
+    for _, api in targets:
+        schema = api.request("GET", "/openapi.json")
+        if schema.status != 200 or not isinstance(schema.body, dict):
+            parser.error(f"expected Robot Black Box on loopback port {api.port} ({schema.status})")
+        if schema.body.get("info", {}).get("title") != "Robot Black Box" or "post" not in schema.body.get(
+            "paths", {}
+        ).get("/api/runs", {}):
+            parser.error(f"expected a local Robot Black Box API with ingestion enabled on port {api.port}")
 
     from robot_black_box.simulator import simulate
 
@@ -251,14 +263,23 @@ def main() -> int:
         },
         "results": results,
     }
+    paired = len(targets) == 2
+    if paired:
+        report["configurations"] = [label for label, _ in targets]
     for trial in range(args.trials):
         # Alternate direction so temperature, cache, and row growth don't always favor one tier.
         levels = args.concurrency if trial % 2 == 0 else list(reversed(args.concurrency))
+        # Counterbalance which version runs first. Each pair receives the same seed and workload.
+        target_order = targets if trial % 2 == 0 else list(reversed(targets))
         for offset, workers in enumerate(levels):
             prefix = f"{run_prefix}-{trial}-{offset}"
-            results.append(run_trial(api, template, prefix, workers, args.writes, args.seed + trial, args.warmup))
-            if args.output is not None:
-                save_report(args.output, report)
+            for label, api in target_order:
+                result = run_trial(api, template, prefix, workers, args.writes, args.seed + trial, args.warmup)
+                if paired:
+                    result.update(configuration=label, pair=trial + 1)
+                results.append(result)
+                if args.output is not None:
+                    save_report(args.output, report)
     report["complete"] = True
     if args.output is not None:
         save_report(args.output, report)

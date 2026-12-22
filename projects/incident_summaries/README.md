@@ -4,7 +4,7 @@ A telemetry assistant answers questions about simulated rover recordings with me
 
 The archived operator Q&A holdout scored **25/30** with model assistance and **12/30** with rules. Median client latency was **63.9 seconds** over 25 attempted model requests. The separate 40-case root-cause diagnosis trial scored **3/40** with Qwen and **26/40** with rules for exact diagnoses with citations. The figures describe two different tasks and predate the current abstention checks. [Operator holdout and traces](qa_fresh/README.md) · [Diagnosis trial and traces](fresh_trial/README.md)
 
-The current operator router honors an explicit model abstention. The scope check declines chassis geometry and path-length questions before invoking the model. Regression tests include wheel spacing, track width, axle diameter, and a question that mixes geometry with rover motion.
+The current operator router honors an explicit model abstention. The scope check declines questions about chassis geometry, path length, and physical collisions because the recordings lack those measurements. Rules-only coverage counts require a request for telemetry. Regression tests cover unsupported collision counts alongside valid IMU and motor-command counts.
 
 ![An operator asks whether the rover moved during an IMU gap. The verified answer cites two IMU readings and two pose readings.](../../docs/demos/05_Cited_Operator_QA.gif)
 

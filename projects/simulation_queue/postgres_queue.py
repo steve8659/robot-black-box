@@ -11,12 +11,14 @@ from os import environ, getpid
 import re
 from signal import SIGINT, SIGTERM, signal
 from socket import gethostname
-from threading import Event
+from threading import Event, Thread
 from time import monotonic, sleep
 from typing import Self
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from psycopg import InterfaceError, OperationalError
+from psycopg.errors import LockNotAvailable
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
@@ -65,6 +67,7 @@ CREATE INDEX IF NOT EXISTS rbb_outbox_lease
 
 JOB_STATES = ("queued", "running", "completed", "failed")
 OUTBOX_STATES = ("pending", "publishing", "delivered", "dead")
+DATABASE_UNAVAILABLE = (OperationalError, InterfaceError)
 
 
 class LeaseLost(RuntimeError):
@@ -107,14 +110,15 @@ def retry_seconds(generation: int) -> float:
 
 
 class PostgresQueueConnections:
-    def __init__(self, database_url: str):
+    def __init__(self, database_url: str, *, wait_for_database: bool = True):
+        self.wait_for_database = wait_for_database
         self.pool = ConnectionPool(
             database_url, min_size=1, max_size=4, timeout=5,
             kwargs={"row_factory": dict_row}, open=False,
         )
 
     def __enter__(self) -> Self:
-        self.pool.open(wait=True)
+        self.pool.open(wait=self.wait_for_database)
         return self
 
     def __exit__(self, *exc: object) -> None:
@@ -180,6 +184,22 @@ class PostgresSimulationQueue(PostgresQueueConnections):
                 RETURNING job.job_id, job.attempts, job.seed, job.drop_imu
                 """, (job_id, job_id, worker_id, seconds)).fetchone()
         return JobLease(row["job_id"], worker_id, row["attempts"], row["seed"], row["drop_imu"]) if row else None
+
+    def renew(self, lease: JobLease, seconds: float) -> None:
+        validate_lease(lease.worker_id, seconds)
+        with self.pool.connection(timeout=min(seconds / 3, 5)) as connection:
+            changed = connection.execute("""
+                WITH locked AS MATERIALIZED (
+                    SELECT job_id, lease_until FROM rbb_simulation_jobs
+                    WHERE job_id = %s AND state = 'running' AND attempts = %s AND lease_owner = %s
+                    FOR UPDATE NOWAIT
+                )
+                UPDATE rbb_simulation_jobs AS job
+                SET lease_until = clock_timestamp() + %s * interval '1 second'
+                FROM locked WHERE job.job_id = locked.job_id AND locked.lease_until > clock_timestamp()
+                """, (lease.job_id, lease.generation, lease.worker_id, seconds)).rowcount
+            if changed != 1:
+                raise LeaseLost(f"cannot renew {lease.job_id!r} using generation {lease.generation}")
 
     def complete(self, lease: JobLease, recording: dict, runtime_ms: float) -> None:
         accepted = Recording.model_validate(recording)
@@ -381,6 +401,20 @@ def event(name: str, lease: JobLease | DeliveryLease, **fields: object) -> None:
                       "generation": lease.generation, **fields}), flush=True)
 
 
+def renew_while_running(queue: PostgresSimulationQueue, lease: JobLease, seconds: float, stop: Event) -> None:
+    interval = seconds / 3
+    delay = interval
+    while not stop.wait(delay):
+        try:
+            queue.renew(lease, seconds)
+        except LeaseLost:
+            return
+        except (OperationalError, InterfaceError, LockNotAvailable):
+            delay = min(interval, 0.25)
+        else:
+            delay = interval
+
+
 def simulate_one(queue: PostgresSimulationQueue, worker_id: str, seconds: float,
                  *, job_id: str | None = None) -> bool:
     from robot_black_box.simulator import simulate
@@ -390,6 +424,9 @@ def simulate_one(queue: PostgresSimulationQueue, worker_id: str, seconds: float,
         return False
     event("simulation_claimed", lease)
     started = monotonic()
+    done = Event()
+    heartbeat = Thread(target=renew_while_running, args=(queue, lease, seconds, done), name="simulation-lease")
+    heartbeat.start()
     try:
         recording = simulate(lease.job_id, seed=lease.seed, drop_imu=lease.drop_imu)
         elapsed = (monotonic() - started) * 1000
@@ -403,6 +440,9 @@ def simulate_one(queue: PostgresSimulationQueue, worker_id: str, seconds: float,
             event("simulation_failed", lease, error_type=type(error).__name__)
         except LeaseLost:
             event("simulation_lease_lost", lease)
+    finally:
+        done.set()
+        heartbeat.join()
     return True
 
 
@@ -442,12 +482,23 @@ def work(queue: PostgresSimulationQueue, args) -> None:
     stop = Event()
     for signum in (SIGTERM, SIGINT):
         signal(signum, lambda _signal, _frame: stop.set())
+    backoff = 0.25
     while not stop.is_set():
-        simulated = args.role != "publish" and simulate_one(queue, args.worker_id, args.lease_seconds)
-        published = not stop.is_set() and client and dispatch_one(
-            queue, args.worker_id, args.delivery_lease_seconds, client.post_recording,
-            enqueue_summary=args.enqueue_summaries,
-        )
+        try:
+            simulated = args.role != "publish" and simulate_one(queue, args.worker_id, args.lease_seconds)
+            published = not stop.is_set() and client and dispatch_one(
+                queue, args.worker_id, args.delivery_lease_seconds, client.post_recording,
+                enqueue_summary=args.enqueue_summaries,
+            )
+        except DATABASE_UNAVAILABLE as error:
+            if args.once:
+                raise RuntimeError("database unavailable during one-shot worker execution") from error
+            print(json.dumps({"event": "worker_database_unavailable", "worker_id": args.worker_id,
+                              "error_type": type(error).__name__, "retry_seconds": backoff}), flush=True)
+            stop.wait(backoff)
+            backoff = min(backoff * 2, 5.0)
+            continue
+        backoff = 0.25
         if args.once:
             return
         if not simulated and not published:
@@ -507,7 +558,7 @@ def main() -> None:
     if not args.database_url:
         parser.error("DATABASE_URL or --database-url is required")
     try:
-        with PostgresSimulationQueue(args.database_url) as queue:
+        with PostgresSimulationQueue(args.database_url, wait_for_database=args.command != "worker") as queue:
             if args.command == "init":
                 queue.initialize()
                 output = {"initialized": True}

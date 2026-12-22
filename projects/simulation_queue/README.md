@@ -52,12 +52,15 @@ flowchart TB
 | --- | --- |
 | SQLite recovery demo with MuJoCo | Attempt 2 completed with 585 readings, including 105 IMU readings. The expired attempt's write was rejected. |
 | PostgreSQL and FastAPI loopback acceptance | The run completed and delivered 585 readings. The rule-based summary cited both bounds of a 15-reading IMU gap. |
+| PostgreSQL 16.2 restart | The same continuously running worker completed one job before shutdown and another after restart, each on attempt 1. |
+| Long-running simulation integration test | The worker renewed a 0.6-second lease during a longer simulation. A second connection could not claim the job, and the first attempt published the result. |
 
 [PostgreSQL acceptance details](../../infra/verification.md)
 
 ## Design decisions
 
-- The database uses its own clock for lease deadlines. A write must match the worker ID and the current attempt while the lease is active. A retry may execute the simulation again, while the transaction accepts at most one result for the job.
+- The database uses its own clock for lease deadlines. Simulation workers renew the lease during work. Renewal and completion both require a matching worker ID and attempt number on an active lease. A retry may execute the simulation again, while the transaction accepts at most one result for the job.
+- Continuously running workers retry temporary PostgreSQL connection failures with bounded backoff. An outage that outlasts the lease allows another worker to retry the job. An expired worker cannot renew that lease or publish its result.
 - Delivery uses a separate lease and retries with backoff. If the HTTP response is lost after ingestion committed, posting the same run again is safe. A changed payload for the same run ID is rejected and marked dead for investigation.
 - The job and delivery tables keep records for inspection.
 
@@ -107,8 +110,8 @@ The simulator runs outside the database transaction. A short, lease-guarded tran
 
 ## Limitations
 
-The PostgreSQL deployment depends on one shared database, and the SQLite teaching demo coordinates local processes. Leases are fixed for an attempt, so size `--lease-seconds` for the expected simulation runtime.
+The PostgreSQL deployment depends on one shared database, and the SQLite teaching demo coordinates local processes. Choose `--lease-seconds` to leave time for renewals during database latency and to control how quickly another worker can reclaim abandoned work.
 
 ## What I'd do next
 
-Test lease renewal for unpredictable runtimes and rehearse database backup and recovery before relying on the queue for long-running workloads.
+Rehearse restoring the shared database and reconciling pending work against the ingestion service.
