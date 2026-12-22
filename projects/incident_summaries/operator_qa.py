@@ -51,7 +51,12 @@ TIME_RANGE = re.compile(
     re.IGNORECASE,
 )
 UNAVAILABLE = re.compile(
-    r"\b(?:why|cause[ds]?|because|battery|temperature|humidity|motor current|camera|gps|lidar|voltage)\b",
+    r"\b(?:why|cause[ds]?|because|battery|temperature|humidity|motor current|camera|gps|lidar|voltage"
+    r"|wheelbase|track width|wheel spacing|ground clearance)\b"
+    r"|\b(?:wheels?|axles?|encoders?)\b[^?.!]{0,45}\b(?:apart|diameter|radius|circumference)\b"
+    r"|\bapart\b[^?.!]{0,45}\b(?:wheels?|axles?|encoders?)\b"
+    r"|\b(?:distance|separation|spacing)\s+between\b[^?.!]{0,45}\b(?:wheels?|axles?|encoders?)\b"
+    r"|\b(?:path length|cumulative distance|total distance traveled)\b",
     re.IGNORECASE,
 )
 FORECAST_SUBJECT = r"(?:it|the (?:rover|robot|wheels?|sensors?|imu|encoders?))"
@@ -263,7 +268,8 @@ def offline_route(question: str) -> Query | None:
         return Query("late", channel)
     if re.search(r"\bcompare\b.*\bwheel", words):
         return Query("wheels", "all")
-    if re.search(r"\b(?:how far|net displacement)\b", words) and not re.search(r"\bduring\b", words):
+    motion = re.search(r"\b(?:mov(?:e|ed)|travell?(?:ed)?|dr(?:ive|ove)|translat(?:e|ed))\b", words)
+    if (re.search(r"\bnet displacement\b", words) or re.search(r"\bhow far\b", words) and motion):
         return Query("move", "pose")
     if re.search(r"\bhow many\b.*\b(?:recorded|received)\b", words):
         return Query("coverage", channel)
@@ -472,7 +478,9 @@ def answer_question(index: RecordingEvidence, question: str, router: QuestionRou
     if router is not None:
         attempt = router.route(question)
         selected = attempt.selection
-        if selected is not None:
+        if selected == Query("unsupported", "all"):
+            selection, source = selected, "model_routed"
+        elif selected is not None:
             try:
                 _verify_intent(selected, question)
                 if fallback is not None and selected != fallback:

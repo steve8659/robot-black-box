@@ -138,6 +138,31 @@ def test_a_delivery_route_cannot_answer_an_incident_boundary_question(capture):
     assert delivery.status == "answered" and delivery.facts[0].kind == "no_late_delivery"
 
 
+@pytest.mark.parametrize("question", [
+    "How far apart are the wheels?",
+    "What is the distance between the rover's left and right wheels?",
+    "Tell me the track width and how far the rover moved.",
+    "What is the rear axle diameter?",
+    "What was the rover's total distance traveled along its path?",
+])
+def test_unmeasured_quantities_cannot_be_answered_with_pose_citations(capture, question):
+    router = FixedRouter(Query("move", "pose"))
+    for selected_router in (None, router):
+        answer, _ = answer_question(capture, question, selected_router)
+        assert answer.status == "abstained"
+        assert answer_payload(answer, capture)["readings"] == {}
+    assert router.calls == 0
+
+
+def test_explicit_model_abstention_takes_precedence_over_keyword_match(capture):
+    question = "How far did the rover move from 0.8 to 1.2 seconds?"
+    assert answer_question(capture, question)[0].status == "answered"
+    answer, attempt = answer_question(capture, question, FixedRouter(Query("unsupported", "all")))
+    assert attempt.selection == Query("unsupported", "all")
+    assert answer.status == "abstained" and answer.source == "model_routed"
+    assert not answer.facts
+
+
 def test_transport_router_preserves_exact_raw_body_and_sends_no_telemetry(capture):
     body = b'{"choices":[{"finish_reason":"stop","message":{"content":"{\\"op\\":\\"gaps\\",\\"ch\\":\\"imu\\"}"}}]}\n'
     received = []
