@@ -3,6 +3,7 @@
 import json
 from argparse import ArgumentParser
 from collections.abc import Sequence
+from copy import copy
 from dataclasses import dataclass
 from itertools import pairwise
 from math import cos, degrees, pi, radians, sin, sqrt
@@ -27,6 +28,7 @@ WHEEL_RADIUS_M = 0.09
 WHEEL_TRACK_M = 0.30
 FIX_ASSUMED_STD_M = 0.075
 CALIBRATION_STEPS = 50
+TURN_FRICTION = {"nominal": None, "reduced": 0.18, "low": 0.08, "very_low": 0.03}
 DEFAULT_SEEDS = tuple(range(4700, 4712))
 METHODS = ("wheel_only", "wheel_gyro_position", "wheel_gyro_position_calibrated")
 
@@ -59,7 +61,15 @@ def wrap(yaw: float) -> float:
     return (yaw + pi) % (2 * pi) - pi
 
 
-def capture_route(model: mujoco.MjModel, route: Route, seed: int) -> Capture:
+def capture_route(
+    model: mujoco.MjModel, route: Route, seed: int, *, turn_friction: float | None = None,
+) -> Capture:
+    """Reduce outside-wheel contact friction in turning segments when requested."""
+    if turn_friction is not None:
+        model = copy(model)
+        wheel_geoms = [int(model.body(name).geomadr[0]) for name in ("left_wheel", "right_wheel")]
+        default_priority = model.geom_priority[wheel_geoms].copy()
+        default_friction = model.geom_friction[wheel_geoms, 0].copy()
     data = mujoco.MjData(model)
     initial_yaw = Random(seed).uniform(-0.01, 0.01)
     data.joint("base").qpos[3:7] = (cos(initial_yaw / 2), 0.0, 0.0, sin(initial_yaw / 2))
@@ -72,6 +82,14 @@ def capture_route(model: mujoco.MjModel, route: Route, seed: int) -> Capture:
     ground_truth = []
     start_ns = 0
     for end_ns, left, right in route:
+        if turn_friction is not None:
+            model.geom_priority[wheel_geoms] = default_priority
+            model.geom_friction[wheel_geoms, 0] = default_friction
+            if abs(left) != abs(right):
+                outside = wheel_geoms[0 if abs(left) > abs(right) else 1]
+                # A higher contact priority allows the lower wheel coefficient to override the floor.
+                model.geom_priority[outside] = int(model.geom("floor").priority[0]) + 1
+                model.geom_friction[outside, 0] = turn_friction
         data.actuator("left_motor").ctrl[0] = left
         data.actuator("right_motor").ctrl[0] = right
         for time_ns in range(start_ns, end_ns, SIMULATION_STEP_NS):
@@ -194,31 +212,37 @@ def metrics(times: Sequence[int], truth: Sequence[Pose], poses: Sequence[Pose]) 
     }
 
 
-def run_study(seeds: Sequence[int]) -> dict:
+def run_study(seeds: Sequence[int], *, traction_study: bool = False) -> dict:
     model = load_rover_model()
     runs = []
+    conditions = TURN_FRICTION if traction_study else {"nominal": None}
     for route_name, route in ROUTES.items():
         for seed in seeds:
-            capture = capture_route(model, route, seed)
-            times = [reading.time_ns for reading in capture.readings]
-            for bias in (0.0, 1.0):
-                stream, measured_bias = noisy_observations(capture, seed, bias)
-                estimates = (
-                    estimate_wheels(stream), estimate_fused(stream),
-                    estimate_fused(stream, stationary_bias=measured_bias),
-                )
-                runs.append({
-                    "route": route_name, "seed": seed, "injected_gyro_bias_deg_s": bias,
-                    "stationary_bias_estimate_deg_s": round(degrees(measured_bias), 6),
-                    "methods": {
-                        method: metrics(times, capture.ground_truth, poses)
-                        for method, poses in zip(METHODS, estimates, strict=True)
-                    },
-                })
+            for condition, friction in conditions.items():
+                capture = capture_route(model, route, seed, turn_friction=friction)
+                times = [reading.time_ns for reading in capture.readings]
+                for bias in (0.0, 1.0):
+                    stream, measured_bias = noisy_observations(capture, seed, bias)
+                    estimates = (
+                        estimate_wheels(stream), estimate_fused(stream),
+                        estimate_fused(stream, stationary_bias=measured_bias),
+                    )
+                    row = {
+                        "route": route_name, "seed": seed, "injected_gyro_bias_deg_s": bias,
+                        "stationary_bias_estimate_deg_s": round(degrees(measured_bias), 6),
+                        "methods": {
+                            method: metrics(times, capture.ground_truth, poses)
+                            for method, poses in zip(METHODS, estimates, strict=True)
+                        },
+                    }
+                    if traction_study:
+                        row["traction"] = condition
+                    runs.append(row)
     return {
         "simulator": {"name": "MuJoCo", "version": mujoco.__version__},
         "position_fix_outage_seconds": [OUTAGE_START_NS / SECOND_NS, OUTAGE_END_NS / SECOND_NS],
         "seeds": list(seeds),
+        **({"turn_friction_overrides": conditions} if traction_study else {}),
         "runs": runs,
     }
 
@@ -226,11 +250,12 @@ def run_study(seeds: Sequence[int]) -> dict:
 def main() -> None:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, nargs="+", default=DEFAULT_SEEDS)
+    parser.add_argument("--traction-study", action="store_true", help="Pair nominal and low-traction runs.")
     parser.add_argument("--output", type=Path, help="Write the per-route and per-seed JSON evidence.")
     args = parser.parse_args()
     if any(not 0 <= seed <= MAX_SEED for seed in args.seeds):
         parser.error(f"Seeds must be between zero and {MAX_SEED}.")
-    report = json.dumps(run_study(args.seeds), indent=2, allow_nan=False) + "\n"
+    report = json.dumps(run_study(args.seeds, traction_study=args.traction_study), indent=2, allow_nan=False) + "\n"
     if args.output:
         args.output.write_text(report, encoding="utf-8")
     else:

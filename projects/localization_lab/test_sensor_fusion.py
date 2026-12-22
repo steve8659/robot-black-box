@@ -9,6 +9,7 @@ from projects.localization_lab.sensor_fusion import (
     estimate_fused,
     estimate_wheels,
     noisy_observations,
+    wheel_increment,
 )
 
 
@@ -45,3 +46,22 @@ def test_mujoco_observations_read_encoders_and_gyro_while_fixes_are_withheld():
     assert next(item for item in observations if item.reading.time_ns == OUTAGE_END_NS).position_fix is not None
     assert isclose(degrees(measured_bias), 1.0, abs_tol=0.15)
     assert len(estimate_fused(observations, stationary_bias=measured_bias)) == len(capture.ground_truth)
+
+
+def test_lower_wheel_contact_friction_changes_turn_physics():
+    model = load_rover_model()
+    route = ROUTES["right_slalom"]
+    nominal = capture_route(model, route, 47)
+    slippery = capture_route(model, route, 47, turn_friction=0.08)
+    before_turn = 30
+    assert nominal.ground_truth[:before_turn] == slippery.ground_truth[:before_turn]
+    assert nominal.ground_truth[before_turn:] != slippery.ground_truth[before_turn:]
+
+    def disagreement(capture):
+        prev, reading = capture.readings[48:50]
+        dt, _, encoder_turn = wheel_increment(prev, reading)
+        gyro_turn = (reading.gyro_rad_s + prev.gyro_rad_s) * dt / 2
+        return abs(encoder_turn - gyro_turn)
+
+    assert disagreement(slippery) > disagreement(nominal)
+    assert capture_route(model, route, 47) == nominal
