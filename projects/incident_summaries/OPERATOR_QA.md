@@ -41,7 +41,7 @@ The trace is optional and writes to a new local file. It contains the question, 
 ## Evidence contract
 
 1. The local model receives the question and the allowed operation schema. It proposes one operation and one known channel. The program keeps the recording, timestamps, values, and citations local.
-2. The program extracts the time window from the question, validates the requested channel, and checks a recognized explicit request against the proposed operation. Unsupported or insufficient evidence produces an abstention. Explicit requests can use the rule fallback when the model is unavailable or invalid.
+2. The program extracts the time window from the question, validates the requested channel, and checks a recognized explicit request against the proposed operation. Unsupported measurements and insufficient evidence produce an abstention. An explicit model `unsupported` decision takes precedence over a keyword match. Explicit requests can still use the rule fallback when the model is unavailable or returns an invalid route.
 3. Existing transport evidence checks validate gaps and late deliveries. The answer verifier independently recomputes every numeric fact and required citation from the recording, and verifies the complete displayed text against those facts.
 
 The explorer and summary worker are unaffected. This tool runs on an explicitly selected recording file and opens no public endpoint. Its vocabulary is limited to the operations above. Results about missing or late data describe the observed window, and absence of leading or trailing packets cannot be inferred without outside timing information.

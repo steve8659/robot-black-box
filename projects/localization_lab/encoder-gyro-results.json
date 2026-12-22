@@ -1,0 +1,4274 @@
+{
+  "simulator": {
+    "name": "MuJoCo",
+    "version": "3.3.7"
+  },
+  "position_fix_outage_seconds": [
+    4.0,
+    7.5
+  ],
+  "seeds": [
+    4700,
+    4701,
+    4702,
+    4703,
+    4704,
+    4705,
+    4706,
+    4707,
+    4708,
+    4709,
+    4710,
+    4711
+  ],
+  "runs": [
+    {
+      "route": "left_turn",
+      "seed": 4700,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.001549,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009998,
+            "heading_rmse_deg": 0.562383
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.018295,
+            "heading_rmse_deg": 1.808289
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.043517,
+            "heading_rmse_deg": 2.660055
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017947,
+            "heading_rmse_deg": 0.401074
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.057821,
+            "heading_rmse_deg": 2.895569
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.01673,
+            "heading_rmse_deg": 1.887439
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018147,
+            "heading_rmse_deg": 0.461746
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.057964,
+            "heading_rmse_deg": 2.903035
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.019791,
+            "heading_rmse_deg": 2.297294
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4700,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.001549,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009998,
+            "heading_rmse_deg": 0.562383
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.018295,
+            "heading_rmse_deg": 1.808289
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.043517,
+            "heading_rmse_deg": 2.660055
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018239,
+            "heading_rmse_deg": 1.843167
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.036372,
+            "heading_rmse_deg": 1.986467
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037836,
+            "heading_rmse_deg": 5.052797
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018147,
+            "heading_rmse_deg": 0.461746
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.057964,
+            "heading_rmse_deg": 2.903035
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.019791,
+            "heading_rmse_deg": 2.297294
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4701,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.008355,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011539,
+            "heading_rmse_deg": 0.889713
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.08642,
+            "heading_rmse_deg": 3.840886
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.111324,
+            "heading_rmse_deg": 2.179835
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.019763,
+            "heading_rmse_deg": 0.654844
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.020699,
+            "heading_rmse_deg": 2.115841
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.033847,
+            "heading_rmse_deg": 1.975516
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.020098,
+            "heading_rmse_deg": 0.7134
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.020342,
+            "heading_rmse_deg": 1.934792
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.035217,
+            "heading_rmse_deg": 2.283729
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4701,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.008355,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011539,
+            "heading_rmse_deg": 0.889713
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.08642,
+            "heading_rmse_deg": 3.840886
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.111324,
+            "heading_rmse_deg": 2.179835
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.028068,
+            "heading_rmse_deg": 2.227926
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.083495,
+            "heading_rmse_deg": 2.676199
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.048492,
+            "heading_rmse_deg": 5.035558
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.020098,
+            "heading_rmse_deg": 0.7134
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.020342,
+            "heading_rmse_deg": 1.934792
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.035217,
+            "heading_rmse_deg": 2.283729
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4702,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.030062,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015244,
+            "heading_rmse_deg": 1.293682
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.030995,
+            "heading_rmse_deg": 1.259582
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042077,
+            "heading_rmse_deg": 2.662074
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.023857,
+            "heading_rmse_deg": 0.895099
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.13585,
+            "heading_rmse_deg": 5.131502
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.059311,
+            "heading_rmse_deg": 2.462559
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024532,
+            "heading_rmse_deg": 0.988246
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.145613,
+            "heading_rmse_deg": 5.652244
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.058978,
+            "heading_rmse_deg": 3.264322
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4702,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.969938,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015244,
+            "heading_rmse_deg": 1.293682
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.030995,
+            "heading_rmse_deg": 1.259582
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042077,
+            "heading_rmse_deg": 2.662074
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.020382,
+            "heading_rmse_deg": 1.256681
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.053941,
+            "heading_rmse_deg": 1.219038
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.059571,
+            "heading_rmse_deg": 5.414352
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024532,
+            "heading_rmse_deg": 0.988246
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.145613,
+            "heading_rmse_deg": 5.652244
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.058978,
+            "heading_rmse_deg": 3.264322
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4703,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.032338,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.004851,
+            "heading_rmse_deg": 0.6394
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.07178,
+            "heading_rmse_deg": 3.988155
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.099714,
+            "heading_rmse_deg": 1.702517
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.02427,
+            "heading_rmse_deg": 0.738026
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.044098,
+            "heading_rmse_deg": 2.310747
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.033517,
+            "heading_rmse_deg": 2.06477
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024819,
+            "heading_rmse_deg": 0.849627
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.03943,
+            "heading_rmse_deg": 1.946394
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.036343,
+            "heading_rmse_deg": 2.607227
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4703,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.032338,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.004851,
+            "heading_rmse_deg": 0.6394
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.07178,
+            "heading_rmse_deg": 3.988155
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.099714,
+            "heading_rmse_deg": 1.702517
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.021315,
+            "heading_rmse_deg": 1.503501
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.060792,
+            "heading_rmse_deg": 2.485089
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.053466,
+            "heading_rmse_deg": 5.278135
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024819,
+            "heading_rmse_deg": 0.849627
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.03943,
+            "heading_rmse_deg": 1.946394
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.036343,
+            "heading_rmse_deg": 2.607227
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4704,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.007661,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01215,
+            "heading_rmse_deg": 0.871838
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.077387,
+            "heading_rmse_deg": 3.140694
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.08898,
+            "heading_rmse_deg": 2.376187
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014831,
+            "heading_rmse_deg": 0.541892
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.042612,
+            "heading_rmse_deg": 2.732681
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.039928,
+            "heading_rmse_deg": 1.567089
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01506,
+            "heading_rmse_deg": 0.588575
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.036938,
+            "heading_rmse_deg": 2.370898
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.039978,
+            "heading_rmse_deg": 1.924252
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4704,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.992339,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01215,
+            "heading_rmse_deg": 0.871838
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.077387,
+            "heading_rmse_deg": 3.140694
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.08898,
+            "heading_rmse_deg": 2.376187
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014866,
+            "heading_rmse_deg": 1.503627
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.052756,
+            "heading_rmse_deg": 2.089671
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.03891,
+            "heading_rmse_deg": 4.462222
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01506,
+            "heading_rmse_deg": 0.588575
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.036938,
+            "heading_rmse_deg": 2.370898
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.039978,
+            "heading_rmse_deg": 1.924252
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4705,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.050693,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.019819,
+            "heading_rmse_deg": 1.133081
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.084299,
+            "heading_rmse_deg": 2.959274
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.118717,
+            "heading_rmse_deg": 4.626068
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017554,
+            "heading_rmse_deg": 0.548204
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.059372,
+            "heading_rmse_deg": 3.070543
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.027629,
+            "heading_rmse_deg": 1.596389
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018302,
+            "heading_rmse_deg": 0.664128
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.066418,
+            "heading_rmse_deg": 3.439129
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.029565,
+            "heading_rmse_deg": 1.898631
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4705,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.050693,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.019819,
+            "heading_rmse_deg": 1.133081
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.084299,
+            "heading_rmse_deg": 2.959274
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.118717,
+            "heading_rmse_deg": 4.626068
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017746,
+            "heading_rmse_deg": 1.753019
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02625,
+            "heading_rmse_deg": 1.871626
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.035142,
+            "heading_rmse_deg": 4.62886
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018302,
+            "heading_rmse_deg": 0.664128
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.066418,
+            "heading_rmse_deg": 3.439129
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.029565,
+            "heading_rmse_deg": 1.898631
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4706,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.045168,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.008812,
+            "heading_rmse_deg": 0.708115
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.022967,
+            "heading_rmse_deg": 2.159349
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.079285,
+            "heading_rmse_deg": 4.979706
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.02599,
+            "heading_rmse_deg": 0.772216
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.054427,
+            "heading_rmse_deg": 3.757629
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.028894,
+            "heading_rmse_deg": 1.558829
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.026014,
+            "heading_rmse_deg": 0.82822
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.064746,
+            "heading_rmse_deg": 4.306875
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.031139,
+            "heading_rmse_deg": 1.883783
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4706,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.045168,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.008812,
+            "heading_rmse_deg": 0.708115
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.022967,
+            "heading_rmse_deg": 2.159349
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.079285,
+            "heading_rmse_deg": 4.979706
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.034914,
+            "heading_rmse_deg": 2.229868
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.032507,
+            "heading_rmse_deg": 1.315406
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042427,
+            "heading_rmse_deg": 4.017428
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.026014,
+            "heading_rmse_deg": 0.82822
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.064746,
+            "heading_rmse_deg": 4.306875
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.031139,
+            "heading_rmse_deg": 1.883783
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4707,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.014644,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.002,
+            "heading_rmse_deg": 0.306079
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.031969,
+            "heading_rmse_deg": 2.12461
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.048607,
+            "heading_rmse_deg": 2.733742
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.019436,
+            "heading_rmse_deg": 0.543013
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.037997,
+            "heading_rmse_deg": 2.706352
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.020321,
+            "heading_rmse_deg": 1.339896
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01985,
+            "heading_rmse_deg": 0.63691
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.034657,
+            "heading_rmse_deg": 2.480432
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.020423,
+            "heading_rmse_deg": 1.621134
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4707,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.014644,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.002,
+            "heading_rmse_deg": 0.306079
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.031969,
+            "heading_rmse_deg": 2.12461
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.048607,
+            "heading_rmse_deg": 2.733742
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.022261,
+            "heading_rmse_deg": 1.848138
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.05717,
+            "heading_rmse_deg": 2.059331
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.024121,
+            "heading_rmse_deg": 4.166458
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01985,
+            "heading_rmse_deg": 0.63691
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.034657,
+            "heading_rmse_deg": 2.480432
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.020423,
+            "heading_rmse_deg": 1.621134
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4708,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.014963,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009539,
+            "heading_rmse_deg": 0.823357
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.023359,
+            "heading_rmse_deg": 1.94343
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.024923,
+            "heading_rmse_deg": 2.218148
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013114,
+            "heading_rmse_deg": 0.29905
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.06908,
+            "heading_rmse_deg": 3.291707
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.049408,
+            "heading_rmse_deg": 2.392554
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013285,
+            "heading_rmse_deg": 0.341148
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.071843,
+            "heading_rmse_deg": 3.447687
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.054496,
+            "heading_rmse_deg": 3.091332
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4708,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.014963,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009539,
+            "heading_rmse_deg": 0.823357
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.023359,
+            "heading_rmse_deg": 1.94343
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.024923,
+            "heading_rmse_deg": 2.218148
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015308,
+            "heading_rmse_deg": 1.747424
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.030791,
+            "heading_rmse_deg": 1.600767
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.073226,
+            "heading_rmse_deg": 5.610871
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013285,
+            "heading_rmse_deg": 0.341148
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.071843,
+            "heading_rmse_deg": 3.447687
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.054496,
+            "heading_rmse_deg": 3.091332
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4709,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.011679,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.00764,
+            "heading_rmse_deg": 0.498969
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.028708,
+            "heading_rmse_deg": 2.346124
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042224,
+            "heading_rmse_deg": 2.168127
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.007674,
+            "heading_rmse_deg": 0.461586
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.057919,
+            "heading_rmse_deg": 3.306391
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.023211,
+            "heading_rmse_deg": 2.069273
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.007748,
+            "heading_rmse_deg": 0.474681
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.059281,
+            "heading_rmse_deg": 3.381397
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.022483,
+            "heading_rmse_deg": 2.514788
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4709,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.988321,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.00764,
+            "heading_rmse_deg": 0.498969
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.028708,
+            "heading_rmse_deg": 2.346124
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042224,
+            "heading_rmse_deg": 2.168127
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014137,
+            "heading_rmse_deg": 1.942173
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.03326,
+            "heading_rmse_deg": 1.612824
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.030014,
+            "heading_rmse_deg": 5.226513
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.007748,
+            "heading_rmse_deg": 0.474681
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.059281,
+            "heading_rmse_deg": 3.381397
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.022483,
+            "heading_rmse_deg": 2.514788
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4710,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.024324,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.012985,
+            "heading_rmse_deg": 0.8717
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02039,
+            "heading_rmse_deg": 1.626961
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.04884,
+            "heading_rmse_deg": 3.064372
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.008547,
+            "heading_rmse_deg": 0.377052
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.047791,
+            "heading_rmse_deg": 2.877647
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.019344,
+            "heading_rmse_deg": 1.68945
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.008599,
+            "heading_rmse_deg": 0.357902
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.052362,
+            "heading_rmse_deg": 3.119569
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.019492,
+            "heading_rmse_deg": 1.869133
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4710,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.024324,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.012985,
+            "heading_rmse_deg": 0.8717
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02039,
+            "heading_rmse_deg": 1.626961
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.04884,
+            "heading_rmse_deg": 3.064372
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014186,
+            "heading_rmse_deg": 1.969576
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.038436,
+            "heading_rmse_deg": 2.003189
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.03109,
+            "heading_rmse_deg": 4.787145
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.008599,
+            "heading_rmse_deg": 0.357902
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.052362,
+            "heading_rmse_deg": 3.119569
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.019492,
+            "heading_rmse_deg": 1.869133
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4711,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.005944,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014583,
+            "heading_rmse_deg": 0.814385
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.014485,
+            "heading_rmse_deg": 1.345712
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.033447,
+            "heading_rmse_deg": 2.275339
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013995,
+            "heading_rmse_deg": 0.449794
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.071953,
+            "heading_rmse_deg": 3.689693
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.017537,
+            "heading_rmse_deg": 1.643615
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014343,
+            "heading_rmse_deg": 0.507973
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.079427,
+            "heading_rmse_deg": 4.088584
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.018595,
+            "heading_rmse_deg": 1.960805
+          }
+        }
+      }
+    },
+    {
+      "route": "left_turn",
+      "seed": 4711,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.005944,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014583,
+            "heading_rmse_deg": 0.814385
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.014485,
+            "heading_rmse_deg": 1.345712
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.033447,
+            "heading_rmse_deg": 2.275339
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.016088,
+            "heading_rmse_deg": 1.811811
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.020306,
+            "heading_rmse_deg": 1.369639
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.033569,
+            "heading_rmse_deg": 4.822819
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014343,
+            "heading_rmse_deg": 0.507973
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.079427,
+            "heading_rmse_deg": 4.088584
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.018595,
+            "heading_rmse_deg": 1.960805
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4700,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.001549,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017216,
+            "heading_rmse_deg": 1.813518
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.056591,
+            "heading_rmse_deg": 2.343191
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.045732,
+            "heading_rmse_deg": 1.19178
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018494,
+            "heading_rmse_deg": 2.201152
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.074848,
+            "heading_rmse_deg": 3.309207
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.021296,
+            "heading_rmse_deg": 2.282712
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018684,
+            "heading_rmse_deg": 2.235865
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.073265,
+            "heading_rmse_deg": 3.264888
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.023649,
+            "heading_rmse_deg": 2.593255
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4700,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.001549,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017216,
+            "heading_rmse_deg": 1.813518
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.056591,
+            "heading_rmse_deg": 2.343191
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.045732,
+            "heading_rmse_deg": 1.19178
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.021317,
+            "heading_rmse_deg": 3.591759
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.151873,
+            "heading_rmse_deg": 6.843152
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.031307,
+            "heading_rmse_deg": 3.870621
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018684,
+            "heading_rmse_deg": 2.235865
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.073265,
+            "heading_rmse_deg": 3.264888
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.023649,
+            "heading_rmse_deg": 2.593255
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4701,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.008355,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.00433,
+            "heading_rmse_deg": 1.162385
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.020955,
+            "heading_rmse_deg": 3.001634
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.073041,
+            "heading_rmse_deg": 2.052049
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.023188,
+            "heading_rmse_deg": 2.445774
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.09406,
+            "heading_rmse_deg": 3.880283
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.031948,
+            "heading_rmse_deg": 1.702607
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.023459,
+            "heading_rmse_deg": 2.493715
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.095613,
+            "heading_rmse_deg": 3.93852
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.035103,
+            "heading_rmse_deg": 2.032176
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4701,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.008355,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.00433,
+            "heading_rmse_deg": 1.162385
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.020955,
+            "heading_rmse_deg": 3.001634
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.073041,
+            "heading_rmse_deg": 2.052049
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.031623,
+            "heading_rmse_deg": 3.914743
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.170933,
+            "heading_rmse_deg": 7.627739
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.032665,
+            "heading_rmse_deg": 3.329521
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.023459,
+            "heading_rmse_deg": 2.493715
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.095613,
+            "heading_rmse_deg": 3.93852
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.035103,
+            "heading_rmse_deg": 2.032176
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4702,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.030062,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015121,
+            "heading_rmse_deg": 2.274215
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.068261,
+            "heading_rmse_deg": 3.376486
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.040875,
+            "heading_rmse_deg": 1.704116
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018776,
+            "heading_rmse_deg": 1.302335
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.041449,
+            "heading_rmse_deg": 2.67445
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.064386,
+            "heading_rmse_deg": 2.57533
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.019405,
+            "heading_rmse_deg": 1.230966
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.041711,
+            "heading_rmse_deg": 2.905267
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.066771,
+            "heading_rmse_deg": 2.877459
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4702,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.969938,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015121,
+            "heading_rmse_deg": 2.274215
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.068261,
+            "heading_rmse_deg": 3.376486
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.040875,
+            "heading_rmse_deg": 1.704116
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017335,
+            "heading_rmse_deg": 2.663776
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.092051,
+            "heading_rmse_deg": 4.677794
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.087798,
+            "heading_rmse_deg": 5.132498
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.019405,
+            "heading_rmse_deg": 1.230966
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.041711,
+            "heading_rmse_deg": 2.905267
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.066771,
+            "heading_rmse_deg": 2.877459
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4703,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.032338,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.003396,
+            "heading_rmse_deg": 0.891482
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02731,
+            "heading_rmse_deg": 3.461154
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.106518,
+            "heading_rmse_deg": 2.557614
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024002,
+            "heading_rmse_deg": 2.008682
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.094882,
+            "heading_rmse_deg": 3.693939
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.02706,
+            "heading_rmse_deg": 2.284863
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024556,
+            "heading_rmse_deg": 2.044546
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.099391,
+            "heading_rmse_deg": 3.852654
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.029376,
+            "heading_rmse_deg": 2.643745
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4703,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.032338,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.003396,
+            "heading_rmse_deg": 0.891482
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02731,
+            "heading_rmse_deg": 3.461154
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.106518,
+            "heading_rmse_deg": 2.557614
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.023492,
+            "heading_rmse_deg": 3.224005
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.172201,
+            "heading_rmse_deg": 7.377472
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.031756,
+            "heading_rmse_deg": 3.613202
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024556,
+            "heading_rmse_deg": 2.044546
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.099391,
+            "heading_rmse_deg": 3.852654
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.029376,
+            "heading_rmse_deg": 2.643745
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4704,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.007661,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011549,
+            "heading_rmse_deg": 1.035619
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.021964,
+            "heading_rmse_deg": 2.672746
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.071051,
+            "heading_rmse_deg": 1.72133
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.016102,
+            "heading_rmse_deg": 1.995425
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.083345,
+            "heading_rmse_deg": 3.424786
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.033678,
+            "heading_rmse_deg": 2.429386
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.016392,
+            "heading_rmse_deg": 2.037217
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.08778,
+            "heading_rmse_deg": 3.562659
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.035157,
+            "heading_rmse_deg": 2.693964
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4704,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.992339,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011549,
+            "heading_rmse_deg": 1.035619
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.021964,
+            "heading_rmse_deg": 2.672746
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.071051,
+            "heading_rmse_deg": 1.72133
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.019025,
+            "heading_rmse_deg": 3.254473
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.160241,
+            "heading_rmse_deg": 6.960683
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.038816,
+            "heading_rmse_deg": 4.156112
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.016392,
+            "heading_rmse_deg": 2.037217
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.08778,
+            "heading_rmse_deg": 3.562659
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.035157,
+            "heading_rmse_deg": 2.693964
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4705,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.050693,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018912,
+            "heading_rmse_deg": 1.315131
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.025692,
+            "heading_rmse_deg": 2.393091
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037138,
+            "heading_rmse_deg": 2.601816
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015007,
+            "heading_rmse_deg": 1.735433
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.054989,
+            "heading_rmse_deg": 3.156155
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.032977,
+            "heading_rmse_deg": 1.902518
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015498,
+            "heading_rmse_deg": 1.598248
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.047081,
+            "heading_rmse_deg": 2.988695
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.032065,
+            "heading_rmse_deg": 2.086199
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4705,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.050693,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018912,
+            "heading_rmse_deg": 1.315131
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.025692,
+            "heading_rmse_deg": 2.393091
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037138,
+            "heading_rmse_deg": 2.601816
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01789,
+            "heading_rmse_deg": 3.238766
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.133172,
+            "heading_rmse_deg": 6.63518
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.052078,
+            "heading_rmse_deg": 3.957823
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015498,
+            "heading_rmse_deg": 1.598248
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.047081,
+            "heading_rmse_deg": 2.988695
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.032065,
+            "heading_rmse_deg": 2.086199
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4706,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.045168,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009619,
+            "heading_rmse_deg": 1.67614
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.037581,
+            "heading_rmse_deg": 2.429461
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.055219,
+            "heading_rmse_deg": 3.214794
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.026457,
+            "heading_rmse_deg": 2.019892
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.051386,
+            "heading_rmse_deg": 2.903689
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042835,
+            "heading_rmse_deg": 2.825113
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.026273,
+            "heading_rmse_deg": 1.92763
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.04178,
+            "heading_rmse_deg": 2.841557
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.046319,
+            "heading_rmse_deg": 3.242226
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4706,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.045168,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009619,
+            "heading_rmse_deg": 1.67614
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.037581,
+            "heading_rmse_deg": 2.429461
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.055219,
+            "heading_rmse_deg": 3.214794
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.036001,
+            "heading_rmse_deg": 3.632338
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.127851,
+            "heading_rmse_deg": 6.006701
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.044961,
+            "heading_rmse_deg": 4.361781
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.026273,
+            "heading_rmse_deg": 1.92763
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.04178,
+            "heading_rmse_deg": 2.841557
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.046319,
+            "heading_rmse_deg": 3.242226
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4707,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.014644,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.004751,
+            "heading_rmse_deg": 1.436573
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.024284,
+            "heading_rmse_deg": 2.941727
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.036688,
+            "heading_rmse_deg": 1.613017
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.022092,
+            "heading_rmse_deg": 2.355864
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.085639,
+            "heading_rmse_deg": 3.533199
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.023178,
+            "heading_rmse_deg": 2.366299
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.022505,
+            "heading_rmse_deg": 2.435959
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.088189,
+            "heading_rmse_deg": 3.611862
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.025052,
+            "heading_rmse_deg": 2.668979
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4707,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.014644,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.004751,
+            "heading_rmse_deg": 1.436573
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.024284,
+            "heading_rmse_deg": 2.941727
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.036688,
+            "heading_rmse_deg": 1.613017
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.026421,
+            "heading_rmse_deg": 3.658532
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.16163,
+            "heading_rmse_deg": 7.033786
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.032659,
+            "heading_rmse_deg": 3.721041
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.022505,
+            "heading_rmse_deg": 2.435959
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.088189,
+            "heading_rmse_deg": 3.611862
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.025052,
+            "heading_rmse_deg": 2.668979
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4708,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.014963,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013377,
+            "heading_rmse_deg": 2.004367
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.053859,
+            "heading_rmse_deg": 2.681016
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.025808,
+            "heading_rmse_deg": 1.619795
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013483,
+            "heading_rmse_deg": 1.957831
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.071885,
+            "heading_rmse_deg": 3.128847
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.03948,
+            "heading_rmse_deg": 2.565267
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013495,
+            "heading_rmse_deg": 1.927585
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.068091,
+            "heading_rmse_deg": 3.051425
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042006,
+            "heading_rmse_deg": 3.049417
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4708,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.014963,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013377,
+            "heading_rmse_deg": 2.004367
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.053859,
+            "heading_rmse_deg": 2.681016
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.025808,
+            "heading_rmse_deg": 1.619795
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018513,
+            "heading_rmse_deg": 3.39188
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.147396,
+            "heading_rmse_deg": 6.438512
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042078,
+            "heading_rmse_deg": 3.60115
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013495,
+            "heading_rmse_deg": 1.927585
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.068091,
+            "heading_rmse_deg": 3.051425
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042006,
+            "heading_rmse_deg": 3.049417
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4709,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.011679,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015343,
+            "heading_rmse_deg": 1.780726
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.051899,
+            "heading_rmse_deg": 2.977895
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.038287,
+            "heading_rmse_deg": 1.959837
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009528,
+            "heading_rmse_deg": 1.984969
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.066552,
+            "heading_rmse_deg": 3.120091
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.028489,
+            "heading_rmse_deg": 1.440587
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.00943,
+            "heading_rmse_deg": 1.954933
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.064093,
+            "heading_rmse_deg": 3.06848
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.028101,
+            "heading_rmse_deg": 1.511705
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4709,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.988321,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015343,
+            "heading_rmse_deg": 1.780726
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.051899,
+            "heading_rmse_deg": 2.977895
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.038287,
+            "heading_rmse_deg": 1.959837
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017863,
+            "heading_rmse_deg": 3.50809
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.14349,
+            "heading_rmse_deg": 6.460641
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.047866,
+            "heading_rmse_deg": 3.436874
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.00943,
+            "heading_rmse_deg": 1.954933
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.064093,
+            "heading_rmse_deg": 3.06848
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.028101,
+            "heading_rmse_deg": 1.511705
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4710,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.024324,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.020248,
+            "heading_rmse_deg": 2.131226
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.06953,
+            "heading_rmse_deg": 2.774053
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.067959,
+            "heading_rmse_deg": 1.054661
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.00973,
+            "heading_rmse_deg": 2.01942
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.063265,
+            "heading_rmse_deg": 3.304656
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.021416,
+            "heading_rmse_deg": 2.119553
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009466,
+            "heading_rmse_deg": 1.942364
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.057454,
+            "heading_rmse_deg": 3.158247
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.023054,
+            "heading_rmse_deg": 2.302036
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4710,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.024324,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.020248,
+            "heading_rmse_deg": 2.131226
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.06953,
+            "heading_rmse_deg": 2.774053
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.067959,
+            "heading_rmse_deg": 1.054661
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017497,
+            "heading_rmse_deg": 3.54795
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.141293,
+            "heading_rmse_deg": 6.834506
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.031514,
+            "heading_rmse_deg": 4.101015
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009466,
+            "heading_rmse_deg": 1.942364
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.057454,
+            "heading_rmse_deg": 3.158247
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.023054,
+            "heading_rmse_deg": 2.302036
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4711,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.005944,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.02167,
+            "heading_rmse_deg": 2.103114
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.07194,
+            "heading_rmse_deg": 3.186415
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.048935,
+            "heading_rmse_deg": 1.514347
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011325,
+            "heading_rmse_deg": 1.749375
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.031743,
+            "heading_rmse_deg": 2.92703
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.018137,
+            "heading_rmse_deg": 1.583515
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011452,
+            "heading_rmse_deg": 1.650093
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02402,
+            "heading_rmse_deg": 2.850256
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.017111,
+            "heading_rmse_deg": 1.592039
+          }
+        }
+      }
+    },
+    {
+      "route": "right_slalom",
+      "seed": 4711,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.005944,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.02167,
+            "heading_rmse_deg": 2.103114
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.07194,
+            "heading_rmse_deg": 3.186415
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.048935,
+            "heading_rmse_deg": 1.514347
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.016477,
+            "heading_rmse_deg": 3.310088
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.109995,
+            "heading_rmse_deg": 6.090546
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.040517,
+            "heading_rmse_deg": 3.897383
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011452,
+            "heading_rmse_deg": 1.650093
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02402,
+            "heading_rmse_deg": 2.850256
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.017111,
+            "heading_rmse_deg": 1.592039
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4700,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.001549,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011116,
+            "heading_rmse_deg": 0.888123
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.015941,
+            "heading_rmse_deg": 1.581408
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.058567,
+            "heading_rmse_deg": 4.762965
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017356,
+            "heading_rmse_deg": 0.270987
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.021763,
+            "heading_rmse_deg": 0.65965
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.021991,
+            "heading_rmse_deg": 3.058727
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017402,
+            "heading_rmse_deg": 0.293539
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.021893,
+            "heading_rmse_deg": 0.656017
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.022937,
+            "heading_rmse_deg": 3.240795
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4700,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.001549,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011116,
+            "heading_rmse_deg": 0.888123
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.015941,
+            "heading_rmse_deg": 1.581408
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.058567,
+            "heading_rmse_deg": 4.762965
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015275,
+            "heading_rmse_deg": 1.965444
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.083673,
+            "heading_rmse_deg": 5.252202
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.038116,
+            "heading_rmse_deg": 5.397538
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017402,
+            "heading_rmse_deg": 0.293539
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.021893,
+            "heading_rmse_deg": 0.656017
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.022937,
+            "heading_rmse_deg": 3.240795
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4701,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.008355,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.002925,
+            "heading_rmse_deg": 0.706663
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.018773,
+            "heading_rmse_deg": 1.353037
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.054072,
+            "heading_rmse_deg": 4.793773
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015836,
+            "heading_rmse_deg": 0.568256
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.009341,
+            "heading_rmse_deg": 0.949325
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.022609,
+            "heading_rmse_deg": 2.697103
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015919,
+            "heading_rmse_deg": 0.607604
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.00936,
+            "heading_rmse_deg": 1.032386
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.022774,
+            "heading_rmse_deg": 2.751698
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4701,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.008355,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.002925,
+            "heading_rmse_deg": 0.706663
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.018773,
+            "heading_rmse_deg": 1.353037
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.054072,
+            "heading_rmse_deg": 4.793773
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018512,
+            "heading_rmse_deg": 2.401824
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.073382,
+            "heading_rmse_deg": 5.936021
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037007,
+            "heading_rmse_deg": 5.393987
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015919,
+            "heading_rmse_deg": 0.607604
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.00936,
+            "heading_rmse_deg": 1.032386
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.022774,
+            "heading_rmse_deg": 2.751698
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4702,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.030062,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.003708,
+            "heading_rmse_deg": 0.930766
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.019106,
+            "heading_rmse_deg": 1.238456
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.040076,
+            "heading_rmse_deg": 4.315187
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01622,
+            "heading_rmse_deg": 0.579325
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.024373,
+            "heading_rmse_deg": 1.548264
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.052873,
+            "heading_rmse_deg": 2.435595
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.016305,
+            "heading_rmse_deg": 0.588467
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.024238,
+            "heading_rmse_deg": 1.62221
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.053734,
+            "heading_rmse_deg": 2.450604
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4702,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.969938,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.003708,
+            "heading_rmse_deg": 0.930766
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.019106,
+            "heading_rmse_deg": 1.238456
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.040076,
+            "heading_rmse_deg": 4.315187
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.017096,
+            "heading_rmse_deg": 1.645105
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.0813,
+            "heading_rmse_deg": 3.919298
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.053441,
+            "heading_rmse_deg": 2.857612
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.016305,
+            "heading_rmse_deg": 0.588467
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.024238,
+            "heading_rmse_deg": 1.62221
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.053734,
+            "heading_rmse_deg": 2.450604
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4703,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.032338,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.004293,
+            "heading_rmse_deg": 0.709996
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.032099,
+            "heading_rmse_deg": 1.927805
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.072262,
+            "heading_rmse_deg": 4.113336
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.020734,
+            "heading_rmse_deg": 0.655858
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.025218,
+            "heading_rmse_deg": 0.823964
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.025119,
+            "heading_rmse_deg": 2.457151
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.020893,
+            "heading_rmse_deg": 0.750248
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02539,
+            "heading_rmse_deg": 0.936722
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.026161,
+            "heading_rmse_deg": 2.518083
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4703,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.032338,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.004293,
+            "heading_rmse_deg": 0.709996
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.032099,
+            "heading_rmse_deg": 1.927805
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.072262,
+            "heading_rmse_deg": 4.113336
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.018814,
+            "heading_rmse_deg": 1.520054
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.077905,
+            "heading_rmse_deg": 4.840267
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.028415,
+            "heading_rmse_deg": 4.581848
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.020893,
+            "heading_rmse_deg": 0.750248
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.02539,
+            "heading_rmse_deg": 0.936722
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.026161,
+            "heading_rmse_deg": 2.518083
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4704,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.007661,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.008951,
+            "heading_rmse_deg": 1.09162
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.009308,
+            "heading_rmse_deg": 1.05471
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.036059,
+            "heading_rmse_deg": 3.521042
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.012615,
+            "heading_rmse_deg": 0.56806
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.015276,
+            "heading_rmse_deg": 0.910959
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.034162,
+            "heading_rmse_deg": 1.732804
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.0127,
+            "heading_rmse_deg": 0.599146
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.015158,
+            "heading_rmse_deg": 0.896456
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037372,
+            "heading_rmse_deg": 1.715824
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4704,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.992339,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.008951,
+            "heading_rmse_deg": 1.09162
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.009308,
+            "heading_rmse_deg": 1.05471
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.036059,
+            "heading_rmse_deg": 3.521042
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.010805,
+            "heading_rmse_deg": 1.546047
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.069198,
+            "heading_rmse_deg": 4.7026
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.054918,
+            "heading_rmse_deg": 4.673338
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.0127,
+            "heading_rmse_deg": 0.599146
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.015158,
+            "heading_rmse_deg": 0.896456
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037372,
+            "heading_rmse_deg": 1.715824
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4705,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.050693,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01536,
+            "heading_rmse_deg": 1.366223
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.010329,
+            "heading_rmse_deg": 0.825786
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.067262,
+            "heading_rmse_deg": 6.451499
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013862,
+            "heading_rmse_deg": 0.404479
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.011599,
+            "heading_rmse_deg": 0.663191
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.038121,
+            "heading_rmse_deg": 3.244342
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01392,
+            "heading_rmse_deg": 0.444108
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.008542,
+            "heading_rmse_deg": 0.861827
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.040628,
+            "heading_rmse_deg": 3.517977
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4705,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.050693,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01536,
+            "heading_rmse_deg": 1.366223
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.010329,
+            "heading_rmse_deg": 0.825786
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.067262,
+            "heading_rmse_deg": 6.451499
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015908,
+            "heading_rmse_deg": 2.10272
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.082745,
+            "heading_rmse_deg": 5.190487
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.047394,
+            "heading_rmse_deg": 5.234335
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01392,
+            "heading_rmse_deg": 0.444108
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.008542,
+            "heading_rmse_deg": 0.861827
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.040628,
+            "heading_rmse_deg": 3.517977
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4706,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.045168,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.003299,
+            "heading_rmse_deg": 0.548719
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.005636,
+            "heading_rmse_deg": 0.480358
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.075849,
+            "heading_rmse_deg": 7.029726
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024077,
+            "heading_rmse_deg": 0.836131
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.010317,
+            "heading_rmse_deg": 0.696212
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.040163,
+            "heading_rmse_deg": 3.663405
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024163,
+            "heading_rmse_deg": 0.86662
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.010941,
+            "heading_rmse_deg": 0.693694
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042326,
+            "heading_rmse_deg": 4.049449
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4706,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.045168,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.003299,
+            "heading_rmse_deg": 0.548719
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.005636,
+            "heading_rmse_deg": 0.480358
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.075849,
+            "heading_rmse_deg": 7.029726
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.028746,
+            "heading_rmse_deg": 2.701746
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.067885,
+            "heading_rmse_deg": 5.423878
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.056513,
+            "heading_rmse_deg": 6.465279
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.024163,
+            "heading_rmse_deg": 0.86662
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.010941,
+            "heading_rmse_deg": 0.693694
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042326,
+            "heading_rmse_deg": 4.049449
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4707,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.014644,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.003673,
+            "heading_rmse_deg": 0.376953
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.0076,
+            "heading_rmse_deg": 0.670579
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037104,
+            "heading_rmse_deg": 4.448352
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.015575,
+            "heading_rmse_deg": 0.348712
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.007658,
+            "heading_rmse_deg": 0.770212
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.024996,
+            "heading_rmse_deg": 2.824149
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01565,
+            "heading_rmse_deg": 0.388235
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.007375,
+            "heading_rmse_deg": 0.749867
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.027027,
+            "heading_rmse_deg": 3.017145
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4707,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.014644,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.003673,
+            "heading_rmse_deg": 0.376953
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.0076,
+            "heading_rmse_deg": 0.670579
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037104,
+            "heading_rmse_deg": 4.448352
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.014208,
+            "heading_rmse_deg": 1.920202
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.071864,
+            "heading_rmse_deg": 5.127197
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.045574,
+            "heading_rmse_deg": 5.224014
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.01565,
+            "heading_rmse_deg": 0.388235
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.007375,
+            "heading_rmse_deg": 0.749867
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.027027,
+            "heading_rmse_deg": 3.017145
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4708,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.014963,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.005305,
+            "heading_rmse_deg": 0.823445
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.012379,
+            "heading_rmse_deg": 0.742161
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037046,
+            "heading_rmse_deg": 3.677324
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011195,
+            "heading_rmse_deg": 0.219332
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.021146,
+            "heading_rmse_deg": 0.745996
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.042078,
+            "heading_rmse_deg": 3.082524
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011262,
+            "heading_rmse_deg": 0.244233
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.020977,
+            "heading_rmse_deg": 0.788499
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.04314,
+            "heading_rmse_deg": 3.286771
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4708,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.014963,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.005305,
+            "heading_rmse_deg": 0.823445
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.012379,
+            "heading_rmse_deg": 0.742161
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.037046,
+            "heading_rmse_deg": 3.677324
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.010651,
+            "heading_rmse_deg": 1.976393
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.080572,
+            "heading_rmse_deg": 5.011856
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.03297,
+            "heading_rmse_deg": 4.921293
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.011262,
+            "heading_rmse_deg": 0.244233
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.020977,
+            "heading_rmse_deg": 0.788499
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.04314,
+            "heading_rmse_deg": 3.286771
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4709,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": -0.011679,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.007132,
+            "heading_rmse_deg": 0.854532
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.008395,
+            "heading_rmse_deg": 1.034544
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.036711,
+            "heading_rmse_deg": 5.018719
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.006517,
+            "heading_rmse_deg": 0.454462
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.01183,
+            "heading_rmse_deg": 0.815878
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.024211,
+            "heading_rmse_deg": 2.779081
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.006551,
+            "heading_rmse_deg": 0.465026
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.012132,
+            "heading_rmse_deg": 0.855285
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.024926,
+            "heading_rmse_deg": 2.868988
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4709,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 0.988321,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.007132,
+            "heading_rmse_deg": 0.854532
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.008395,
+            "heading_rmse_deg": 1.034544
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.036711,
+            "heading_rmse_deg": 5.018719
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.010235,
+            "heading_rmse_deg": 2.176502
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.071193,
+            "heading_rmse_deg": 4.849111
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.034173,
+            "heading_rmse_deg": 4.766968
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.006551,
+            "heading_rmse_deg": 0.465026
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.012132,
+            "heading_rmse_deg": 0.855285
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.024926,
+            "heading_rmse_deg": 2.868988
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4710,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.024324,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009185,
+            "heading_rmse_deg": 1.25268
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.017723,
+            "heading_rmse_deg": 1.424098
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.068291,
+            "heading_rmse_deg": 4.71864
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.006815,
+            "heading_rmse_deg": 0.359827
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.008045,
+            "heading_rmse_deg": 0.66191
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.022851,
+            "heading_rmse_deg": 2.935992
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.006817,
+            "heading_rmse_deg": 0.32941
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.006268,
+            "heading_rmse_deg": 0.671845
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.023441,
+            "heading_rmse_deg": 3.029795
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4710,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.024324,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.009185,
+            "heading_rmse_deg": 1.25268
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.017723,
+            "heading_rmse_deg": 1.424098
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.068291,
+            "heading_rmse_deg": 4.71864
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.008858,
+            "heading_rmse_deg": 2.217624
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.080141,
+            "heading_rmse_deg": 5.416811
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.044384,
+            "heading_rmse_deg": 5.525115
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.006817,
+            "heading_rmse_deg": 0.32941
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.006268,
+            "heading_rmse_deg": 0.671845
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.023441,
+            "heading_rmse_deg": 3.029795
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4711,
+      "injected_gyro_bias_deg_s": 0.0,
+      "stationary_bias_estimate_deg_s": 0.005944,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.012109,
+            "heading_rmse_deg": 1.192552
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.018873,
+            "heading_rmse_deg": 1.777868
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.041466,
+            "heading_rmse_deg": 4.325301
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.010771,
+            "heading_rmse_deg": 0.368397
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.011644,
+            "heading_rmse_deg": 0.814157
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.019099,
+            "heading_rmse_deg": 2.515205
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.010785,
+            "heading_rmse_deg": 0.380168
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.011044,
+            "heading_rmse_deg": 0.948575
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.020124,
+            "heading_rmse_deg": 2.57518
+          }
+        }
+      }
+    },
+    {
+      "route": "stop_and_reverse",
+      "seed": 4711,
+      "injected_gyro_bias_deg_s": 1.0,
+      "stationary_bias_estimate_deg_s": 1.005944,
+      "methods": {
+        "wheel_only": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.012109,
+            "heading_rmse_deg": 1.192552
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.018873,
+            "heading_rmse_deg": 1.777868
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.041466,
+            "heading_rmse_deg": 4.325301
+          }
+        },
+        "wheel_gyro_position": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.013192,
+            "heading_rmse_deg": 2.131196
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.078516,
+            "heading_rmse_deg": 4.893894
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.026201,
+            "heading_rmse_deg": 4.442612
+          }
+        },
+        "wheel_gyro_position_calibrated": {
+          "before_outage": {
+            "samples": 40,
+            "position_rmse_m": 0.010785,
+            "heading_rmse_deg": 0.380168
+          },
+          "during_outage": {
+            "samples": 35,
+            "position_rmse_m": 0.011044,
+            "heading_rmse_deg": 0.948575
+          },
+          "after_outage": {
+            "samples": 45,
+            "position_rmse_m": 0.020124,
+            "heading_rmse_deg": 2.57518
+          }
+        }
+      }
+    }
+  ]
+}

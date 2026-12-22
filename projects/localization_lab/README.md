@@ -1,8 +1,8 @@
 # Rover Localization Under Sensor Loss
 
-A matched MuJoCo experiment tests how well a filter can learn odometry scale while position fixes are available and use that calibration through a blackout.
+A headless MuJoCo study estimates position, yaw, and gyro bias from the rover's left and right joint-velocity sensors and IMU yaw rate. Position fixes are simulated independently at 2 Hz and withheld from 4.0 to 7.5 seconds. Simulator pose is used to produce the sparse fixes and score the estimates.
 
-With persistent bias and a **3.5 s outage**, outage drift fell from **0.215 m** with a position-only Kalman filter to **0.064 m** with a bias-state filter. A separate history-calibrated filter reached **0.067 m** on the same inputs. [Raw results](bias-study-results.json)
+In paired runs with **1°/s gyro bias**, stationary calibration reduced outage heading RMSE from **4.94° to 2.78°** and position RMSE from **0.098 m to 0.057 m** against the uncalibrated fusion baseline. Wheel-only dead reckoning still had the lowest outage position error on this workload (**0.041 m**). After position fixes returned, calibrated fusion reached **0.035 m** versus **0.062 m** for wheels alone. [Per-route and per-seed evidence](encoder-gyro-results.json)
 
 ![Outage drift rises with outage duration. The bias-state and history-calibrated filters reduce drift with persistent bias. An unobserved gain change increases drift for every filter.](bias-study.png)
 
@@ -15,15 +15,25 @@ With persistent bias and a **3.5 s outage**, outage drift fell from **0.215 m** 
 
 ## Quickstart
 
-From a checkout with Python 3.12 or later, install the pinned analysis packages and simulate all conditions. The study runs headlessly on CPU.
+From a checkout with Python 3.12 or later, simulate all three routes on CPU. The study compares wheel-only dead reckoning, wheel and gyro fusion with periodic position fixes, and the same fusion with stationary calibration and gyro-bias estimation. The three methods receive the same noisy encoder samples. The two fusion methods receive the same gyro samples and fixes.
 
 ```sh
-python -m pip install '.[simulation,test]' -r projects/localization_lab/requirements.txt
-python -m projects.localization_lab.bias_study --output /tmp/localization-bias.json --plot /tmp/localization-bias.png
+python -m pip install '.[simulation,test]'
+python -m projects.localization_lab.sensor_fusion --output /tmp/encoder-gyro-results.json
 python -m pytest -q projects/localization_lab
 ```
 
-For a quick execution check, add `--trials 2` and omit `--plot`. The default uses seeds 2000–2047 for each route and condition.
+The study uses 12 seeds per route and two paired gyro bias conditions. The gyro-bias calibration uses half a second of stationary IMU readings before the drive. The filter trusts fixes according to a fixed assumed measurement variance. The simulator varies actual fix noise by run. These results describe simulated sensor readouts and a constant gyro bias stress, with real hardware and in-motion bias changes still to be characterized.
+
+| 1°/s gyro bias | Position RMSE during outage | Heading RMSE during outage | Position RMSE after outage |
+| --- | ---: | ---: | ---: |
+| Wheel encoders only | 0.041 m | 2.33° | 0.062 m |
+| Wheel encoders, gyro and fixes | 0.098 m | 4.94° | 0.044 m |
+| Fusion with gyro-bias calibration | 0.057 m | 2.78° | 0.035 m |
+
+## Historical synthetic-displacement study
+
+The earlier bias and recovery studies synthesized noisy displacement from simulator pose. Their archived results address the behavior of the scale estimators under known gain changes. To reproduce that comparison, use `python -m projects.localization_lab.bias_study --output /tmp/localization-bias.json`. [Raw results](bias-study-results.json)
 
 ## Architecture
 
@@ -86,9 +96,10 @@ For a **3.5 s gain-jump outage**, the frozen 95th-percentile gate reduced pooled
 
 Across all **18** gain-jump route and duration combinations, the fixed filter fell within the next-fix bounds in zero cells for all three measures. Recovery reached **9/18** for position NEES, **8/18** for NIS, and **6/18** for full-state NEES. It triggered on **582/864** gain-jump trials and **42/864** stable-gain trials. These counts pool conditions that reuse planned seed draws, so interpret them descriptively. Short outages often supply too little evidence to trip the innovation gate. Real rover measurements and broader gain-changing conditions need separate calibration.
 
-The `.json.gz` files contain ordinary JSON. Use `gzip -dc` to unpack them. Reproduce the development sweep and frozen evaluation with:
+The `.json.gz` files contain ordinary JSON. Use `gzip -dc` to unpack them. Install the analysis dependencies to reproduce the development sweep, frozen evaluation, and PNG chart.
 
 ```sh
+python -m pip install -r projects/localization_lab/requirements.txt
 python -m projects.localization_lab.recovery_study --calibrate --output /tmp/recovery-development.json
 python -m projects.localization_lab.recovery_study --nis-gate 5.991464547107979 --walk-std 0.20 \
   --output /tmp/recovery-results.json --plot /tmp/recovery-study.png
@@ -111,5 +122,5 @@ Test whether a separately measured motion cue can detect a gain change during th
 
 ## Historical single-route demo
 
-The first version compared wheel odometry with position-fix fusion during one 3.5 s outage. Across eight seeds, post-outage RMSE was **0.377 m** for wheel odometry and **0.045 m** for fusion. The demo illustrates recovery after fixes resume. Run it with `python -m projects.localization_lab.localize`. [Historical demo](../../docs/demos/04_Rover_Localization_Demo.mp4)
+The first version compared simulated displacement with position-fix fusion during one 3.5 s outage. Across eight seeds, post-outage RMSE was **0.377 m** for dead reckoning and **0.045 m** for fusion. Run the historical demo's experiment with `python -m projects.localization_lab.localize`. [Historical demo](../../docs/demos/04_Rover_Localization_Demo.mp4)
 

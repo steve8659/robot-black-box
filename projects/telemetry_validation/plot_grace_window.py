@@ -48,125 +48,50 @@ def results_from_report(report: Mapping) -> list[Result]:
 
 
 def render(report: Mapping, output: Path) -> None:
-    from matplotlib.backends.backend_agg import FigureCanvasAgg
-    from matplotlib.figure import Figure
-    from matplotlib.ticker import MaxNLocator
+    import altair as alt
 
     results = results_from_report(report)
     baseline = results[0]
     labeled_losses = baseline.detected_losses + baseline.missed_losses
-    ink = "#172845"
-    muted = "#435879"
-    line = "#d7e2ed"
-    teal = "#007d78"
-    close = "#68468b"
-    flush = "#8e4b0a"
-    paper = "#ffffff"
-
-    figure = Figure(figsize=(8.4, 7.1), dpi=165, facecolor=paper)
-    FigureCanvasAgg(figure)
-    figure.text(0.085, 0.936, "Telemetry loss detection tradeoff", fontsize=23, color=ink, weight="bold")
-    figure.text(
-        0.085,
-        0.895,
-        f"{report['replays']} matched simulated replays · {labeled_losses} labeled losses",
-        fontsize=12,
-        color=muted,
-    )
-
-    chart = figure.add_axes((0.125, 0.424, 0.825, 0.410))
-    online = [row for row in results[:-1] if row.delay_seconds is not None]
-    chart.plot(
-        [row.delay_seconds for row in online],
-        [row.false_alerts for row in online],
-        color=teal,
-        linewidth=2.0,
-        zorder=2,
-    )
-    offsets = ((12, 9), (14, -2), (12, 5), (12, 11), (12, 11), (-10, 13))
-    for index, row in enumerate(results):
-        if row.delay_seconds is None:
-            continue
-        is_close = row.method == "replay_close"
-        color = close if is_close else teal
-        chart.scatter(
-            row.delay_seconds,
-            row.false_alerts,
-            marker="s" if is_close else "o",
-            s=59,
-            facecolors=color,
-            edgecolors=paper,
-            linewidths=1,
-            zorder=3,
-        )
-        chart.annotate(
-            METHOD_LABELS[row.method],
-            (row.delay_seconds, row.false_alerts),
-            xytext=offsets[index],
-            textcoords="offset points",
-            ha="right" if is_close else "left",
-            va="center",
-            color=color,
-            fontsize=10,
-            weight="semibold",
-        )
-
-    chart.set_xlabel("p95 time from sample capture to true-loss alert (seconds)", fontsize=11, color=ink, labelpad=9)
-    chart.set_ylabel("False loss alerts", fontsize=11, color=ink, labelpad=9)
-    chart.set_axisbelow(True)
-    chart.margins(x=0.075, y=0.14)
-    chart.yaxis.set_major_locator(MaxNLocator(integer=True, nbins=5))
-    chart.grid(axis="y", color=line, linewidth=0.8)
-    chart.tick_params(axis="both", labelsize=9.5, colors=muted, length=0, pad=7)
-    chart.spines[["top", "right"]].set_visible(False)
-    chart.spines[["bottom", "left"]].set_color(line)
-
-    table = figure.add_axes((0.085, 0.118, 0.865, 0.220))
-    table.set_axis_off()
-    body = [
-        [
-            METHOD_LABELS[row.method],
-            "—" if row.delay_seconds is None else f"{row.delay_seconds:.2f} s",
-            str(row.false_alerts),
-            f"{row.detected_losses}/{labeled_losses}",
-            str(row.flushed_losses),
-        ]
+    labels = list(METHOD_LABELS.values())
+    values = [
+        {
+            "method": METHOD_LABELS[row.method], "delay": row.delay_seconds,
+            "p95": "—" if row.delay_seconds is None else f"{row.delay_seconds:.2f} s",
+            "false_alerts": row.false_alerts, "flushed": row.flushed_losses,
+            "detected": f"{row.detected_losses}/{labeled_losses}",
+            "online": row.method != "replay_close",
+        }
         for row in results
     ]
-    values = table.table(
-        cellText=body,
-        colLabels=["Detector", "True-loss p95", "False alerts", "Detected", "Flushed"],
-        colWidths=[0.31, 0.195, 0.18, 0.18, 0.135],
-        cellLoc="right",
-        colLoc="right",
-        bbox=(0, 0, 1, 1),
+    data = alt.Data(values=values)
+    basis = alt.Chart(data).encode(
+        x=alt.X("delay:Q", title="p95 capture-to-alert time (seconds)"),
+        y=alt.Y("false_alerts:Q", title="Premature loss alerts"),
     )
-    values.auto_set_font_size(False)
-    values.set_fontsize(11)
-    for (index, column), cell in values.get_celld().items():
-        cell.set_linewidth(0)
-        cell.PAD = 0.07
-        if column == 0:
-            cell.get_text().set_ha("left")
-        if index == 0:
-            cell.set_facecolor("#e9f1f7")
-            cell.set_text_props(color=ink, weight="bold")
-        elif results[index - 1].flushed_losses:
-            cell.set_facecolor("#fbf4ea")
-            cell.set_text_props(color=flush, weight="semibold")
-        else:
-            cell.set_facecolor(paper if index % 2 == 0 else "#f5f8fb")
-            cell.set_text_props(color=close if index == len(results) else ink)
+    online = basis.transform_filter(alt.datum.online).mark_line(color="#087c6d", opacity=0.65)
+    points = basis.mark_point(filled=True, size=100).encode(
+        color=alt.Color("method:N", title="Detector", sort=labels),
+        shape=alt.Shape("online:N", legend=None),
+    )
+    tradeoff = (online + points).properties(width=610, height=300)
 
-    figure.text(
-        0.085,
-        0.074,
-        "Flushed counts true losses announced at close before their grace timers expired.",
-        fontsize=10,
-        color=muted,
-    )
-    figure.text(0.085, 0.048, "Delay includes detected losses only.", fontsize=10, color=muted)
-    figure.savefig(output, format="png", facecolor=paper, metadata={"Software": "Robot Black Box"})
+    columns = []
+    for label, field, width in (
+        ("Detector", "method", 150), ("True-loss p95", "p95", 115), ("False alerts", "false_alerts", 100),
+        ("Detected", "detected", 100), ("Flushed", "flushed", 100),
+    ):
+        columns.append(alt.Chart(data).mark_text(fontSize=13).encode(
+            y=alt.Y("method:N", sort=labels, axis=None), text=alt.Text(field=field, type="nominal"),
+        ).properties(title=label, width=width, height=145))
+
+    chart = alt.vconcat(tradeoff, alt.hconcat(*columns)).properties(title=alt.Title(
+        "Synthetic telemetry grace-window regression",
+        subtitle=[f"{report['replays']} matched replays",
+                  "Flushed losses are reported at stream close. Delay covers detected losses."],
+        anchor="start",
+    )).configure_view(stroke=None)
+    chart.save(str(output), format="png")
 
 
 def main() -> None:

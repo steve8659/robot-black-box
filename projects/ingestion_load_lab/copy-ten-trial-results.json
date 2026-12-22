@@ -1,0 +1,1167 @@
+{
+  "environment": {
+    "postgresql": "16.2",
+    "fastapi": "0.141.1",
+    "psycopg": "3.3.10",
+    "uvicorn": "0.52.1",
+    "mujoco": "3.3.7",
+    "application_workers": 1,
+    "api_pool_connections": 4,
+    "run_order": [
+      "baseline",
+      "revised"
+    ],
+    "database_reset": "one fresh database per version",
+    "client_and_server_host": "same Linux host, nine CPUs visible",
+    "access_log": false,
+    "http_socket_timeout_seconds": 15
+  },
+  "server_commits": {
+    "baseline": "09c1ac81b2099dac11dad990ed3e47afbc404720",
+    "revised": "63cd951860e1e26d87656dd7b7d7a7e337dd0ad6"
+  },
+  "sweeps": [
+    {
+      "label": "baseline",
+      "started_at_utc": "2026-12-22T02:43:37+00:00",
+      "complete": true,
+      "environment": {
+        "client_python": "3.12.16",
+        "client_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "client_cpu_affinity_count": 9
+      },
+      "workload": {
+        "concurrency_levels": [
+          200
+        ],
+        "trials_per_level": 10,
+        "writes_per_trial": 600,
+        "samples_per_recording": 600,
+        "warmup_requests_per_trial": 100,
+        "fixture_seed": 42,
+        "fresh_writes_per_trial": 300,
+        "equivalent_retries_per_trial": 270,
+        "conflicting_writes_per_trial": 30,
+        "id_prefix": "bench-6789fab54a"
+      },
+      "results": [
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-0-0-s28: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-0-0-s13: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-0-0-s24: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-0-0-s24: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-0-0-s25: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-0-0-n00165: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-0-0-n00121: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-0-0-n00176: expected 201, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 28.426,
+          "requests_per_second": 21.11,
+          "statuses": {
+            "200": 263,
+            "201": 294,
+            "409": 30,
+            "TimeoutError": 13
+          },
+          "latency": {
+            "p50_ms": 9059.799,
+            "p95_ms": 12797.824,
+            "p99_ms": 15015.297
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 294,
+              "latency": {
+                "p50_ms": 9198.577,
+                "p95_ms": 12800.004,
+                "p99_ms": 15017.297
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 263,
+              "latency": {
+                "p50_ms": 9012.234,
+                "p95_ms": 12799.577,
+                "p99_ms": 15015.297
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 5911.571,
+                "p95_ms": 10914.814,
+                "p99_ms": 11418.449
+              }
+            }
+          },
+          "invalid_responses": 13
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-1-0-s02: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-1-0-n00174: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-1-0-n00040: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-1-0-s30: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-1-0-n00129: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-1-0-n00118: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-1-0-n00276: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-1-0-s11: expected 200, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 30.93,
+          "requests_per_second": 19.4,
+          "statuses": {
+            "200": 251,
+            "201": 267,
+            "409": 30,
+            "TimeoutError": 52
+          },
+          "latency": {
+            "p50_ms": 9543.343,
+            "p95_ms": 15014.364,
+            "p99_ms": 15051.243
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 267,
+              "latency": {
+                "p50_ms": 9605.176,
+                "p95_ms": 15015.301,
+                "p99_ms": 15062.159
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 251,
+              "latency": {
+                "p50_ms": 9531.364,
+                "p95_ms": 15013.097,
+                "p99_ms": 15043.906
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 6191.676,
+                "p95_ms": 8536.532,
+                "p99_ms": 10620.782
+              }
+            }
+          },
+          "invalid_responses": 52
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 25.697,
+          "requests_per_second": 23.35,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 7360.118,
+            "p95_ms": 13001.681,
+            "p99_ms": 14731.446
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 7562.541,
+                "p95_ms": 13030.932,
+                "p99_ms": 14731.446
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 7241.431,
+                "p95_ms": 12990.621,
+                "p99_ms": 14747.171
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 5281.84,
+                "p95_ms": 9650.271,
+                "p99_ms": 10618.895
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-3-0-n00192: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-3-0-n00171: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-3-0-n00014: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-3-0-n00092: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-3-0-n00142: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-3-0-n00074: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-3-0-n00211: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-3-0-n00009: expected 201, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 31.492,
+          "requests_per_second": 19.05,
+          "statuses": {
+            "200": 260,
+            "201": 281,
+            "409": 30,
+            "TimeoutError": 29
+          },
+          "latency": {
+            "p50_ms": 9168.417,
+            "p95_ms": 14313.821,
+            "p99_ms": 15073.685
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 281,
+              "latency": {
+                "p50_ms": 9596.367,
+                "p95_ms": 15021.41,
+                "p99_ms": 15077.403
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 260,
+              "latency": {
+                "p50_ms": 9135.89,
+                "p95_ms": 12852.355,
+                "p99_ms": 15073.685
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 5382.788,
+                "p95_ms": 11500.214,
+                "p99_ms": 11645.125
+              }
+            }
+          },
+          "invalid_responses": 29
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-4-0-s02: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-4-0-n00238: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-4-0-s05: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-4-0-n00293: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-4-0-s06: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-4-0-n00011: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-4-0-s30: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-4-0-s30: expected 200, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 41.277,
+          "requests_per_second": 14.54,
+          "statuses": {
+            "200": 209,
+            "201": 203,
+            "409": 29,
+            "TimeoutError": 159
+          },
+          "latency": {
+            "p50_ms": 13417.345,
+            "p95_ms": 15020.673,
+            "p99_ms": 15371.3
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 203,
+              "latency": {
+                "p50_ms": 14120.745,
+                "p95_ms": 15044.33,
+                "p99_ms": 15377.853
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 209,
+              "latency": {
+                "p50_ms": 13243.691,
+                "p95_ms": 15016.072,
+                "p99_ms": 15344.491
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 29,
+              "latency": {
+                "p50_ms": 10037.69,
+                "p95_ms": 14224.245,
+                "p99_ms": 15015.869
+              }
+            }
+          },
+          "invalid_responses": 159
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-5-0-n00156: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-5-0-n00015: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-5-0-s02: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-5-0-s24: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-5-0-n00193: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-5-0-n00119: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-5-0-n00244: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-5-0-s12: expected 200, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 42.086,
+          "requests_per_second": 14.26,
+          "statuses": {
+            "200": 234,
+            "201": 241,
+            "409": 29,
+            "TimeoutError": 96
+          },
+          "latency": {
+            "p50_ms": 13485.766,
+            "p95_ms": 15047.138,
+            "p99_ms": 15105.932
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 241,
+              "latency": {
+                "p50_ms": 13605.702,
+                "p95_ms": 15054.545,
+                "p99_ms": 15104.767
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 234,
+              "latency": {
+                "p50_ms": 13461.707,
+                "p95_ms": 15038.809,
+                "p99_ms": 15120.328
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 29,
+              "latency": {
+                "p50_ms": 8266.067,
+                "p95_ms": 14491.997,
+                "p99_ms": 15033.508
+              }
+            }
+          },
+          "invalid_responses": 96
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-6-0-n00022: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-6-0-n00039: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-6-0-s26: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-6-0-n00131: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-6-0-n00087: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-6-0-n00040: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-6-0-n00232: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-6-0-s23: expected 200, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 32.7,
+          "requests_per_second": 18.35,
+          "statuses": {
+            "200": 259,
+            "201": 283,
+            "409": 30,
+            "TimeoutError": 28
+          },
+          "latency": {
+            "p50_ms": 10118.87,
+            "p95_ms": 14132.354,
+            "p99_ms": 15120.91
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 283,
+              "latency": {
+                "p50_ms": 10184.306,
+                "p95_ms": 15020.191,
+                "p99_ms": 15121.408
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 259,
+              "latency": {
+                "p50_ms": 10090.714,
+                "p95_ms": 13186.231,
+                "p99_ms": 15097.233
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 6572.828,
+                "p95_ms": 11540.797,
+                "p99_ms": 12772.961
+              }
+            }
+          },
+          "invalid_responses": 28
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-7-0-n00250: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-7-0-s21: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-7-0-s02: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-7-0-n00062: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-7-0-s07: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-7-0-s04: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-7-0-s15: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-7-0-n00083: expected 201, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 31.323,
+          "requests_per_second": 19.16,
+          "statuses": {
+            "200": 260,
+            "201": 285,
+            "409": 30,
+            "TimeoutError": 25
+          },
+          "latency": {
+            "p50_ms": 9636.69,
+            "p95_ms": 14137.29,
+            "p99_ms": 15027.356
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 285,
+              "latency": {
+                "p50_ms": 9772.894,
+                "p95_ms": 14980.84,
+                "p99_ms": 15033.494
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 260,
+              "latency": {
+                "p50_ms": 9628.247,
+                "p95_ms": 12865.056,
+                "p99_ms": 15022.539
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 6547.221,
+                "p95_ms": 9703.189,
+                "p99_ms": 12618.217
+              }
+            }
+          },
+          "invalid_responses": 25
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-8-0-s21: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-8-0-n00205: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-8-0-n00058: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-8-0-n00081: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-8-0-s12: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-8-0-n00297: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-8-0-s21: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-8-0-s08: expected 200, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 31.098,
+          "requests_per_second": 19.29,
+          "statuses": {
+            "200": 252,
+            "201": 276,
+            "409": 30,
+            "TimeoutError": 42
+          },
+          "latency": {
+            "p50_ms": 8683.244,
+            "p95_ms": 15013.968,
+            "p99_ms": 15073.395
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 276,
+              "latency": {
+                "p50_ms": 8764.053,
+                "p95_ms": 15013.532,
+                "p99_ms": 15064.332
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 252,
+              "latency": {
+                "p50_ms": 8664.989,
+                "p95_ms": 15014.359,
+                "p99_ms": 15089.66
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 5923.022,
+                "p95_ms": 11033.933,
+                "p99_ms": 11294.419
+              }
+            }
+          },
+          "invalid_responses": 42
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [
+            "bench-6789fab54a-9-0-n00005: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-9-0-n00037: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-9-0-s26: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-9-0-s31: expected 200, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-9-0-n00097: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-9-0-n00160: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-9-0-n00161: expected 201, got TimeoutError or an unexpected body",
+            "bench-6789fab54a-9-0-n00261: expected 201, got TimeoutError or an unexpected body"
+          ],
+          "requests": 600,
+          "elapsed_s": 29.299,
+          "requests_per_second": 20.48,
+          "statuses": {
+            "200": 267,
+            "201": 292,
+            "409": 30,
+            "TimeoutError": 11
+          },
+          "latency": {
+            "p50_ms": 8890.08,
+            "p95_ms": 13783.813,
+            "p99_ms": 15032.9
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 292,
+              "latency": {
+                "p50_ms": 9053.793,
+                "p95_ms": 13981.735,
+                "p99_ms": 15032.9
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 267,
+              "latency": {
+                "p50_ms": 8840.129,
+                "p95_ms": 12871.258,
+                "p99_ms": 15042.754
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 5865.496,
+                "p95_ms": 9133.738,
+                "p99_ms": 9281.908
+              }
+            }
+          },
+          "invalid_responses": 11
+        }
+      ]
+    },
+    {
+      "label": "revised",
+      "started_at_utc": "2026-12-22T02:50:14+00:00",
+      "complete": true,
+      "environment": {
+        "client_python": "3.12.16",
+        "client_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "client_cpu_affinity_count": 9
+      },
+      "workload": {
+        "concurrency_levels": [
+          200
+        ],
+        "trials_per_level": 10,
+        "writes_per_trial": 600,
+        "samples_per_recording": 600,
+        "warmup_requests_per_trial": 100,
+        "fixture_seed": 42,
+        "fresh_writes_per_trial": 300,
+        "equivalent_retries_per_trial": 270,
+        "conflicting_writes_per_trial": 30,
+        "id_prefix": "bench-2bab95d61e"
+      },
+      "results": [
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 20.304,
+          "requests_per_second": 29.55,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 6722.838,
+            "p95_ms": 7746.065,
+            "p99_ms": 9050.691
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 6722.838,
+                "p95_ms": 7809.289,
+                "p99_ms": 9052.398
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 6792.848,
+                "p95_ms": 7735.675,
+                "p99_ms": 9050.691
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 4859.973,
+                "p95_ms": 6170.387,
+                "p99_ms": 6540.641
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 17.86,
+          "requests_per_second": 33.59,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 5524.527,
+            "p95_ms": 7102.401,
+            "p99_ms": 7488.653
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 5627.648,
+                "p95_ms": 7173.273,
+                "p99_ms": 7900.807
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 5647.35,
+                "p95_ms": 7100.411,
+                "p99_ms": 7488.653
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 4673.413,
+                "p95_ms": 6372.859,
+                "p99_ms": 6491.443
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 16.334,
+          "requests_per_second": 36.73,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 5188.592,
+            "p95_ms": 6506.317,
+            "p99_ms": 6982.868
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 5277.116,
+                "p95_ms": 6562.016,
+                "p99_ms": 7023.578
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 5264.197,
+                "p95_ms": 6504.343,
+                "p99_ms": 6948.064
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 3629.688,
+                "p95_ms": 4725.069,
+                "p99_ms": 4883.38
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 21.03,
+          "requests_per_second": 28.53,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 6843.056,
+            "p95_ms": 8477.923,
+            "p99_ms": 8643.931
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 6945.027,
+                "p95_ms": 8523.276,
+                "p99_ms": 8643.931
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 6850.442,
+                "p95_ms": 8470.447,
+                "p99_ms": 8769.471
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 5041.863,
+                "p95_ms": 6747.429,
+                "p99_ms": 6782.237
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 16.733,
+          "requests_per_second": 35.86,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 5343.064,
+            "p95_ms": 6381.993,
+            "p99_ms": 6771.15
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 5264.929,
+                "p95_ms": 6371.724,
+                "p99_ms": 6769.096
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 5602.858,
+                "p95_ms": 6407.286,
+                "p99_ms": 6812.008
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 4464.232,
+                "p95_ms": 5281.457,
+                "p99_ms": 5294.783
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 17.532,
+          "requests_per_second": 34.22,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 6098.331,
+            "p95_ms": 7311.792,
+            "p99_ms": 8269.129
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 6204.436,
+                "p95_ms": 7394.541,
+                "p99_ms": 8269.129
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 6100.994,
+                "p95_ms": 7239.207,
+                "p99_ms": 8269.735
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 4021.198,
+                "p95_ms": 5859.62,
+                "p99_ms": 6832.98
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 14.679,
+          "requests_per_second": 40.87,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 4684.36,
+            "p95_ms": 6679.894,
+            "p99_ms": 7225.618
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 4775.698,
+                "p95_ms": 6694.036,
+                "p99_ms": 7248.847
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 4611.365,
+                "p95_ms": 6682.451,
+                "p99_ms": 7074.265
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 3221.941,
+                "p95_ms": 5253.668,
+                "p99_ms": 5260.969
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 16.36,
+          "requests_per_second": 36.67,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 5197.078,
+            "p95_ms": 6575.389,
+            "p99_ms": 7412.129
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 5268.949,
+                "p95_ms": 6607.86,
+                "p99_ms": 7454.247
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 5191.176,
+                "p95_ms": 6226.213,
+                "p99_ms": 7412.129
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 3622.225,
+                "p95_ms": 4744.135,
+                "p99_ms": 4754.369
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 15.7,
+          "requests_per_second": 38.22,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 5145.732,
+            "p95_ms": 6604.629,
+            "p99_ms": 6891.437
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 5209.941,
+                "p95_ms": 6624.56,
+                "p99_ms": 6888.241
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 5122.215,
+                "p95_ms": 6613.895,
+                "p99_ms": 6898.139
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 3713.089,
+                "p95_ms": 5049.964,
+                "p99_ms": 5230.977
+              }
+            }
+          },
+          "invalid_responses": 0
+        },
+        {
+          "concurrency": 200,
+          "warmup_requests": 100,
+          "audited_recordings": 48,
+          "replay_mismatches": 0,
+          "error_examples": [],
+          "requests": 600,
+          "elapsed_s": 11.965,
+          "requests_per_second": 50.15,
+          "statuses": {
+            "200": 270,
+            "201": 300,
+            "409": 30
+          },
+          "latency": {
+            "p50_ms": 3813.981,
+            "p95_ms": 4556.654,
+            "p99_ms": 5113.856
+          },
+          "lanes": {
+            "fresh_write": {
+              "requests": 300,
+              "passed": 300,
+              "latency": {
+                "p50_ms": 3849.913,
+                "p95_ms": 4581.366,
+                "p99_ms": 5122.96
+              }
+            },
+            "equivalent_retry": {
+              "requests": 270,
+              "passed": 270,
+              "latency": {
+                "p50_ms": 4020.419,
+                "p95_ms": 4533.657,
+                "p99_ms": 5113.856
+              }
+            },
+            "conflict": {
+              "requests": 30,
+              "passed": 30,
+              "latency": {
+                "p50_ms": 2648.53,
+                "p95_ms": 3739.739,
+                "p99_ms": 4091.349
+              }
+            }
+          },
+          "invalid_responses": 0
+        }
+      ]
+    }
+  ]
+}
