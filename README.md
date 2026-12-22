@@ -8,9 +8,9 @@ Robot Black Box records what a simulated rover was doing when something went wro
 ## Portfolio projects
 
 1. [Simulation Job Queue](projects/simulation_queue/) · **Backend and platform engineering**. Workers can resume a simulation job after another worker stops. The database accepts a result only from the worker with the current reservation.
-2. [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) · **Backend performance**. A load test sends robot recordings to the API in parallel. It measures latency and verifies that retries keep the original recording intact.
-3. [Telemetry Fault Benchmark](projects/telemetry_validation/) · **Robotics simulation validation**. The benchmark injects lost, late, and repeated readings into simulated robot recordings. It tests whether a detector can tell them apart.
-4. [Rover Localization Under Sensor Loss](projects/localization_lab/) · **Robotics state estimation**. A simulated rover loses its position updates while its wheels slip. The experiment measures how well it recovers its position when the updates return.
+2. [Telemetry Ingestion Load Lab](projects/ingestion_load_lab/) · **Backend performance**. Ten 200-client trials per version measure PostgreSQL COPY ingestion, timeout rates, retry behavior, and exact playback.
+3. [Telemetry Fault Benchmark](projects/telemetry_validation/) · **Robotics observability**. The field benchmark measures staleness against ten recorded robot logs. Synthetic transport scenarios remain available as regressions.
+4. [Rover Localization Under Sensor Loss](projects/localization_lab/) · **Robotics state estimation**. The localizer uses simulated wheel-encoder and gyro readings to estimate position and heading through a position-fix outage.
 5. [Grounded Incident Summaries](projects/incident_summaries/) · **Applied AI engineering**. Ask what happened in a robot recording using everyday language. Answers link to the readings behind each claim so you can check them.
 
 The [captioned video demos](docs/demos/) show each project in about two minutes. The [engineering walkthrough](docs/engineering-walkthrough.md) covers the queue, ingestion, and applied AI design decisions. Read the [queue claim decision](docs/adr/0001-skip-locked.md), the [outbox decision](docs/adr/0002-transactional-outbox.md), or the [lost-response postmortem](docs/postmortems/lost-response.md) for details about failure recovery.
