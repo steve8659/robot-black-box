@@ -37,3 +37,11 @@ python -m pip install '.[simulation,test]'
 python -m projects.telemetry_validation.grace_window --seed 54 --seeds 12
 python -m pytest projects/telemetry_validation
 ```
+
+To re-render the archived synthetic regression as a PNG, install the charting dependencies and pass the benchmark JSON to the plot command.
+
+```sh
+python -m pip install -r projects/localization_lab/requirements.txt
+python -m projects.telemetry_validation.plot_grace_window \
+  projects/telemetry_validation/grace-window-results.json /tmp/grace-window.png
+```
