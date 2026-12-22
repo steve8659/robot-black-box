@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os/exec"
+	"runtime"
 	"strings"
 	"time"
 )
@@ -43,28 +44,36 @@ func (app *launcher) startLab() error {
 	if err != nil {
 		return err
 	}
-	engine := func(ctx context.Context) string {
-		probe, cancel := context.WithTimeout(ctx, 4*time.Second)
+	var kind, probeError string
+	engine := func(ctx context.Context) bool {
+		probe, cancel := context.WithTimeout(ctx, 12*time.Second)
 		defer cancel()
-		out, _ := app.dockerCommand(probe, docker, "info", "--format", "{{.OSType}}").Output()
-		return strings.TrimSpace(string(out))
-	}
-	kind := engine(app.ctx)
-	if kind == "" {
-		app.report("Opening Docker Desktop and waiting for its Linux engine…")
-		start, cancel := context.WithTimeout(app.ctx, 30*time.Second)
-		err := runCommand(command(start, app.root, docker, "desktop", "start", "--detach"))
-		cancel()
+		out, err := app.dockerCommand(probe, docker, "version", "--format", "{{.Server.Os}}").CombinedOutput()
 		if err != nil {
-			return fmt.Errorf("open Docker Desktop and wait for its engine, then try again. %w", err)
+			probeError = strings.TrimSpace(string(out))
+			if probeError == "" {
+				probeError = err.Error()
+			}
+			return false
 		}
+		kind = strings.TrimSpace(string(out))
+		return kind != ""
+	}
+	if !engine(app.ctx) {
+		if runtime.GOOS == "windows" {
+			app.report("Opening Docker Desktop and waiting for its Linux engine…")
+			start, cancel := context.WithTimeout(app.ctx, 30*time.Second)
+			err := runCommand(command(start, app.root, docker, "desktop", "start", "--detach"))
+			cancel()
+			if err != nil {
+				return fmt.Errorf("open Docker Desktop and wait for its engine, then try again. %w", err)
+			}
+		}
+		app.report("Waiting for the Docker engine…")
 		ready, cancel := context.WithTimeout(app.ctx, 100*time.Second)
 		defer cancel()
-		if err := waitFor(ready, func(ctx context.Context) bool {
-			kind = engine(ctx)
-			return kind != ""
-		}); err != nil {
-			return fmt.Errorf("Docker is still starting. Check Docker Desktop and try again")
+		if err := waitFor(ready, engine); err != nil {
+			return fmt.Errorf("the launcher could not reach Docker. %s", probeError)
 		}
 	}
 	if kind != "linux" {
