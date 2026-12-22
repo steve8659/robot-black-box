@@ -2,7 +2,7 @@
 
 This load lab tests how a FastAPI and PostgreSQL ingestion service handles concurrent robot telemetry uploads, identical retries, and conflicting writes.
 
-In matched local trials at **200 clients**, tuning reduced median HTTP p95 from **6.390 s to 5.079 s**, with all 288 sampled replays matching their fixtures.
+The PostgreSQL `COPY` ingestion rewrite lowered median HTTP p95 from **14.23 s to 6.64 s** at 200 concurrent clients in ten trials per version. Across 6,000 requests per version, timeouts fell from **455 to 0**, and responses matching the expected status and body rose from **18.04 to 36.27 per second** at the median. All **960** sampled storage replays matched their fixtures. [Complete ten-trial results](copy-ten-trial-results.json)
 
 ![Matched local load trials compare latency and throughput for three API worker and pool configurations, followed by storage audit totals.](../../docs/demos/02_Telemetry_Ingestion_Load.gif)
 
@@ -30,7 +30,7 @@ Run the short-recording sweep with one command.
 python -m projects.ingestion_load_lab.benchmark --label local --output short.json
 ```
 
-Use `--samples 600 --writes 600 --warmup 100` for the separate full-recording sweep. Use `--concurrency 2 --writes 20 --trials 1 --warmup 2` for a quick CI-sized run. The client only connects to `127.0.0.1` and uses one persistent HTTP connection per active worker.
+Use `--concurrency 200 --samples 600 --writes 600 --warmup 100 --trials 10` for the full-recording comparison at 200 clients. Use `--concurrency 2 --writes 20 --trials 1 --warmup 2` for a quick CI-sized run. The client connects to `127.0.0.1` and uses one persistent HTTP connection per worker. With `--output`, the harness atomically saves each completed trial and sets `complete` when the full sweep ends.
 
 ## Architecture
 
@@ -75,6 +75,20 @@ docker compose -p rbb-load-lab down -v
 ## Results
 
 The original storage path sent one SQL insert per sample via `executemany`. A separate baseline profile of 75 direct 600-sample writes spent 2.48 of 3.09 seconds in that call. The revised path streams new samples through PostgreSQL `COPY` inside the same transaction as the run record. Existing run IDs can return or reject an equivalent or conflicting payload after a read. A guarded insert still resolves races on IDs that are new to multiple clients.
+
+The ten-trial comparison uses the published pre-rewrite checkout `09c1ac8` and the revised checkout `63cd951`. Both ran one Uvicorn worker with a four-connection pool against a new database on the same PostgreSQL 16.2 server. The baseline completed first. Each trial used 100 warm-up requests and 600 timed requests carrying 600 telemetry samples each. The comparison measures both bulk insertion and the revised retry path.
+
+| 200-client metric | Before | After |
+| --- | ---: | ---: |
+| Median trial HTTP p95 | 14.23 s | 6.64 s |
+| Median trial attempted requests/s | 19.23 | 36.27 |
+| Median trial contract-valid responses/s | 18.04 | 36.27 |
+| Socket timeouts | 455 / 6,000 | 0 / 6,000 |
+| Exact replay spot checks | 480 / 480 | 480 / 480 |
+
+Timed-out requests remain in the latency and attempted-throughput figures. The 6.64-second p95 describes this saturated single-worker workload. [Environment and every trial](copy-ten-trial-results.json)
+
+### Earlier two-trial workload sweeps
 
 The short workload below measured 24,000 writes across both configurations. Each cell is the median of two trials at that concurrency, each with 2,000 measured requests. The client, API, and PostgreSQL shared one Linux host with nine CPUs visible to the client, one Uvicorn worker, PostgreSQL 16.2, and a four-connection API pool. All 24,000 responses and 576 stored sample replays matched the expected contract. [Raw 20-sample results](results-20-samples.json)
 

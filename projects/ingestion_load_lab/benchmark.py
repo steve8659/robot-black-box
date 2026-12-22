@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import platform
 from random import Random
+from tempfile import NamedTemporaryFile
 from threading import Barrier
 from time import perf_counter
 from uuid import uuid4
@@ -174,6 +175,20 @@ def run_trial(
     }
 
 
+def save_report(path: Path, report: dict) -> None:
+    """Keep the last complete report even if a later trial is interrupted."""
+    checkpoint = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temporary:
+            checkpoint = Path(temporary.name)
+            json.dump(report, temporary, indent=2)
+            temporary.write("\n")
+        checkpoint.replace(path)
+    finally:
+        if checkpoint is not None:
+            checkpoint.unlink(missing_ok=True)
+
+
 def main() -> int:
     started_at = datetime.now(UTC).isoformat(timespec="seconds")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -193,8 +208,8 @@ def main() -> int:
         parser.error("use 20–10,000 writes and up to 8 concurrency levels")
     if any(not 1 <= level <= min(200, args.writes) for level in args.concurrency):
         parser.error("each concurrency level must be 1–200 and fit within the number of writes")
-    if not (1 <= args.trials <= 5 and 1 <= args.samples <= 600 and 0 <= args.warmup <= 2_000):
-        parser.error("use 1–5 trials, 1–600 samples, and 0–2,000 warm-up requests")
+    if not (1 <= args.trials <= 30 and 1 <= args.samples <= 600 and 0 <= args.warmup <= 2_000):
+        parser.error("use 1–30 trials, 1–600 samples, and 0–2,000 warm-up requests")
     if not 0 <= args.seed < 2**53:
         parser.error("seed must be a nonnegative integer below 2**53")
 
@@ -213,16 +228,10 @@ def main() -> int:
     template["samples"] = template["samples"][:args.samples]
     run_prefix = f"bench-{uuid4().hex[:10]}"
     results = []
-    for trial in range(args.trials):
-        # Alternate direction so temperature, cache, and row growth don't always favor one tier.
-        levels = args.concurrency if trial % 2 == 0 else list(reversed(args.concurrency))
-        for offset, workers in enumerate(levels):
-            prefix = f"{run_prefix}-{trial}-{offset}"
-            results.append(run_trial(api, template, prefix, workers, args.writes, args.seed + trial, args.warmup))
-
     report = {
         "label": args.label,
         "started_at_utc": started_at,
+        "complete": False,
         "environment": {
             "client_python": platform.python_version(),
             "client_platform": platform.platform(),
@@ -242,11 +251,19 @@ def main() -> int:
         },
         "results": results,
     }
-    rendered = json.dumps(report, indent=2) + "\n"
+    for trial in range(args.trials):
+        # Alternate direction so temperature, cache, and row growth don't always favor one tier.
+        levels = args.concurrency if trial % 2 == 0 else list(reversed(args.concurrency))
+        for offset, workers in enumerate(levels):
+            prefix = f"{run_prefix}-{trial}-{offset}"
+            results.append(run_trial(api, template, prefix, workers, args.writes, args.seed + trial, args.warmup))
+            if args.output is not None:
+                save_report(args.output, report)
+    report["complete"] = True
     if args.output is not None:
-        args.output.write_text(rendered)
+        save_report(args.output, report)
     else:
-        print(rendered, end="")
+        print(json.dumps(report, indent=2))
     return int(any(trial["invalid_responses"] or trial["replay_mismatches"] for trial in results))
 
 
