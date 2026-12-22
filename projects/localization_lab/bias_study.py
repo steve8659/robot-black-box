@@ -223,40 +223,34 @@ def run_study(seeds: Sequence[int], outage_lengths_ns: Sequence[int] = OUTAGES_N
 
 def plot_study(report: dict, output: Path) -> None:
     """Draw the descriptive outage-duration curve for each bias condition."""
-    from matplotlib import pyplot as plt
+    import altair as alt
 
-    labels = {"position_only": "Position-only KF", "history_calibrated": "History-calibrated KF", "bias_state": "Bias-state KF"}
-    styles = {"position_only": ("#9a4a26", "s"), "history_calibrated": ("#526cb0", "^"), "bias_state": ("#087c6d", "o")}
-    titles = {"persistent": "Bias present before blackout", "blackout_shift": "20% odometry gain jump at blackout"}
-    figure, panels = plt.subplots(1, 2, figsize=(10.6, 4.8), sharey=True)
-    largest_error = 0.0
-    for panel, (condition, title) in zip(panels, titles.items(), strict=True):
+    names = {"position_only": "Position-only KF", "history_calibrated": "History-calibrated KF",
+             "bias_state": "Bias-state KF"}
+    titles = {"persistent": "Bias present before blackout", "blackout_shift": "20% gain jump at blackout"}
+    points = []
+    for condition, title in titles.items():
         route_cells = [route[condition] for route in report["routes"].values()]
-        for method, label in labels.items():
-            color, marker = styles[method]
-            sizes, errors = [], []
-            for cells in zip(*route_cells, strict=True):
-                sizes.append(cells[0]["outage_s"])
-                route_errors = [cell["metrics"][method]["outage_drift_rms_m"] for cell in cells]
-                errors.append(float(np.sqrt(np.mean(np.square(route_errors)))))
-            largest_error = max(largest_error, max(errors))
-            panel.plot(sizes, errors, color=color, marker=marker, label=label, linewidth=2)
-        panel.set_title(title, fontsize=11, loc="left", fontweight="bold", pad=10)
-        panel.set_xlabel("Outage duration (s)")
-        panel.set_xticks(sizes)
-        panel.grid(axis="y", alpha=0.2)
-        panel.spines[["top", "right"]].set_visible(False)
-    panels[0].set_ylabel("Outage drift RMS (m)")
-    panels[0].set_ylim(0.0, largest_error * 1.07)
-    figure.suptitle("Rover localization through a position-fix blackout", x=0.085, y=0.98,
-                    ha="left", fontsize=17, fontweight="bold", color="#25323a")
-    figure.legend(*panels[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.075, 0.915),
-                  ncol=3, frameon=False)
-    figure.text(0.087, 0.022, f"MuJoCo · {len(report['routes'])} routes · {len(report['seeds'])} matched seeds per route · lower is better",
-                fontsize=9, color="#495660")
-    figure.subplots_adjust(top=0.75, bottom=0.17, left=0.09, right=0.98, wspace=0.17)
-    figure.savefig(output, dpi=140, facecolor="white")
-    plt.close(figure)
+        for cells in zip(*route_cells, strict=True):
+            for method, label in names.items():
+                errors = [cell["metrics"][method]["outage_drift_rms_m"] for cell in cells]
+                points.append({"condition": title, "method": label, "duration": cells[0]["outage_s"],
+                               "error": float(np.sqrt(np.mean(np.square(errors))))})
+
+    chart = alt.Chart(alt.Data(values=points)).mark_line(point=True).encode(
+        x=alt.X("duration:Q", title="Outage duration (s)", axis=alt.Axis(values=sorted({p["duration"] for p in points}))),
+        y=alt.Y("error:Q", title="Outage drift RMS (m)"),
+        color=alt.Color("method:N", title=None, scale=alt.Scale(
+            domain=list(names.values()), range=["#9a4a26", "#526cb0", "#087c6d"],
+        )),
+    ).properties(width=370, height=265).facet(
+        column=alt.Column("condition:N", sort=list(titles.values()), title=None),
+    ).properties(title=alt.Title(
+        "Rover localization through a position-fix blackout",
+        subtitle=f"MuJoCo · {len(report['routes'])} routes · {len(report['seeds'])} matched seeds per route",
+        anchor="start",
+    )).configure_view(stroke=None)
+    chart.save(str(output))
 
 
 def main() -> None:

@@ -143,43 +143,56 @@ def _count_within(rows: list[dict], keys: tuple[str, ...]) -> int:
 
 def plot_recovery(report: dict, output: Path) -> None:
     """Plot next-fix error by outage length and consistency at 3.5 seconds."""
-    from matplotlib import pyplot as plt
+    import altair as alt
 
-    figure, (error_axis, score_axis) = plt.subplots(1, 2, figsize=(9, 3.65), layout="constrained")
-    cells = list(zip(*(route["blackout_shift"] for route in report["routes"].values()), strict=True))
+    routes = {"left_turn": "Left turn", "right_slalom": "Slalom", "stop_and_reverse": "Stop/reverse"}
+    cells = list(zip(*(report["routes"][route]["blackout_shift"] for route in routes), strict=True))
     durations = [group[0]["outage_s"] for group in cells]
-    styles = {"fixed": ("#9a4a26", "o"), "adaptive": ("#087c6d", "s")}
-    for method, (color, marker) in styles.items():
-        pooled = [np.sqrt(np.mean([cell["metrics"][method]["next_fix_position_rmse_m"]**2 for cell in group]))
-                  for group in cells]
-        error_axis.plot(durations, pooled, marker=marker, color=color, label=method.capitalize())
-    error_axis.set(xticks=durations, xlabel="Outage duration (s)", ylabel="Next-fix position RMSE (m)",
-                   ylim=(0, None))
-    error_axis.set_title("Error at the second returning fix", loc="left", fontsize=10)
-    error_axis.legend(frameon=False)
+    methods = ("fixed", "adaptive")
+    colors = alt.Scale(domain=["Fixed", "Adaptive"], range=["#9a4a26", "#087c6d"])
+    points = []
+    for method in methods:
+        for duration, group in zip(durations, cells, strict=True):
+            squares = [cell["metrics"][method]["next_fix_position_rmse_m"]**2 for cell in group]
+            points.append({"duration": duration, "error": float(np.sqrt(np.mean(squares))),
+                           "method": method.capitalize()})
 
-    example_index = min(range(len(durations)), key=lambda index: abs(durations[index] - 3.5))
-    example_cells = cells[example_index]
-    anchor = example_cells[0]["metrics"]["fixed"]["consistency"]["next_fix"]["position_nees"]
-    score_axis.axhspan(anchor["lower_95"], anchor["upper_95"], color="#d2e5d9", label="95% reference")
-    score_axis.axhline(2, color="#557c66", linewidth=0.7)
-    labels = ["Left turn", "Slalom", "Stop/reverse"]
-    for method, (color, marker) in styles.items():
-        values = [cell["metrics"][method]["consistency"]["next_fix"] for cell in example_cells]
-        x = np.arange(len(labels)) + (-0.12 if method == "fixed" else 0.12)
-        score_axis.scatter(x, [scores["position_nees"]["mean"] for scores in values],
-                           color=color, marker=marker, label=f"{method.capitalize()} NEES")
-        score_axis.scatter(x, [scores["fix_nis"]["mean"] for scores in values],
-                           facecolors="none", edgecolors=color, marker=marker, label=f"{method.capitalize()} NIS")
-    score_axis.set(xticks=range(len(labels)), xticklabels=labels, ylabel="Mean consistency statistic", ylim=(0, None))
-    score_axis.set_title(f"{durations[example_index]:g} s outage, two-dimensional statistics", loc="left", fontsize=10)
-    score_axis.legend(frameon=False, fontsize=7.5, ncol=2)
-    for axis in (error_axis, score_axis):
-        axis.grid(axis="y", alpha=0.18)
-        axis.spines[["top", "right"]].set_visible(False)
-    figure.suptitle("Bias-state recovery after an odometry gain jump", fontsize=13, fontweight="bold")
-    figure.savefig(output, dpi=120, facecolor="white")
-    plt.close(figure)
+    trend = alt.Chart(alt.Data(values=points)).mark_line(point=True).encode(
+        x=alt.X("duration:Q", title="Outage duration (s)", axis=alt.Axis(values=durations)),
+        y=alt.Y("error:Q", title="Position RMSE (m)"),
+        color=alt.Color("method:N", scale=colors, title=None),
+    ).properties(title="Error at the second returning fix", width=340, height=255)
+
+    index = min(range(len(durations)), key=lambda i: abs(durations[i] - 3.5))
+    example = cells[index]
+    anchor = example[0]["metrics"]["fixed"]["consistency"]["next_fix"]["position_nees"]
+    reference = alt.Chart(alt.Data(values=[{
+        "lower": anchor["lower_95"], "upper": anchor["upper_95"], "expected": 2,
+    }]))
+    band = reference.mark_rect(color="#d2e5d9", opacity=0.65).encode(y="lower:Q", y2="upper:Q")
+    rule = reference.mark_rule(color="#557c66").encode(y="expected:Q")
+    scores = []
+    for route, cell in zip(routes.values(), example, strict=True):
+        for method in methods:
+            consistency = cell["metrics"][method]["consistency"]["next_fix"]
+            for key, label in (("position_nees", "NEES"), ("fix_nis", "NIS")):
+                scores.append({"route": route, "method": method.capitalize(),
+                               "statistic": label, "mean": consistency[key]["mean"]})
+
+    observed = alt.Chart(alt.Data(values=scores)).mark_point(filled=True, size=74).encode(
+        x=alt.X("route:N", title=None, sort=list(routes.values()), axis=alt.Axis(labelAngle=0)),
+        xOffset="method:N",
+        y=alt.Y("mean:Q", title="Mean consistency statistic"),
+        color=alt.Color("method:N", scale=colors, legend=None),
+        shape=alt.Shape("statistic:N", title=None),
+    )
+    comparison = (band + rule + observed).properties(
+        title=f"{durations[index]:g} s outage and 95% reference band", width=330, height=255,
+    )
+    chart = alt.hconcat(trend, comparison).properties(
+        title=alt.Title("Bias-state recovery after an odometry gain jump", anchor="start"),
+    ).configure_view(stroke=None)
+    chart.save(str(output))
 
 
 def main() -> None:

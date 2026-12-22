@@ -96,9 +96,10 @@ For a **3.5 s gain-jump outage**, the frozen 95th-percentile gate reduced pooled
 
 Across all **18** gain-jump route and duration combinations, the fixed filter fell within the next-fix bounds in zero cells for all three measures. Recovery reached **9/18** for position NEES, **8/18** for NIS, and **6/18** for full-state NEES. It triggered on **582/864** gain-jump trials and **42/864** stable-gain trials. These counts pool conditions that reuse planned seed draws, so interpret them descriptively. Short outages often supply too little evidence to trip the innovation gate. Real rover measurements and broader gain-changing conditions need separate calibration.
 
-The `.json.gz` files contain ordinary JSON. Use `gzip -dc` to unpack them. Reproduce the development sweep and frozen evaluation with:
+The `.json.gz` files contain ordinary JSON. Use `gzip -dc` to unpack them. Install the analysis dependencies to reproduce the development sweep, frozen evaluation, and PNG chart.
 
 ```sh
+python -m pip install -r projects/localization_lab/requirements.txt
 python -m projects.localization_lab.recovery_study --calibrate --output /tmp/recovery-development.json
 python -m projects.localization_lab.recovery_study --nis-gate 5.991464547107979 --walk-std 0.20 \
   --output /tmp/recovery-results.json --plot /tmp/recovery-study.png
