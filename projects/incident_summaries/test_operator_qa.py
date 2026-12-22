@@ -163,6 +163,20 @@ def test_explicit_model_abstention_takes_precedence_over_keyword_match(capture):
     assert not answer.facts
 
 
+@pytest.mark.parametrize("question", [
+    "How many collisions were recorded?",
+    "How many impacts were recorded in the IMU samples?",
+    "How many maintenance events were recorded?",
+])
+def test_rules_do_not_substitute_sample_counts_for_unrecorded_events(capture, question):
+    answer, _ = answer_question(capture, question)
+    assert answer.status == "abstained"
+    assert not answer.facts
+    telemetry, _ = answer_question(capture, "How many IMU readings were recorded?")
+    assert telemetry.status == "answered"
+    assert telemetry.facts[0].kind == "coverage"
+
+
 def test_transport_router_preserves_exact_raw_body_and_sends_no_telemetry(capture):
     body = b'{"choices":[{"finish_reason":"stop","message":{"content":"{\\"op\\":\\"gaps\\",\\"ch\\":\\"imu\\"}"}}]}\n'
     received = []

@@ -52,7 +52,7 @@ TIME_RANGE = re.compile(
 )
 UNAVAILABLE = re.compile(
     r"\b(?:why|cause[ds]?|because|battery|temperature|humidity|motor current|camera|gps|lidar|voltage"
-    r"|wheelbase|track width|wheel spacing|ground clearance)\b"
+    r"|wheelbase|track width|wheel spacing|ground clearance|collisions?|impacts?|crashes?)\b"
     r"|\b(?:wheels?|axles?|encoders?)\b[^?.!]{0,45}\b(?:apart|diameter|radius|circumference)\b"
     r"|\bapart\b[^?.!]{0,45}\b(?:wheels?|axles?|encoders?)\b"
     r"|\b(?:distance|separation|spacing)\s+between\b[^?.!]{0,45}\b(?:wheels?|axles?|encoders?)\b"
@@ -74,6 +74,10 @@ FORECAST_LANGUAGE = re.compile(
 )
 BOUNDARY_LANGUAGE = re.compile(r"\b(?:bracket\w*|boundar(?:y|ies)|bounds?)\b", re.IGNORECASE)
 DELIVERY_LANGUAGE = re.compile(r"\b(?:late|delay\w*|deliver\w*|arriv\w*|overdue|latency)\b", re.IGNORECASE)
+TELEMETRY_COUNT = re.compile(
+    r"\bhow many\b[^?.!]*\b(?:readings?|samples?|packets?|observations?|measurements?|motor commands?)\b"
+    r"[^?.!]*\b(?:recorded|received)\b", re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -271,7 +275,7 @@ def offline_route(question: str) -> Query | None:
     motion = re.search(r"\b(?:mov(?:e|ed)|travell?(?:ed)?|dr(?:ive|ove)|translat(?:e|ed))\b", words)
     if (re.search(r"\bnet displacement\b", words) or re.search(r"\bhow far\b", words) and motion):
         return Query("move", "pose")
-    if re.search(r"\bhow many\b.*\b(?:recorded|received)\b", words):
+    if TELEMETRY_COUNT.search(words):
         return Query("coverage", channel)
     return None
 
