@@ -17,7 +17,7 @@ services:
     ports: !override
       - "127.0.0.1:9090:9090"
   gateway:
-    image: caddy:2.10.2-alpine
+    image: caddy:2.11.9-alpine
     profiles: [public]
     restart: unless-stopped
     environment:
