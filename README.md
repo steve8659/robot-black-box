@@ -9,6 +9,10 @@ Robot Black Box records what a simulated rover was doing when something went wro
 
 [Watch the 30-second demo](docs/demos/Robot_Black_Box_30_Second_Demo.mp4) · [Editable Remotion source](projects/portfolio_demo/)
 
+## Open on Windows
+
+Download `Robot_Black_Box_Windows.zip` from a successful [GitHub build](https://github.com/steve8659/robot-black-box/actions/workflows/ci.yml?query=branch%3Amain). Extract the ZIP and double-click **Start Robot Black Box.exe**. The launcher opens the video and saved replay in your browser without setup. It also has buttons to run a fresh simulation and open Remotion Studio. Those buttons use Docker Desktop and Node.js LTS, respectively. [Windows launcher guide](tools/launcher/)
+
 ## Portfolio projects
 
 1. [Simulation Job Queue](projects/simulation_queue/) · **Backend and platform engineering**. Workers renew active simulation leases and reconnect after PostgreSQL restarts. The database accepts a result only from the worker with the current reservation.

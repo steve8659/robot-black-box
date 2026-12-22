@@ -5,7 +5,7 @@ services:
       ENABLE_INCIDENT_SUMMARIES: "true"
 
   queue_init:
-    image: robot-black-box-worker:local
+    image: &worker_image "${RBB_WORKER_IMAGE:-robot-black-box-worker:local}"
     build:
       context: .
       target: worker
@@ -17,7 +17,7 @@ services:
     command: ["python", "-m", "projects.simulation_queue.postgres_queue", "init"]
 
   worker:
-    image: robot-black-box-worker:local
+    image: *worker_image
     pull_policy: never
     environment:
       <<: *postgres_environment
@@ -34,7 +34,7 @@ services:
     stop_grace_period: 30s
 
   summary_init:
-    image: robot-black-box-worker:local
+    image: *worker_image
     pull_policy: never
     environment: *postgres_environment
     depends_on:
@@ -51,7 +51,7 @@ services:
         python -m projects.incident_summaries.summary_queue submit run-002
 
   summary_worker:
-    image: robot-black-box-worker:local
+    image: *worker_image
     pull_policy: never
     environment:
       <<: *postgres_environment
@@ -69,7 +69,7 @@ services:
     stop_grace_period: 45s
 
   queue_metrics:
-    image: robot-black-box-worker:local
+    image: *worker_image
     pull_policy: never
     environment: *postgres_environment
     command: ["python", "-m", "projects.simulation_queue.queue_metrics"]
