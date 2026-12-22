@@ -1,0 +1,449 @@
+{
+  "source": "UTIAS Multi-Robot Cooperative Localization and Mapping Dataset",
+  "clock": "logged observation timestamps only",
+  "nominal_interval_ms": 15,
+  "watchdog_scope": "staleness between consecutive logged records",
+  "recordings": [
+    {
+      "dataset": "MRCLAM_Dataset1",
+      "recording": "Robot1_Odometry.dat",
+      "source_sha256": "51a3f6362684a3993c50fcde83fd89eac49f68acd1568cb2f399680b88afab81",
+      "observations": 97890,
+      "elapsed_seconds": 1490.478,
+      "equal_timestamp_pairs": 0,
+      "logged_gap_ms": {
+        "p50": 10.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1004.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 31039,
+          "seconds_stale_before_next_row": 339.46
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 168,
+          "seconds_stale_before_next_row": 20.049
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 40,
+          "seconds_stale_before_next_row": 9.994
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset1",
+      "recording": "Robot2_Odometry.dat",
+      "source_sha256": "a4c26b277cfdb984f2172560d49dddd4bbddcfedaeaf23daa87928cd8167d1e2",
+      "observations": 94826,
+      "elapsed_seconds": 1489.353,
+      "equal_timestamp_pairs": 9,
+      "logged_gap_ms": {
+        "p50": 11.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1003.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 32926,
+          "seconds_stale_before_next_row": 361.361
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 130,
+          "seconds_stale_before_next_row": 8.542
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 19,
+          "seconds_stale_before_next_row": 3.022
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset1",
+      "recording": "Robot3_Odometry.dat",
+      "source_sha256": "787fe8b11d2506d764c16db6265b63ce6cca8301bc257a70f1470b46b00dd26f",
+      "observations": 97351,
+      "elapsed_seconds": 1487.801,
+      "equal_timestamp_pairs": 22,
+      "logged_gap_ms": {
+        "p50": 10.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1326.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 31441,
+          "seconds_stale_before_next_row": 341.034
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 127,
+          "seconds_stale_before_next_row": 11.811
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 17,
+          "seconds_stale_before_next_row": 6.14
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 1,
+          "seconds_stale_before_next_row": 0.311
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset1",
+      "recording": "Robot4_Odometry.dat",
+      "source_sha256": "74b824e3cf3ac1dc1b9bcd1623174088256810c64f98d1debd8ac2ed721cfb02",
+      "observations": 100012,
+      "elapsed_seconds": 1490.571,
+      "equal_timestamp_pairs": 19,
+      "logged_gap_ms": {
+        "p50": 10.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1009.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 26106,
+          "seconds_stale_before_next_row": 341.866
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 317,
+          "seconds_stale_before_next_row": 71.516
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 187,
+          "seconds_stale_before_next_row": 35.542
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset1",
+      "recording": "Robot5_Odometry.dat",
+      "source_sha256": "689313f51d214ce4d858fbce526b505c08ef5ab850e0758d6163721d0d9064dc",
+      "observations": 100726,
+      "elapsed_seconds": 1489.087,
+      "equal_timestamp_pairs": 16,
+      "logged_gap_ms": {
+        "p50": 10.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1017.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 29199,
+          "seconds_stale_before_next_row": 318.15
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 121,
+          "seconds_stale_before_next_row": 12.735
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 21,
+          "seconds_stale_before_next_row": 6.616
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 1,
+          "seconds_stale_before_next_row": 0.002
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset2",
+      "recording": "Robot1_Odometry.dat",
+      "source_sha256": "50aaf32d4ca0794a422ac2a7b5c10333708dd0f00224e2245b480e19092d2c71",
+      "observations": 121742,
+      "elapsed_seconds": 1894.087,
+      "equal_timestamp_pairs": 0,
+      "logged_gap_ms": {
+        "p50": 11.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1010.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 40541,
+          "seconds_stale_before_next_row": 453.049
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 243,
+          "seconds_stale_before_next_row": 18.723
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 27,
+          "seconds_stale_before_next_row": 10.159
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset2",
+      "recording": "Robot2_Odometry.dat",
+      "source_sha256": "56d867233b3f912796413847d5fde82834085cd65a7c358fcfbee2b58260e77b",
+      "observations": 121507,
+      "elapsed_seconds": 1893.129,
+      "equal_timestamp_pairs": 10,
+      "logged_gap_ms": {
+        "p50": 10.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1007.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 39788,
+          "seconds_stale_before_next_row": 459.061
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 272,
+          "seconds_stale_before_next_row": 18.848
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 21,
+          "seconds_stale_before_next_row": 10.556
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset2",
+      "recording": "Robot3_Odometry.dat",
+      "source_sha256": "c4b5d0c35af793d7d84227d70353a2c9c239fe19d44a17bc7bd5858220fc4788",
+      "observations": 122651,
+      "elapsed_seconds": 1892.222,
+      "equal_timestamp_pairs": 22,
+      "logged_gap_ms": {
+        "p50": 10.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1018.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 40085,
+          "seconds_stale_before_next_row": 444.867
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 206,
+          "seconds_stale_before_next_row": 19.659
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 25,
+          "seconds_stale_before_next_row": 12.272
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 1,
+          "seconds_stale_before_next_row": 0.003
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset2",
+      "recording": "Robot4_Odometry.dat",
+      "source_sha256": "5f44e525ad2959042169240b2410182af8d25c7d58d62291cf11cec4e8e1625c",
+      "observations": 111986,
+      "elapsed_seconds": 1885.684,
+      "equal_timestamp_pairs": 27,
+      "logged_gap_ms": {
+        "p50": 10.0,
+        "p95": 31.0,
+        "p99": 51.0,
+        "p100": 1016.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 32067,
+          "seconds_stale_before_next_row": 585.779
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 924,
+          "seconds_stale_before_next_row": 214.37
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 614,
+          "seconds_stale_before_next_row": 106.17
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 1,
+          "seconds_stale_before_next_row": 0.001
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    },
+    {
+      "dataset": "MRCLAM_Dataset2",
+      "recording": "Robot5_Odometry.dat",
+      "source_sha256": "e4ffc81e0bc2a6ef580fca5336489339cb914b79df6de04730672aadd8d771c0",
+      "observations": 119878,
+      "elapsed_seconds": 1891.427,
+      "equal_timestamp_pairs": 49,
+      "logged_gap_ms": {
+        "p50": 11.0,
+        "p95": 31.0,
+        "p99": 41.0,
+        "p100": 1005.0
+      },
+      "watchdogs": [
+        {
+          "deadline_ms": 15,
+          "staleness_alerts": 40973,
+          "seconds_stale_before_next_row": 467.547
+        },
+        {
+          "deadline_ms": 65,
+          "staleness_alerts": 264,
+          "seconds_stale_before_next_row": 17.857
+        },
+        {
+          "deadline_ms": 215,
+          "staleness_alerts": 24,
+          "seconds_stale_before_next_row": 9.432
+        },
+        {
+          "deadline_ms": 1015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        },
+        {
+          "deadline_ms": 5015,
+          "staleness_alerts": 0,
+          "seconds_stale_before_next_row": 0.0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "observations": 1088569,
+    "recording_hours": 4.695511,
+    "watchdogs": [
+      {
+        "deadline_ms": 15,
+        "staleness_alerts": 344165,
+        "seconds_stale_before_next_row": 4112.174
+      },
+      {
+        "deadline_ms": 65,
+        "staleness_alerts": 2772,
+        "seconds_stale_before_next_row": 414.11
+      },
+      {
+        "deadline_ms": 215,
+        "staleness_alerts": 995,
+        "seconds_stale_before_next_row": 209.903
+      },
+      {
+        "deadline_ms": 1015,
+        "staleness_alerts": 4,
+        "seconds_stale_before_next_row": 0.317
+      },
+      {
+        "deadline_ms": 5015,
+        "staleness_alerts": 0,
+        "seconds_stale_before_next_row": 0.0
+      }
+    ]
+  }
+}
